@@ -634,7 +634,7 @@ math:[
 const passById=id=>{for(const B of [PASS,typeof NPASS==='undefined'?{}:NPASS])for(const s in B)for(const x of B[s])if(x.id===id)return x;return null};
 /* ---------- 내신 대비: 2학기 2회 정기시험 (중2) ---------- */
 const EXAM={name:'2학기 2회 정기시험',days:[{d:'2026-12-09',w:'수',subs:[['hist','3교시']]},{d:'2026-12-10',w:'목',subs:[['math','2교시'],['kor','3교시']]},{d:'2026-12-11',w:'금',subs:[['sci','2교시'],['eng','3교시']]}],
- scope:{kor:'미래엔(신유식) 3. 우리말 우리글 ~ 4. 소중한 경험, 빛나는 표현 (115~193쪽), 학습지',hist:'천재(이종관) 역사① · 서양사(빈 체제~러시아 혁명) · 중국사(원·명·청, 근대화) · 일본사(고대~제국주의화)',math:'Ⅴ. 도형의 닮음과 피타고라스 정리 ~ Ⅵ. 확률 (182~250쪽)',sci:'비상(임태훈) Ⅶ. 전기와 자기 ~ Ⅷ. 별과 우주 (241~312쪽), 학습지',eng:'YBM(박준언) Lesson 7 A Better Community · Lesson 8 Think in New Ways (118~153쪽), 클래스카드 Unit 01~28'}};
+ scope:{kor:'미래엔(신유식) 3. 우리말 우리글 ~ 4. 소중한 경험, 빛나는 표현 (115~193쪽), 학습지',hist:'천재(이종관) 역사① · 서양사(빈 체제~러시아 혁명) · 중국사(원·명·청, 근대화) · 일본사(고대~제국주의화)',math:'능률(권오남) Ⅴ. 도형의 닮음과 피타고라스 정리 ~ Ⅵ. 확률 (182~250쪽)',sci:'비상(임태훈) Ⅶ. 전기와 자기 ~ Ⅷ. 별과 우주 (241~312쪽), 학습지',eng:'YBM(박준언) Lesson 7 A Better Community · Lesson 8 Think in New Ways (118~153쪽), 클래스카드 Unit 01~28'}};
 const examDay=s=>{for(const x of EXAM.days)for(const y of x.subs)if(y[0]===s)return {d:x.d,w:x.w,p:y[1]};return null};
 const NAESIN={
 kor:{
@@ -738,6 +738,9 @@ math:{
 ['축척이 1 : 50000인 지도에서 4 cm인 거리의 실제 거리는?',['2 km','20 km','200 m','12.5 km','4 km'],0,'4 × 50000 = 200000 cm = 2 km.'],
 ['같은 시각, 길이 1.5 m인 막대의 그림자가 2 m이고 나무의 그림자가 8 m일 때 나무의 높이는?',['6 m','4 m','10.7 m','5.5 m','12 m'],0,'1.5 : 2 = h : 8 (닮은 삼각형).'],
 ['닮은 두 정사각뿔의 겉넓이의 비가 4 : 9일 때, 부피의 비는?',['8 : 27','4 : 9','2 : 3','16 : 81','6 : 9'],0,'겉넓이비 4 : 9 → 닮음비 2 : 3 → 부피비 8 : 27.'],
+["세 평행선이 두 직선과 만나서 생긴 선분의 길이가 한 직선에서는 6, 9이고 다른 직선에서는 4, x이다. x의 값은?", ["6", "8", "5", "13.5", "2.7"], 0, "평행선 사이의 선분의 길이의 비: 6 : 9 = 4 : x → x = 6."],
+["AD∥BC인 사다리꼴 ABCD에서 AD = 6, BC = 10이다. 두 변 AB, DC의 중점을 각각 M, N이라 할 때, MN의 길이는?", ["8", "16", "4", "6", "10"], 0, "대각선을 그어 삼각형 두 개로 나누면 MN = (6 + 10) ÷ 2."],
+["삼각형 ABC에서 세 변 AB, BC, CA의 중점을 각각 D, E, F라 하자. 삼각형 ABC의 둘레의 길이가 30일 때, 삼각형 DEF의 둘레의 길이는?", ["15", "10", "30", "60", "7.5"], 0, "각 변이 나머지 변 길이의 절반 → 둘레도 절반."],
 ],
 '피타고라스 정리':[
 ['빗변의 길이가 25이고 다른 한 변의 길이가 7인 직각삼각형의 나머지 한 변의 길이는?',['24','18','26','20','32'],0,'25² − 7² = 625 − 49 = 576 = 24².'],
@@ -831,7 +834,7 @@ His idea was so simple that everyone was surprised. "What a smart idea!" said hi
 ['윗글의 "His idea was so simple that everyone was surprised."와 구조가 같은 문장은?',["The box was so heavy that I couldn't lift it.",'He is as tall as his father.','I want you to help me.','How kind you are!','This is the book which I read.'],0,'so + 형용사 + that ~'],
 ['윗글의 "it worked as well as an expensive umbrella stand"의 뜻으로 알맞은 것은?',['비싼 우산꽂이만큼 효과가 있었다','비싼 우산꽂이보다 효과가 없었다','비싼 우산꽂이를 대신 샀다','비싼 우산꽂이처럼 값이 비쌌다','비싼 우산꽂이와 함께 쓰였다'],0,'as well as: ~만큼 잘'],
 ]}]};
-const EXAM_MATH=['sim','pyth','cent','perm','probd'];
+const EXAM_MATH=['sim','pyth','cent','perm','probd','par'];
 function genExamMath(){
   const t=pick(EXAM_MATH);let q,a,c,e;
   if(t==='sim'){const m=rnd(1,4),n=m+rnd(1,3),k=rnd(1,5),A=k*m*m;q=`닮음비가 ${m} : ${n}인 두 도형에서 작은 도형의 넓이가 ${A}일 때, 큰 도형의 넓이는?`;a=k*n*n;c=numOpts(a,[k*n*m-a,A*n/m-a,k,-k,n*n],String);e=`넓이의 비 ${m*m} : ${n*n} → ${A} × ${n*n}/${m*m}`}
@@ -839,6 +842,7 @@ function genExamMath(){
     if(Math.random()<.5){q=`두 변의 길이가 ${x}, ${y}인 직각삼각형의 빗변의 길이는?`;a=z;e=`${x}² + ${y}² = ${z*z} = ${z}²`}else{q=`빗변의 길이가 ${z}, 한 변의 길이가 ${x}인 직각삼각형의 나머지 한 변의 길이는?`;a=y;e=`${z}² − ${x}² = ${y*y} = ${y}²`}c=numOpts(a,[1,-1,2,-2,x-a+1,z-a-1].filter(Boolean),String)}
   else if(t==='cent'){const k=rnd(2,9);if(Math.random()<.5){q=`삼각형 ABC의 무게중심을 G, 중선을 AD라 하자. AD = ${3*k}일 때 AG의 길이는?`;a=2*k;e=`AG : GD = 2 : 1`}else{q=`넓이가 ${6*k}인 삼각형 ABC의 무게중심을 G라 할 때, 삼각형 GAB의 넓이는?`;a=2*k;e=`세 삼각형 GAB, GBC, GCA의 넓이는 같아요: ${6*k} ÷ 3`}c=numOpts(a,[k,-k,1,-1,a],String)}
   else if(t==='perm'){const n=rnd(4,7);if(Math.random()<.5){q=`${n}명 중에서 회장 1명, 부회장 1명을 뽑는 경우의 수는?`;a=n*(n-1);e=`${n} × ${n-1}`}else{q=`${n}명 중에서 대표 2명을 뽑는 경우의 수는?`;a=n*(n-1)/2;e=`${n} × ${n-1} ÷ 2`}c=numOpts(a,[a,-a/2,n,-n,1].filter(x=>x&&x!==-a),String)}
+  else if(t==='par'){const a1=rnd(2,6),b1=rnd(2,7),m=rnd(2,4),c1=a1*m;q=`세 평행선이 두 직선과 만나서 생긴 선분의 길이가 한 직선에서는 ${a1}, ${b1}이고 다른 직선에서는 ${c1}, x이다. x의 값은?`;a=b1*m;c=numOpts(a,[1,-1,m,-m,a1,b1].filter(x=>x&&x!==-a),String);e=`${a1} : ${b1} = ${c1} : x → x = ${a}`}
   else{const k=rnd(3,11),n=6-Math.abs(k-7);q=`서로 다른 주사위 2개를 던질 때, 두 눈의 수의 합이 ${k}일 확률은?`;a=red(n,36);c=[...new Set([a,red(n+1,36),red(n,6),red(Math.max(1,n-1),36),red(n+2,36)])].slice(0,5);e=`합이 ${k}인 경우 ${n}가지 / 36가지`}
   return {q,c,ans:String(a),e};
 }
