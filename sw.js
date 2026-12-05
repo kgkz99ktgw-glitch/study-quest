@@ -1,5 +1,5 @@
 // 공부 퀘스트 오프라인 지원: 화면은 새 버전을 먼저 받아 오고, 인터넷이 없으면 저장된 것을 보여 줘요.
-const C='studyquest-v10';
+const C='studyquest-v11';
 const F=['./','./index.html','./manifest.webmanifest','./icon.svg','./icon-180.png','./icon-192.png','./icon-512.png'];
 self.addEventListener('install',e=>{self.skipWaiting();e.waitUntil(caches.open(C).then(c=>c.addAll(F)))});
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==C).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));

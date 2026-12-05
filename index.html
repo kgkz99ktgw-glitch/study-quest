@@ -1046,6 +1046,29 @@ function passHtml(p){
 }
 function weekAcc(){let n=0,c=0;for(let i=-6;i<=0;i++){const d=S.log[dayOff(i)]||{};SK.forEach(s=>{if(d[s]){n+=d[s].n;c+=d[s].c}})}return n?Math.round(c/n*100):null}
 
+/* ---------- 부모님께 보고서 ---------- */
+const hm=t=>{const d=new Date(t),H=d.getHours();return `${H<12?'오전':'오후'} ${H%12||12}:${String(d.getMinutes()).padStart(2,'0')}`};
+function reportText(){
+  const t=today(),d=S.log[t]||{},dt=new Date(),W='일월화수목금토',L=[];
+  L.push(`[공부 퀘스트] ${S.name} 학습 보고서`,`${dt.getMonth()+1}월 ${dt.getDate()}일(${W[dt.getDay()]}) ${hm(Date.now())} 보냄`);
+  if(S.mode==='exam'){const f=EXAM.days.find(x=>x.d>=t);if(f){const dd=Math.round((parseD(f.d)-parseD(t))/864e5);L.push(`${EXAM.name} ${dd?'D-'+dd:'D-DAY'} (${+f.d.slice(5,7)}/${+f.d.slice(8)} ${f.subs.map(y=>SUBJ[y[0]].n).join('·')})`)}}
+  const gs=SK.filter(s=>S.goals[s]),done=gs.filter(s=>((d[s]||{}).n||0)>=S.goals[s]).length;let N=0,C=0;
+  L.push('',`오늘 과제 ${done} / ${gs.length} 완료`);
+  SK.forEach(s=>{const x=d[s]||{},n=x.n||0,c=x.c||0;N+=n;C+=c;L.push(`· ${SUBJ[s].n} ${n}문항${n?`, 정답 ${c} (${Math.round(c/n*100)}%)`:''}${S.goals[s]&&n>=S.goals[s]?' ✔':S.goals[s]?` (목표 ${S.goals[s]})`:''}`)});
+  L.push(N?`합계 ${N}문항 · 정답률 ${Math.round(C/N*100)}%`:'오늘은 아직 푼 문항이 없어요.',`연속 학습 ${S.streak}일 · Lv.${lvl(S.xp).L} · 보유 ${coins()}P`);
+  const w=S.wrong.filter(x=>x.t===t);
+  if(w.length){L.push('',`틀린 문제 ${w.length}개`);w.slice(0,6).forEach(x=>{const q=x.q.replace(/\s+/g,' ');L.push(`· [${(SUBJ[x.s]||{n:''}).n}] ${q.length>40?q.slice(0,40)+'…':q}`,`  → 정답: ${x.ans}`)});if(w.length>6)L.push(`  외 ${w.length-6}개 (오답노트에 저장됨)`)}
+  const rq=S.requests.filter(r=>r.st==='wait');if(rq.length)L.push('',`보상 신청 대기: ${rq.map(r=>`${r.name}(${r.cost}P)`).join(', ')}`);
+  return L.join('\n');
+}
+async function sendReport(){
+  const text=reportText(),mark=()=>{dayLog(today()).rep=Date.now();save();render()};
+  if(navigator.share){try{await navigator.share({text});mark();return}catch(e){if(e&&e.name==='AbortError')return}}
+  try{await navigator.clipboard.writeText(text);mark();toast('보고서를 복사했어요. 카카오톡이나 문자에 붙여 넣으세요');return}catch(e){}
+  window.prompt('아래 내용을 복사해서 보내세요',text);
+}
+const repBtn=()=>{const r=(S.log[today()]||{}).rep;return `<button class="btn wide" data-a="report" style="margin-top:10px">부모님께 오늘 보고서 보내기</button>${r?`<p class="small mute" style="margin:6px 2px 0">오늘 ${hm(r)}에 보냈어요. 더 풀었다면 다시 보내도 돼요.</p>`:''}`};
+
 /* ---------- 화면: 학습 홈 ---------- */
 function examCard(){
   const t=today(),first=EXAM.days[0].d,last=EXAM.days[EXAM.days.length-1].d,dd=Math.round((parseD(first)-parseD(t))/864e5);
@@ -1075,6 +1098,7 @@ function vHome(){
   ${ex?examCard():''}
   <div class="sec">오늘의 과제</div>
   <div class="card" style="padding:0 0 0 0">${tasks}</div>
+  ${repBtn()}
   <p class="small mute" style="margin:6px 2px 0">과제 1회 = 5문항${ex?' · 시험 범위 문항, 정답 20 경험치':'(지문형 세트 포함)'} · ${SK.length}과목을 모두 마치면 보너스 50 경험치, 20 P</p>
   <div class="sec">성취</div>
   <div class="badges">${BADGES.map(b=>`<span class="medal ${S.badges.includes(b.id)?'':'off'}">${b.n}</span>`).join('')}</div>
@@ -1140,6 +1164,7 @@ function vResult(){
   ${R.nb.map(b=>`<div class="card small"><b>새 성취: ${b.n}</b></div>`).join('')}
   ${R.right<n?'<p class="small mute" style="margin:0">틀린 문항은 오답노트에 저장됐어요.</p>':''}
   <div class="grid2"><button class="btn" data-a="play" data-v="${R.s}">한 세트 더</button><button class="btn pri" data-a="go" data-v="home">과제 목록</button></div>
+  <button class="btn wide" data-a="report">부모님께 오늘 보고서 보내기</button>
   </div>`;
 }
 
@@ -1270,6 +1295,7 @@ document.addEventListener('click',ev=>{
   else if(a==='ans'){answer(+v)}
   else if(a==='next'){if(Q.i+1<Q.items.length){Q.i++;Q.pick=null;render();const pv=Q.items[Q.i-1].pid;if(pv&&pv===Q.items[Q.i].pid){const e=$('#stem');e&&e.scrollIntoView({block:'start'})}else $('#main').scrollTop=0}else finish()}
   else if(a==='quit'){if(Q.res.length){const d=today();if(S.lastDay!==d){S.streak=S.lastDay===dayOff(-1)?S.streak+1:1;S.lastDay=d}save()}Q=null;V='home';render()}
+  else if(a==='report')sendReport();
   else if(a==='hideinst'){S.hideInstall=true;localOnly();render()}
   else if(a==='nf'){noteF=v;render()}
   else if(a==='buy'){const r=S.rewards.find(x=>x.id===v);if(!r||coins()<r.cost)return;const nr={id:uid(),name:r.name,cost:r.cost,t:today(),st:'wait',ts:Date.now()};S.requests.unshift(nr);pushReq(nr);save();toast(r.name+' 신청 완료! 부모님께 알려 주세요');render()}
