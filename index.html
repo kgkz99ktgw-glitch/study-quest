@@ -631,10 +631,10 @@ math:[
 ]},
 ],
 };
-const passById=id=>{for(const s in PASS)for(const x of PASS[s])if(x.id===id)return x;return null};
+const passById=id=>{for(const B of [PASS,typeof NPASS==='undefined'?{}:NPASS])for(const s in B)for(const x of B[s])if(x.id===id)return x;return null};
 /* ---------- 내신 대비: 2학기 2회 정기시험 (중2) ---------- */
 const EXAM={name:'2학기 2회 정기시험',days:[{d:'2026-12-09',w:'수',subs:[['hist','3교시']]},{d:'2026-12-10',w:'목',subs:[['math','2교시'],['kor','3교시']]},{d:'2026-12-11',w:'금',subs:[['sci','2교시'],['eng','3교시']]}],
- scope:{kor:'3. 우리말 우리글 ~ 4. 소중한 경험, 빛나는 표현 (115~193쪽), 학습지',hist:'서양사(빈 체제~러시아 혁명) · 중국사(원·명·청, 근대화) · 일본사(고대~제국주의화)',math:'Ⅴ. 도형의 닮음과 피타고라스 정리 ~ Ⅵ. 확률 (182~250쪽)',sci:'Ⅶ. 전기와 자기 ~ Ⅷ. 별과 우주 (241~312쪽), 학습지',eng:'Lesson 7 A Better Community · Lesson 8 Think in New Ways (118~153쪽), 클래스카드 Unit 01~28'}};
+ scope:{kor:'미래엔(신유식) 3. 우리말 우리글 ~ 4. 소중한 경험, 빛나는 표현 (115~193쪽), 학습지',hist:'서양사(빈 체제~러시아 혁명) · 중국사(원·명·청, 근대화) · 일본사(고대~제국주의화)',math:'Ⅴ. 도형의 닮음과 피타고라스 정리 ~ Ⅵ. 확률 (182~250쪽)',sci:'Ⅶ. 전기와 자기 ~ Ⅷ. 별과 우주 (241~312쪽), 학습지',eng:'YBM(박준언) Lesson 7 A Better Community · Lesson 8 Think in New Ways (118~153쪽), 클래스카드 Unit 01~28'}};
 const examDay=s=>{for(const x of EXAM.days)for(const y of x.subs)if(y[0]===s)return {d:x.d,w:x.w,p:y[1]};return null};
 const NAESIN={
 kor:{
@@ -803,34 +803,58 @@ sci:{
 ],
 },
 eng:{
-'문법(Lesson 7·8 공통)':[
-['This is the book ___ I bought yesterday.',['which','who','whose','what','where'],0,'사물 선행사 + 목적격 관계대명사 which(that). 목적격은 생략할 수도 있어요.'],
-['He was ___ tired that he fell asleep on the bus.',['so','too','very','such','enough'],0,'so + 형용사 + that: 너무 ~해서 …하다.'],
-['The box is too heavy ___ me to carry.',['for','of','to','with','by'],0,'to부정사의 의미상 주어: for + 목적격.'],
-['It was kind ___ you to help the old lady.',['of','for','to','with','at'],0,'kind, nice, wise 등 사람의 성품 형용사 뒤에는 of + 목적격.'],
-['Can you tell me ___?',['where the station is','where is the station','where the station','is where the station','where does the station'],0,'간접의문문: 의문사 + 주어 + 동사.'],
-['I wonder ___ he will join our club.',['if','that','what','which','because'],0,'"~인지 아닌지"는 if/whether.'],
-['___ you need is a little rest.',['What','That','Which','Who','It'],0,'선행사를 포함한 관계대명사 what = the thing which.'],
-['Reading books ___ good for your mind.',['is','are','be','were','have'],0,'동명사 주어는 단수 취급.'],
-['I saw him ___ the street.',['cross','to cross','crossed','crosses','be crossed'],0,'지각동사 + 목적어 + 동사원형(또는 -ing).'],
-['My teacher wants us ___ harder.',['to study','study','studying','studied','studies'],0,'want + 목적어 + to부정사.'],
-['These cookies were made ___ my sister.',['by','to','of','for','at'],0,'수동태: be + p.p. + by 행위자.'],
-['Every student ___ a different idea.',['has','have','are','were','having'],0,'every + 단수명사 → 단수 동사.'],
-['She is as tall ___ her brother.',['as','than','so','like','that'],0,'as + 원급 + as.'],
-['The volunteers helped us ___ the park.',['clean','to cleaning','cleaned','cleans','be cleaned'],0,'help + 목적어 + (to) 동사원형.'],
-],
-'의사소통·어휘':[
-['걱정을 나타내는 표현은?',["I'm worried about the test.","I'm looking forward to the trip.","That sounds great.","Thank you for your help.","Why don't we go together?"],0,''],
-['상대방이 알고 있는지 묻는 표현은?',['Have you heard about the new library?','What do you think about it?','How about going to the library?','I hope you like the library.','Can I borrow this book?'],0,'Do you know about ~? 도 같은 기능.'],
-['제안하는 표현이 아닌 것은?',["I'm sorry, but I can't.","How about planting trees?","Why don't we clean the park?","Let's pick up the trash.","What about joining the club?"],0,'거절하는 표현이에요.'],
-['"volunteer"의 뜻은?',['자원봉사자; 자원봉사하다','이웃','기부','공동체','발명'],0,''],
+'Lesson 7 A Better Community':[
+['My mom wants me ___ my room every day.',['to clean','clean','cleaning','cleaned','cleans'],0,'want + 목적어 + to부정사: (목적어)가 ~하기를 원하다.'],
+['The doctor advised him ___ more water.',['to drink','drink','drinking','drank','drinks'],0,'advise + 목적어 + to부정사: (목적어)에게 ~하라고 충고하다.'],
+['어법상 어색한 문장은?',['She asked me open the window.','I want you to come early.','He advised us to wear helmets.','They asked him to sing a song.','My teacher wanted me to read more books.'],0,'ask + 목적어 + to부정사 → asked me to open.'],
+['"선생님은 우리에게 조용히 하라고 요청하셨다."를 영어로 바르게 옮긴 것은?',['The teacher asked us to be quiet.','The teacher asked us be quiet.','The teacher asked to us be quiet.','The teacher asked us being quiet.','The teacher asked quiet us to be.'],0,''],
+['The park ___ we visited last Sunday was very clean.',['which','who','whose','what','where'],0,'선행사가 사물(the park)이고 visited의 목적어 역할 → 목적격 관계대명사 which(that).'],
+['The man ___ I met at the library is my uncle.',['whom','which','whose','what','where'],0,'선행사가 사람이고 met의 목적어 → whom(who, that).'],
+['관계대명사를 생략할 수 있는 문장은?',['The girl whom I met yesterday is kind.','The boy who lives next door is tall.','I have a dog which has long ears.','This is the man who helped me.','Look at the cat that is sleeping.'],0,'목적격 관계대명사만 생략할 수 있어요. 나머지는 모두 주격.'],
+['두 문장을 한 문장으로 바르게 연결한 것은? "This is the library. I often visit it."',['This is the library which I often visit.','This is the library which I often visit it.','This is the library who I often visit.','This is the library what I often visit.','This is the library I often visit it.'],0,'관계대명사가 목적어 it을 대신하므로 it을 또 쓰면 안 돼요.'],
+['의무를 나타내는 표현이 아닌 것은?',["I'm sorry to hear that.",'You have to wear a helmet.','You should pay the fee.','You must follow the rules.','You need to recycle cans.'],0,'"I\'m sorry to hear that."은 유감·공감 표현.'],
+['A: I lost my wallet on the way home. B: ___',['I know how you feel.','Good for you!','You must be proud of yourself.','That sounds like fun.','Congratulations!'],0,'공감 표현: I know how you feel. / That\'s too bad. / I understand.'],
+['A: Can I park my bike here? B: No, you ___ park it here. Please use the bike rack.',['must not','have to','need to','should','must'],0,'금지: must not(~하면 안 된다).'],
+['"tax"의 뜻으로 알맞은 것은?',['세금','요금표','기부금','영수증','이웃'],0,''],
+['"public facility"의 뜻으로 알맞은 것은?',['공공시설','개인 소유물','공장 설비','시민 단체','공공요금'],0,''],
 ['"community"의 뜻으로 알맞은 것은?',['공동체, 지역 사회','의사소통','경쟁','편의 시설','위원회'],0,''],
-['"donate"와 뜻이 가장 가까운 것은?',['give','borrow','sell','steal','keep'],0,'donate: 기부하다.'],
-['"creative"의 뜻은?',['창의적인','반복적인','위험한','평범한','정확한'],0,''],
-['"solve a problem"의 뜻은?',['문제를 해결하다','문제를 만들다','문제를 숨기다','문제를 무시하다','문제를 읽다'],0,''],
+],
+'Lesson 8 Think in New Ways':[
+['This box is as ___ as that one.',['heavy','heavier','heaviest','more heavy','heavily'],0,'as + 원급 + as.'],
+['"내 가방은 네 가방만큼 크지 않다."를 영어로 바르게 옮긴 것은?',['My bag is not as big as yours.','My bag is not as bigger as yours.','My bag is as not big as yours.','My bag is not so big than yours.','My bag is not as big as you.'],0,'비교 대상은 "네 가방" → yours.'],
+['The idea was ___ creative that everyone loved it.',['so','too','very','such','as'],0,'so + 형용사 + that ~: 너무 …해서 ~하다.'],
+['"He was so tired that he couldn\'t walk."와 뜻이 같은 문장은?',['He was too tired to walk.','He was tired enough to walk.','He was so tired to walk.','He was too tired that he could walk.','He was very tired, so he could walk.'],0,'so + 형용사 + that + 주어 + can\'t = too + 형용사 + to부정사.'],
+['어법상 어색한 문장은?',['She runs as fast than her brother.','This bag is as light as a feather.','He is so kind that everyone likes him.','The test was so hard that I failed.','My room is as clean as yours.'],0,'as fast as her brother.'],
+['___ a wonderful idea it is!',['What','How','Which','So','Such'],0,'What + a + 형용사 + 명사 + 주어 + 동사!'],
+['___ beautiful the flowers are!',['How','What','Which','Such','So'],0,'How + 형용사 + 주어 + 동사!'],
+['확신을 나타내는 표현은?',["I'm sure that it will work.",'I doubt that it will work.',"I'm not sure if it will work.","I'm not certain about it.",'Maybe it will not work.'],0,'확신: I\'m sure (that) ~. 불확실: I doubt ~ / I\'m not sure ~.'],
+['A: Do you think this new pencil case will sell well? B: ___ It looks so useful.',["I'm sure it will.",'I doubt it.',"I'm not sure about that.","I'm sorry to hear that.","No, I don't think so."],0,'뒤 문장이 긍정적인 평가이므로 확신 표현이 자연스러워요.'],
+['"solution"의 뜻으로 알맞은 것은?',['해결책','문제','발명품','실수','재료'],0,''],
+['"make a difference"의 뜻으로 알맞은 것은?',['변화를 가져오다','차이를 줄이다','실수를 하다','결정을 미루다','친구를 사귀다'],0,''],
+['"invent"의 뜻으로 알맞은 것은?',['발명하다','초대하다','투자하다','조사하다','포함하다'],0,''],
 ],
 },
 };
+const NPASS={eng:[
+{id:'n-e7',u:'Lesson 7 A Better Community',t:'Taxes in Our Town',p:`Every morning, Minji takes the bus to school. She walks across a clean park, and after school she borrows books from the public library. Have you ever wondered who pays for all these things? The answer is taxes. A tax is money that people and companies pay to the government. The government uses this money for things which everyone in the community needs, such as roads, schools, and fire stations.
+
+There are many kinds of taxes. When you buy a snack at a store, part of the price is a tax. People who work also pay a tax on the money that they earn. Some people think that taxes are only for adults, but that is not true. Even students pay taxes when they buy things.
+
+Without taxes, our town would not have streetlights or clean water. So next time you walk in the park, remember that taxes made it possible. Taxes help us build a better community together.`,qs:[
+['윗글의 주제로 가장 알맞은 것은?',['세금이 우리 생활에 쓰이는 방식','버스를 타는 방법','공공 도서관 이용 규칙','학생의 용돈 관리법','공원을 깨끗하게 지키는 방법'],0,''],
+['윗글의 내용과 일치하지 않는 것은?',['세금은 어른들만 낸다.','정부는 세금으로 도로와 학교를 만든다.','가게에서 사는 물건값의 일부는 세금이다.','일하는 사람은 번 돈에 대해 세금을 낸다.','세금이 없으면 가로등도 없을 것이다.'],0,'"Even students pay taxes when they buy things."'],
+['윗글의 "things which everyone in the community needs"의 which와 쓰임이 같은 것은?',['This is the cake which my mom made.','Which do you like better?','I have a bird which can talk.','Which bus goes to the station?','The dog which is barking is mine.'],0,'목적격 관계대명사(needs의 목적어). 2, 4번은 의문사, 3, 5번은 주격 관계대명사.'],
+]},
+{id:'n-e8',u:'Lesson 8 Think in New Ways',t:'A Small Idea, a Big Change',p:`On rainy days, the hallway of Leo's school was always wet and messy. Students left their wet umbrellas everywhere, and some people slipped on the floor. The teachers asked the students to be more careful, but nothing changed.
+
+Leo thought about the problem for a long time. Then he had an idea. He collected empty plastic bottles and cut them in half. He put them in a long box next to the door. Now every student could put an umbrella into a bottle. The water stayed in the bottles, so the floor stayed dry.
+
+His idea was so simple that everyone was surprised. "What a smart idea!" said his teacher. Leo's solution cost almost nothing, but it worked as well as an expensive umbrella stand. Creative thinking doesn't always need special tools. Sometimes, all you need is to look at a problem in a new way.`,qs:[
+['윗글의 제목으로 가장 알맞은 것은?',['A Small Idea Solved a Big Problem','How to Buy a Good Umbrella','Why Students Love Rainy Days','The Dangers of Plastic Bottles',"A Strict Teacher at Leo's School"],0,''],
+['윗글의 내용과 일치하지 않는 것은?',['선생님들의 요청으로 문제가 바로 해결되었다.','비 오는 날 복도는 젖어 있었다.','Leo는 빈 플라스틱 병을 반으로 잘랐다.','Leo의 방법은 돈이 거의 들지 않았다.','바닥에서 미끄러진 사람도 있었다.'],0,'"…but nothing changed."'],
+['윗글의 "His idea was so simple that everyone was surprised."와 구조가 같은 문장은?',["The box was so heavy that I couldn't lift it.",'He is as tall as his father.','I want you to help me.','How kind you are!','This is the book which I read.'],0,'so + 형용사 + that ~'],
+['윗글의 "it worked as well as an expensive umbrella stand"의 뜻으로 알맞은 것은?',['비싼 우산꽂이만큼 효과가 있었다','비싼 우산꽂이보다 효과가 없었다','비싼 우산꽂이를 대신 샀다','비싼 우산꽂이처럼 값이 비쌌다','비싼 우산꽂이와 함께 쓰였다'],0,'as well as: ~만큼 잘'],
+]}]};
 const EXAM_MATH=['sim','pyth','cent','perm','probd'];
 function genExamMath(){
   const t=pick(EXAM_MATH);let q,a,c,e;
@@ -920,14 +944,17 @@ function buildQuiz(s,review){
   return [...pass,...buildRest(s).slice(0,5-pass.length)];
 }
 function buildExam(s){
-  S.qseen=S.qseen||{};const f=(S.focus||{})[s]||'',rows=f&&NAESIN[s][f]?NAESIN[s][f]:Object.values(NAESIN[s]).flat();
+  S.qseen=S.qseen||{};S.pseen=S.pseen||{};const f=(S.focus||{})[s]||'',rows=f&&NAESIN[s][f]?NAESIN[s][f]:Object.values(NAESIN[s]).flat();
+  const sets=(NPASS[s]||[]).filter(x=>!f||x.u===f);let pass=[];
+  if(sets.length&&Math.random()<.6){const mn=Math.min(...sets.map(x=>S.pseen[x.id]||0)),st=pick(sets.filter(x=>(S.pseen[x.id]||0)===mn));S.pseen[st.id]=mn+1;
+    pass=st.qs.map(r=>({...fromBank(r),h:1,n:1,pid:st.id,c:shuf(r[1])}))}
   const items=shuf(S.custom.filter(x=>x.s===s)).slice(0,2).map(x=>({q:x.q,c:x.c,ans:x.c[x.a],e:x.e||''}));
-  const need=(s==='math'?3:5)-items.length,key=r=>s+'|'+r[0];
+  const room=5-pass.length,need=(s==='math'?3:room)-items.length,key=r=>s+'|'+r[0];
   const pickd=shuf(rows).sort((a,b)=>(S.qseen[key(a)]||0)-(S.qseen[key(b)]||0)).slice(0,Math.max(0,need));
   pickd.forEach(r=>S.qseen[key(r)]=(S.qseen[key(r)]||0)+1);
   items.push(...pickd.map(r=>({...fromBank(r),h:1,n:1})));
-  while(items.length<5)items.push(s==='math'?{...genExamMath(),h:1,n:1}:{...fromBank(pick(rows)),h:1,n:1});
-  return shuf(items).map(x=>({...x,c:shuf(x.c)}));
+  while(items.length<room)items.push(s==='math'?{...genExamMath(),h:1,n:1}:{...fromBank(pick(rows)),h:1,n:1});
+  return [...pass,...shuf(items).slice(0,room).map(x=>({...x,c:shuf(x.c)}))];
 }
 function buildRest(s){
   const custom=shuf(S.custom.filter(x=>x.s===s)).slice(0,2).map(x=>({q:x.q,c:x.c,ans:x.c[x.a],e:x.e||''}));
