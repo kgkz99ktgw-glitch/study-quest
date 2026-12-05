@@ -22,7 +22,7 @@
    COLOUR white paper, ink #14171f, prussian #0b4a7d header band, carmine red-pen #c8102e; subject inks
    TYPE Noto Serif KR for passages and stems, IBM Plex Sans KR for the interface
    LAYOUT one column up to 760px; header band, KPI strip, assignment table; sticky bottom tabs */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#111419);--card:light-dark(#ffffff,#181c23);--ink:light-dark(#14171f,#e9ebef);--mute:light-dark(#5b6270,#9aa2b1);--line:light-dark(#d9dde4,#2a303b);--soft:light-dark(#f3f5f8,#1e232c);--edge:var(--line);--brand:light-dark(#0b4a7d,#5ea3e0);--band:light-dark(#0b4a7d,#0c2742);--pen:light-dark(#c8102e,#ff5d6c);--kor:#b4373f;--eng:#1d6fb8;--math:#c26200;--sci:#0f7c7a;--ok:light-dark(#1b7f4b,#4cc38a);--bad:var(--pen);--gold:#c99a2e}
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#111419);--card:light-dark(#ffffff,#181c23);--ink:light-dark(#14171f,#e9ebef);--mute:light-dark(#5b6270,#9aa2b1);--line:light-dark(#d9dde4,#2a303b);--soft:light-dark(#f3f5f8,#1e232c);--edge:var(--line);--brand:light-dark(#0b4a7d,#5ea3e0);--band:light-dark(#0b4a7d,#0c2742);--pen:light-dark(#c8102e,#ff5d6c);--kor:#b4373f;--eng:#1d6fb8;--math:#c26200;--sci:#0f7c7a;--hist:#7a5a2e;--ok:light-dark(#1b7f4b,#4cc38a);--bad:var(--pen);--gold:#c99a2e}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%;margin:0}
@@ -76,6 +76,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 .qbar i{display:block;height:100%}
 .chip{display:inline-block;border:1px solid var(--line);border-radius:4px;padding:1px 7px;font-size:12px;font-weight:600;white-space:nowrap}
 .chip.wait{border-color:var(--gold);color:var(--gold)}.chip.ok{border-color:var(--ok);color:var(--ok)}.chip.no{color:var(--mute)}
+.dday .dn{font:700 22px/1 var(--sans,inherit);color:var(--pen)}.tt{width:100%;border-collapse:collapse;margin-top:8px;font-size:14px}.tt th{text-align:left;white-space:nowrap;padding:6px 10px 6px 0;font-weight:600;color:var(--mute);width:1%}.tt td{padding:6px 0}.tt tr+tr{border-top:1px solid var(--line)}.tt tr.past{opacity:.45}.tt tr.now td,.tt tr.now th{color:var(--pen)}
 .chip.hard{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .badges{display:flex;gap:6px;flex-wrap:wrap}
 .medal{font-size:12px;border:1px solid var(--line);border-radius:4px;padding:3px 8px;color:var(--ink)}
@@ -159,7 +160,7 @@ details summary{cursor:pointer;font-size:13px;color:var(--brand);font-weight:600
 </head>
 <body>
 <div class="app">
-  <header class="top"><span class="logo">공부 퀘스트<small>영재고 실력반</small></span><span class="who" id="who"></span></header>
+  <header class="top"><span class="logo">공부 퀘스트<small id="mode">영재고 실력반</small></span><span class="who" id="who"></span></header>
   <main id="main"><p style="padding:40px 0;text-align:center" class="mute">불러오는 중…</p></main>
   <nav id="nav">
     <button data-a="go" data-v="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 4h16v16H4z"/><path d="M8 9h8M8 13h8M8 17h5"/></svg>학습</button>
@@ -171,8 +172,10 @@ details summary{cursor:pointer;font-size:13px;color:var(--brand);font-weight:600
 <div id="layer"></div>
 <script>
 {
-const SUBJ={kor:{n:'국어',g:'가'},eng:{n:'영어',g:'Ab'},math:{n:'수학',g:'12'},sci:{n:'과학',g:'H₂O'}};
-const SK=Object.keys(SUBJ);
+const SUBJ={kor:{n:'국어',g:'가'},eng:{n:'영어',g:'Ab'},math:{n:'수학',g:'12'},sci:{n:'과학',g:'H₂O'},hist:{n:'역사',g:'史'}};
+let SK=['kor','eng','math','sci'];
+const EXAMSK=['hist','math','kor','sci','eng'];
+function setSK(){SK=S&&S.mode==='exam'?EXAMSK:['kor','eng','math','sci']}
 const HOSTED=typeof window.claude==='undefined';
 const STANDALONE=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
 const IOS=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
@@ -629,9 +632,220 @@ math:[
 ],
 };
 const passById=id=>{for(const s in PASS)for(const x of PASS[s])if(x.id===id)return x;return null};
+/* ---------- 내신 대비: 2학기 2회 정기시험 (중2) ---------- */
+const EXAM={name:'2학기 2회 정기시험',days:[{d:'2026-12-09',w:'수',subs:[['hist','3교시']]},{d:'2026-12-10',w:'목',subs:[['math','2교시'],['kor','3교시']]},{d:'2026-12-11',w:'금',subs:[['sci','2교시'],['eng','3교시']]}],
+ scope:{kor:'3. 우리말 우리글 ~ 4. 소중한 경험, 빛나는 표현 (115~193쪽), 학습지',hist:'서양사(빈 체제~러시아 혁명) · 중국사(원·명·청, 근대화) · 일본사(고대~제국주의화)',math:'Ⅴ. 도형의 닮음과 피타고라스 정리 ~ Ⅵ. 확률 (182~250쪽)',sci:'Ⅶ. 전기와 자기 ~ Ⅷ. 별과 우주 (241~312쪽), 학습지',eng:'Lesson 7 A Better Community · Lesson 8 Think in New Ways (118~153쪽), 클래스카드 Unit 01~28'}};
+const examDay=s=>{for(const x of EXAM.days)for(const y of x.subs)if(y[0]===s)return {d:x.d,w:x.w,p:y[1]};return null};
+const NAESIN={
+kor:{
+'우리말 우리글':[
+['훈민정음 자음의 기본자가 아닌 것은?',['ㅋ','ㄱ','ㄴ','ㅁ','ㅅ'],0,'자음 기본자는 ㄱ, ㄴ, ㅁ, ㅅ, ㅇ 다섯 자. ㅋ은 ㄱ에 획을 더한 가획자예요.'],
+['"ㄱ"을 만든 원리로 알맞은 것은?',['혀뿌리가 목구멍을 막는 모양을 본떴다.','혀끝이 윗잇몸에 닿는 모양을 본떴다.','입 모양을 본떴다.','이의 모양을 본떴다.','목구멍의 모양을 본떴다.'],0,'ㄴ: 혀끝이 윗잇몸에 닿는 모양, ㅁ: 입 모양, ㅅ: 이 모양, ㅇ: 목구멍 모양.'],
+['"가획"의 원리로 만든 글자끼리 바르게 이어진 것은?',['ㄴ → ㄷ → ㅌ','ㄱ → ㄴ → ㄷ','ㅁ → ㅅ → ㅇ','ㅇ → ㄹ → ㅿ','ㅅ → ㅂ → ㅍ'],0,'소리가 세지는 정도에 따라 기본자에 획을 더했어요. ㅁ → ㅂ → ㅍ, ㅅ → ㅈ → ㅊ도 가획.'],
+['다음 중 가획의 원리와 달리 모양을 다르게 만든 "이체자"는?',['ㄹ','ㄷ','ㅋ','ㅂ','ㅊ'],0,'이체자: ㆁ(옛이응), ㄹ, ㅿ(반치음).'],
+['훈민정음 모음의 기본자 "·, ㅡ, ㅣ"가 본뜬 것을 순서대로 바르게 나열한 것은?',['하늘, 땅, 사람','땅, 하늘, 사람','사람, 하늘, 땅','하늘, 사람, 땅','해, 달, 별'],0,'천(·)·지(ㅡ)·인(ㅣ)을 본떴어요.'],
+['"ㅗ"를 만든 원리로 알맞은 것은?',['기본자 "·"와 "ㅡ"를 합하였다.','기본자 "ㅣ"에 획을 더하였다.','입 모양을 본떴다.','"ㅏ"를 두 번 겹쳐 썼다.','자음 "ㅇ"을 변형하였다.'],0,'ㅗ, ㅏ, ㅜ, ㅓ는 기본자를 한 번 합한 초출자, ㅛ, ㅑ, ㅠ, ㅕ는 재출자예요.'],
+['『훈민정음』 서문에 드러난 창제 정신이 아닌 것은?',['사대 정신','자주 정신','애민 정신','실용 정신','백성을 위한 마음'],0,'"나랏말씀이 중국과 달라"(자주), "어린 백성이 … 불쌍히 여겨"(애민), "쉽게 익혀 날마다 씀에"(실용).'],
+['고유어로만 묶인 것은?',['하늘, 바다, 마음','학교, 하늘, 컴퓨터','버스, 바다, 학생','가방, 사과, 의자','마음, 친구, 시계'],0,'학교·학생·의자·친구는 한자어, 컴퓨터·버스는 외래어예요.'],
+['외래어에 대한 설명으로 알맞은 것은?',['외국에서 들어와 우리말처럼 쓰이는 말이다.','우리말에 원래부터 있던 말이다.','한자를 바탕으로 만든 말이다.','특정 지역에서만 쓰는 말이다.','특정 집단끼리 몰래 쓰는 말이다.'],0,'버스, 컴퓨터처럼 우리말처럼 굳어진 말. 아직 굳어지지 않은 말은 외국어예요.'],
+['세대, 직업, 성별 등 사회적 요인에 따라 달라지는 말은?',['사회 방언','지역 방언','표준어','고유어','한자어'],0,'지역에 따라 달라지면 지역 방언, 사회 집단에 따라 달라지면 사회 방언이에요.'],
+['전문어의 특징으로 알맞은 것은?',['특정 분야에서 정확하고 효율적인 의사소통을 돕는다.','누구나 쉽게 이해할 수 있다.','특정 지역에서만 쓰인다.','짧은 기간 유행하다 사라진다.','다른 사람이 알아듣지 못하게 숨기려고 쓴다.'],0,'예: 의학의 "처방", 법률의 "원고". 일반인은 이해하기 어려울 수 있어요.'],
+['외래어나 외국어를 다듬은 말이 바르게 짝지어진 것은?',['레시피 - 조리법','팁 - 사례금','핫라인 - 뜨거운 줄','스포일러 - 운동선수','힐링 - 치료약'],0,'국립국어원 다듬은 말: 레시피 → 조리법, 팁 → 도움말·봉사료, 핫라인 → 직통 전화, 스포일러 → 영화 헤살꾼(결말 누설자), 힐링 → 치유.'],
+['"동생은 키가 크다."와 문장의 짜임이 같은 것은?',['코끼리는 코가 길다.','나는 사과를 먹었다.','봄이 오면 꽃이 핀다.','비가 오고 바람이 분다.','그는 말도 없이 떠났다.'],0,'"키가 크다", "코가 길다"는 서술절을 안은 문장이에요.'],
+['"봄이 오면 꽃이 핀다."에 대한 설명으로 알맞은 것은?',['앞 절이 뒤 절의 조건이 되는, 종속적으로 이어진 문장이다.','대등하게 이어진 문장이다.','명사절을 안은 문장이다.','서술어가 하나인 홑문장이다.','관형절을 안은 문장이다.'],0,'"-면"은 조건을 나타내는 종속적 연결 어미예요.'],
+['"나는 그가 합격하기를 바란다."에 안긴 절의 종류는?',['명사절','관형절','부사절','서술절','인용절'],0,'"-기"가 붙어 명사처럼 쓰이는 절이에요.'],
+],
+'소중한 경험, 빛나는 표현':[
+['수필의 특성으로 알맞지 않은 것은?',['글 속의 "나"는 작가가 꾸며 낸 허구의 인물이다.','글쓴이의 체험과 생각이 드러난다.','형식이 비교적 자유롭다.','글쓴이의 개성이 잘 드러난다.','일상의 경험에서 깨달음을 얻는 경우가 많다.'],0,'수필의 "나"는 글쓴이 자신이에요. 허구의 "나"는 소설의 특징.'],
+['"그녀의 눈은 호수처럼 맑았다."에 쓰인 표현 방법은?',['직유법','은유법','의인법','대조법','반복법'],0,'"~처럼, ~같이" 등 연결어로 두 대상을 직접 비교하면 직유법.'],
+['"시간은 금이다."에 쓰인 표현 방법은?',['은유법','직유법','과장법','설의법','도치법'],0,'연결어 없이 "A는 B이다"로 빗대면 은유법.'],
+['"바람이 나뭇잎에게 속삭인다."에 쓰인 표현 방법은?',['의인법','직유법','대구법','열거법','반어법'],0,'사람이 아닌 것을 사람처럼 표현했어요.'],
+['"비둘기"가 "평화"를 나타내는 것처럼, 구체적인 대상으로 추상적인 의미를 나타내는 표현 방법은?',['상징','직유','과장','반복','설의'],0,'사회적으로 널리 쓰이는 상징을 관습적 상징, 한 작품 안에서만 쓰이는 것을 개인적(원형적) 상징이라 해요.'],
+['체험을 담은 글을 쓰는 과정을 바르게 나열한 것은?',['계획하기 → 내용 생성하기 → 내용 조직하기 → 표현하기 → 고쳐쓰기','내용 생성하기 → 계획하기 → 표현하기 → 고쳐쓰기 → 내용 조직하기','표현하기 → 계획하기 → 고쳐쓰기 → 내용 생성하기 → 내용 조직하기','계획하기 → 표현하기 → 내용 생성하기 → 내용 조직하기 → 고쳐쓰기','고쳐쓰기 → 계획하기 → 내용 생성하기 → 표현하기 → 내용 조직하기'],0,''],
+['경험을 생생하게 전달하는 표현 방법으로 가장 적절한 것은?',['구체적인 장면과 감각적인 표현을 활용한다.','추상적인 낱말만 골라 쓴다.','사건을 모두 요약해서 한 문장으로 쓴다.','감정은 드러내지 않고 숫자만 쓴다.','다른 사람의 경험을 그대로 옮긴다.'],0,''],
+['"인생은 짧고 예술은 길다."에 쓰인 표현 방법은?',['대조법','점층법','의인법','직유법','반어법'],0,'반대되는 내용을 맞세워 뜻을 뚜렷하게 했어요.'],
+['비유적 표현을 쓰는 효과로 알맞지 않은 것은?',['내용을 객관적인 수치로 정확하게 전달한다.','대상을 새롭게 보게 한다.','글쓴이의 생각과 느낌을 생생하게 전한다.','읽는 이가 장면을 떠올리기 쉽게 한다.','추상적인 생각을 구체적으로 느끼게 한다.'],0,''],
+],
+},
+hist:{
+'서양사(빈 체제~러시아 혁명)':[
+['빈 회의를 주도하며 자유주의와 민족주의 운동을 억압한 오스트리아의 재상은?',['메테르니히','비스마르크','카보우르','나폴레옹','루이 필리프'],0,'빈 체제(1815)는 프랑스 혁명 이전으로 되돌리려는 정통주의를 원칙으로 했어요.'],
+['1830년 프랑스에서 샤를 10세를 몰아내고 루이 필리프를 왕으로 세운 사건은?',['7월 혁명','2월 혁명','3월 혁명','명예혁명','대혁명'],0,'7월 혁명으로 입헌 군주제가 들어섰어요.'],
+['1848년 프랑스 2월 혁명의 결과로 알맞은 것은?',['공화정이 수립되고 남성 보통 선거가 실시되었다.','나폴레옹이 황제가 되었다.','샤를 10세가 왕위에 올랐다.','빈 체제가 처음 성립되었다.','독일 제국이 수립되었다.'],0,'2월 혁명 → 제2공화정. 그 영향으로 오스트리아·프로이센에서 3월 혁명이 일어나 메테르니히가 물러났어요.'],
+['영국 노동자들이 "인민헌장"을 내걸고 선거권 확대를 요구한 운동은?',['차티스트 운동','러다이트 운동','브나로드 운동','양무운동','계몽 운동'],0,'21세 이상 남성 보통 선거, 비밀 투표 등을 요구했어요.'],
+['이탈리아 통일 과정에서 "붉은 셔츠대"를 이끌고 남부를 점령한 뒤 사르데냐 왕에게 바친 인물은?',['가리발디','카보우르','마치니','비스마르크','빌헬름 1세'],0,'사르데냐 재상 카보우르가 중북부를, 가리발디가 남부를 통일 → 1861년 이탈리아 왕국.'],
+['"철혈 정책"으로 군비를 확장해 독일 통일을 이끈 프로이센의 재상은?',['비스마르크','메테르니히','카보우르','레닌','윌슨'],0,'"오늘의 문제는 연설이나 다수결이 아니라 철과 피로써 해결된다."'],
+['독일 통일 과정을 순서대로 바르게 나열한 것은?',['관세 동맹 → 프로이센·오스트리아 전쟁 → 프로이센·프랑스 전쟁 → 독일 제국 수립','프로이센·프랑스 전쟁 → 관세 동맹 → 독일 제국 수립 → 프로이센·오스트리아 전쟁','관세 동맹 → 독일 제국 수립 → 프로이센·프랑스 전쟁 → 프로이센·오스트리아 전쟁','독일 제국 수립 → 관세 동맹 → 프로이센·오스트리아 전쟁 → 프로이센·프랑스 전쟁','프로이센·오스트리아 전쟁 → 관세 동맹 → 독일 제국 수립 → 프로이센·프랑스 전쟁'],0,'관세 동맹(1834) → 프·오 전쟁(1866) → 프·프 전쟁(1870) → 독일 제국(1871).'],
+['크림 전쟁 패배 후 러시아의 알렉산드르 2세가 추진한 개혁은?',['농노 해방령','인민헌장','권리 장전','노예 해방 선언','곡물법 폐지'],0,'1861년 농노 해방령을 내렸지만 개혁은 불충분했어요.'],
+['미국 남북 전쟁 중 링컨이 발표한 것은?',['노예 해방 선언','독립 선언','먼로 선언','인권 선언','14개조 평화 원칙'],0,'1863년 노예 해방 선언 → 북부 승리(1865).'],
+['영국에서 산업 혁명이 가장 먼저 일어난 배경이 아닌 것은?',['노동조합이 일찍부터 발달하였다.','석탄과 철 같은 지하자원이 풍부하였다.','인클로저 운동으로 많은 노동력이 생겼다.','넓은 해외 식민지를 시장으로 확보하였다.','시민 혁명으로 정치가 안정되었다.'],0,'노동조합은 산업 혁명 이후 노동 문제가 커지면서 발달했어요.'],
+['제국주의 국가들이 침략을 정당화하는 데 이용한 이론은?',['사회 진화론','계몽사상','중체서용','삼민주의','민족 자결주의'],0,'생물 진화론을 사회에 적용해 "우월한 민족이 열등한 민족을 지배하는 것은 당연하다"고 주장했어요.'],
+['영국의 아프리카 종단 정책과 프랑스의 횡단 정책이 충돌한 사건은?',['파쇼다 사건','사라예보 사건','모로코 사건','세포이 항쟁','피의 일요일 사건'],0,'1898년 수단의 파쇼다에서 충돌, 프랑스가 물러났어요.'],
+['제1차 세계 대전의 직접적인 계기가 된 사건은?',['사라예보 사건','파쇼다 사건','피의 일요일 사건','진주만 공격','베를린 회의'],0,'1914년 오스트리아 황태자 부부가 사라예보에서 세르비아 청년에게 암살됐어요.'],
+['제1차 세계 대전 직전 "3국 협상"을 맺은 나라로 바르게 묶인 것은?',['영국, 프랑스, 러시아','독일, 오스트리아, 이탈리아','영국, 독일, 미국','프랑스, 이탈리아, 일본','러시아, 오스트리아, 독일'],0,'3국 동맹: 독일·오스트리아·이탈리아.'],
+['미국이 제1차 세계 대전에 참전한 계기는?',['독일의 무제한 잠수함 작전','사라예보 사건','러시아 혁명','파쇼다 사건','베르사유 조약'],0,'1917년 참전 → 연합국 승리.'],
+['파리 강화 회의에서 미국 대통령 윌슨이 제시한 원칙으로, 각 민족이 스스로 운명을 결정해야 한다는 것은?',['민족 자결주의','정통주의','사회 진화론','제국주의','고립주의'],0,'14개조 평화 원칙. 국제 연맹 창설도 제안했어요.'],
+['1905년 러시아에서 평화 시위를 하던 군중에게 군대가 발포한 사건은?',['피의 일요일 사건','파쇼다 사건','2월 혁명','3월 혁명','무술정변'],0,'이후 니콜라이 2세는 의회(두마) 설치를 약속했어요.'],
+['1917년 러시아 3월 혁명의 결과로 알맞은 것은?',['니콜라이 2세가 물러나고 임시 정부가 수립되었다.','레닌이 소비에트 정부를 세웠다.','농노 해방령이 발표되었다.','소련이 수립되었다.','신경제 정책이 실시되었다.'],0,'3월 혁명 → 임시 정부, 11월 혁명 → 레닌의 볼셰비키가 소비에트 정부 수립.'],
+['레닌이 혁명 후 경제 회복을 위해 소규모 사기업과 개인 상거래를 일부 허용한 정책은?',['신경제 정책(NEP)','농노 해방령','5개년 계획','뉴딜 정책','양무운동'],0,'1922년에는 소비에트 사회주의 공화국 연방(소련)이 수립돼요.'],
+],
+'중국사(원·명·청, 근대화)':[
+['원의 신분 제도에서 가장 아래에 놓인 계층은?',['남인(남송 지배를 받던 사람들)','몽골인','색목인','한인(금 지배를 받던 사람들)','귀족'],0,'몽골 제일주의: 몽골인 > 색목인(서역인) > 한인 > 남인.'],
+['원 시기의 사실로 알맞은 것은?',['역참제를 실시하여 동서 교류가 활발하였다.','과거제를 처음 실시하였다.','정화가 대항해를 하였다.','변발을 강요하였다.','일조편법을 실시하였다.'],0,'마르코 폴로가 『동방견문록』을 남겼어요.'],
+['명을 세운 주원장(홍무제)이 실시한 정책은?',['이갑제를 실시하고 육유를 반포하였다.','지정은제를 실시하였다.','만한 병용제를 실시하였다.','변법자강 운동을 추진하였다.','역참제를 처음 실시하였다.'],0,'이갑제: 농촌 조직, 육유: 백성 교화를 위한 여섯 가지 가르침.'],
+['명의 영락제 때 있었던 일로 알맞은 것은?',['정화가 대함대를 이끌고 동남아시아와 아프리카까지 원정하였다.','아편 전쟁이 일어났다.','태평천국 운동이 일어났다.','쿠빌라이가 대도로 수도를 옮겼다.','건륭제가 영토를 넓혔다.'],0,'영락제는 베이징으로 수도를 옮기고 정화의 원정을 지원했어요.'],
+['명 후기에 여러 세금을 하나로 합쳐 은으로 내게 한 제도는?',['일조편법','지정은제','양세법','이갑제','균전제'],0,'청에서는 인두세를 토지세에 포함한 지정은제를 실시했어요.'],
+['청의 한족 통치 정책 중 "회유책"에 해당하는 것은?',['중요 관직에 만주족과 한족을 함께 임명하였다.','변발을 강요하였다.','문자의 옥을 일으켰다.','반청 서적을 금지하였다.','한족의 비판을 엄하게 처벌하였다.'],0,'만한 병용제·과거제·대규모 편찬 사업은 회유책, 변발·문자의 옥·금서는 강압책.'],
+['아편 전쟁의 결과 청과 영국이 맺은 조약은?',['난징 조약','시모노세키 조약','베이징 조약','포츠머스 조약','베르사유 조약'],0,'홍콩 할양, 상하이 등 5개 항구 개항, 공행 폐지.'],
+['홍수전이 "멸만흥한"을 내세우고 토지 균등 분배(천조전무 제도)를 주장한 운동은?',['태평천국 운동','양무운동','의화단 운동','변법자강 운동','신해혁명'],0,'남녀평등, 악습 폐지도 주장했어요.'],
+['"중국의 전통을 바탕으로 서양의 기술을 받아들인다(중체서용)"를 내세운 근대화 운동은?',['양무운동','변법자강 운동','태평천국 운동','신해혁명','의화단 운동'],0,'이홍장·증국번 등이 군수 공장을 세웠지만 청일 전쟁 패배로 한계가 드러났어요.'],
+['캉유웨이와 량치차오가 광서제와 함께 입헌 군주제를 추진했으나 서태후 세력의 정변으로 실패한 운동은?',['변법자강 운동','양무운동','신해혁명','태평천국 운동','5·4 운동'],0,'무술정변(1898)으로 100여 일 만에 실패했어요.'],
+['"청을 도와 서양을 몰아내자(부청멸양)"를 내건 운동은?',['의화단 운동','태평천국 운동','양무운동','변법자강 운동','신해혁명'],0,'8개국 연합군에게 진압되고 신축 조약을 맺었어요.'],
+['1911년 신해혁명의 결과로 알맞은 것은?',['중화민국이 수립되었다.','청이 건국되었다.','난징 조약이 체결되었다.','양무운동이 시작되었다.','원이 멸망하였다.'],0,'쑨원이 임시 대총통이 되어 1912년 중화민국 수립. 삼민주의: 민족·민권·민생.'],
+['중국 근대화 운동을 일어난 순서대로 바르게 나열한 것은?',['태평천국 운동 → 양무운동 → 변법자강 운동 → 의화단 운동 → 신해혁명','양무운동 → 태평천국 운동 → 의화단 운동 → 변법자강 운동 → 신해혁명','태평천국 운동 → 변법자강 운동 → 양무운동 → 신해혁명 → 의화단 운동','의화단 운동 → 양무운동 → 태평천국 운동 → 신해혁명 → 변법자강 운동','변법자강 운동 → 태평천국 운동 → 양무운동 → 의화단 운동 → 신해혁명'],0,''],
+],
+'일본사(고대~제국주의화)':[
+['645년 당의 율령 체제를 본받아 천황 중심의 중앙 집권 국가를 만들려 한 개혁은?',['다이카 개신','메이지 유신','산킨코타이','폐번치현','다이묘 개혁'],0,''],
+['헤이안 시대 일본 고유의 문화가 발달하며 만들어진 문자는?',['가나 문자','한글','한자','알파벳','이두'],0,'국풍 문화: 가나 문자, 『겐지 이야기』 등.'],
+['미나모토노 요리토모가 세운 일본 최초의 무사 정권은?',['가마쿠라 막부','무로마치 막부','에도 막부','야마토 정권','메이지 정부'],0,'쇼군이 실권을 잡는 막부 정치가 시작됐어요.'],
+['전국 시대를 통일하고 조선을 침략한 인물은?',['도요토미 히데요시','도쿠가와 이에야스','미나모토노 요리토모','오다 노부나가','쇼토쿠 태자'],0,'1592년 임진왜란.'],
+['에도 막부가 다이묘를 통제하기 위해 다이묘를 일정 기간 에도에 머물게 한 제도는?',['산킨코타이 제도','다이카 개신','폐번치현','징병제','이갑제'],0,'도쿠가와 이에야스가 에도 막부를 열었어요.'],
+['에도 시대 나가사키를 통해 네덜란드에서 들어온 서양 학문은?',['난학','양명학','고증학','국학','성리학'],0,'네덜란드(화란)의 학문이라는 뜻이에요.'],
+['1854년 미국 페리 함대의 압력으로 일본이 개항하며 맺은 조약은?',['미일 화친 조약','시모노세키 조약','포츠머스 조약','난징 조약','강화도 조약'],0,'1858년에는 불평등 조약인 미일 수호 통상 조약을 맺었어요.'],
+['메이지 유신 때의 개혁이 아닌 것은?',['산킨코타이 제도를 강화하였다.','번을 폐지하고 현을 두었다(폐번치현).','징병제를 실시하였다.','신분제를 폐지하였다.','근대 교육 제도를 마련하였다.'],0,'산킨코타이는 에도 막부의 제도예요.'],
+['1889년 일본이 공포한, 천황에게 강력한 권한을 준 헌법은?',['대일본 제국 헌법','바이마르 헌법','권리 장전','인민헌장','중화민국 임시 약법'],0,'형식은 입헌 군주제지만 천황 주권을 명시했어요.'],
+['청일 전쟁 후 맺은 시모노세키 조약의 내용으로 알맞은 것은?',['청은 일본에 타이완과 랴오둥반도를 넘겨주었다.','일본이 홍콩을 차지하였다.','러시아가 한국에 대한 우월권을 얻었다.','일본이 미국에 항구를 열었다.','청이 5개 항구를 영국에 개항하였다.'],0,'이후 러시아·프랑스·독일의 삼국 간섭으로 랴오둥반도는 반환했어요.'],
+['러일 전쟁 후 맺어져 일본이 한국에 대한 독점적 지배권을 인정받은 조약은?',['포츠머스 조약','시모노세키 조약','난징 조약','미일 화친 조약','베르사유 조약'],0,'1905년. 일본은 1910년 한국을 강제 병합했어요.'],
+],
+},
+math:{
+'도형의 닮음':[
+['닮음비가 2 : 3인 두 삼각형에서 작은 삼각형의 넓이가 8 cm²일 때, 큰 삼각형의 넓이는?',['18 cm²','12 cm²','16 cm²','27 cm²','24 cm²'],0,'넓이의 비 = 2² : 3² = 4 : 9 → 8 × 9/4.'],
+['닮음비가 3 : 5인 두 원기둥의 부피의 비는?',['27 : 125','9 : 25','3 : 5','6 : 10','9 : 15'],0,'부피의 비 = 닮음비의 세제곱.'],
+['두 삼각형이 닮음이 되는 조건이 아닌 것은?',['두 쌍의 대응변의 길이의 비가 같다.','세 쌍의 대응변의 길이의 비가 같다.','두 쌍의 대응각의 크기가 각각 같다.','두 쌍의 대응변의 길이의 비가 같고, 그 끼인각의 크기가 같다.','세 쌍의 대응각의 크기가 각각 같다.'],0,'두 변의 비만으로는 부족하고 그 끼인각이 같아야 해요(SAS 닮음).'],
+['∠A = 90°인 직각삼각형 ABC의 꼭짓점 A에서 빗변에 내린 수선의 발을 D라 하자. BD = 9, CD = 16일 때 AD의 길이는?',['12','10','15','13','25'],0,'AD² = BD × CD = 144.'],
+['위 삼각형(BD = 9, CD = 16)에서 AB의 길이는?',['15','12','20','25','9'],0,'AB² = BD × BC = 9 × 25 = 225.'],
+['삼각형 ABC에서 두 변 AB, AC의 중점을 각각 M, N이라 하자. BC = 14일 때 MN의 길이는?',['7','14','28','5','3.5'],0,'삼각형의 두 변의 중점을 연결한 선분은 나머지 변과 평행하고 길이는 그 절반.'],
+['삼각형 ABC에서 변 BC에 평행한 직선이 AB, AC와 만나는 점을 D, E라 하자. AD = 6, DB = 4, AE = 9일 때 EC의 길이는?',['6','4','8','13.5','5'],0,'AD : DB = AE : EC → 6 : 4 = 9 : EC.'],
+['삼각형 ABC의 무게중심을 G, 중선을 AD라 하자. AD = 12일 때 GD의 길이는?',['4','6','8','3','12'],0,'무게중심은 중선을 꼭짓점으로부터 2 : 1로 나눠요.'],
+['넓이가 36 cm²인 삼각형 ABC의 무게중심을 G라 할 때, 삼각형 GBC의 넓이는?',['12 cm²','6 cm²','18 cm²','9 cm²','24 cm²'],0,'무게중심과 세 꼭짓점을 이으면 넓이가 같은 삼각형 3개로 나뉘어요.'],
+['축척이 1 : 50000인 지도에서 4 cm인 거리의 실제 거리는?',['2 km','20 km','200 m','12.5 km','4 km'],0,'4 × 50000 = 200000 cm = 2 km.'],
+['같은 시각, 길이 1.5 m인 막대의 그림자가 2 m이고 나무의 그림자가 8 m일 때 나무의 높이는?',['6 m','4 m','10.7 m','5.5 m','12 m'],0,'1.5 : 2 = h : 8 (닮은 삼각형).'],
+['닮은 두 정사각뿔의 겉넓이의 비가 4 : 9일 때, 부피의 비는?',['8 : 27','4 : 9','2 : 3','16 : 81','6 : 9'],0,'겉넓이비 4 : 9 → 닮음비 2 : 3 → 부피비 8 : 27.'],
+],
+'피타고라스 정리':[
+['빗변의 길이가 25이고 다른 한 변의 길이가 7인 직각삼각형의 나머지 한 변의 길이는?',['24','18','26','20','32'],0,'25² − 7² = 625 − 49 = 576 = 24².'],
+['세 변의 길이가 다음과 같은 삼각형 중 직각삼각형이 아닌 것은?',['4, 5, 6','5, 12, 13','8, 15, 17','7, 24, 25','9, 12, 15'],0,'4² + 5² = 41 ≠ 36.'],
+['세 변의 길이가 5, 6, 8인 삼각형은 어떤 삼각형일까요?',['둔각삼각형','예각삼각형','직각삼각형','정삼각형','이등변삼각형'],0,'8² = 64 > 5² + 6² = 61 → 가장 긴 변의 대각이 둔각.'],
+['세 변의 길이가 6, 7, 8인 삼각형은 어떤 삼각형일까요?',['예각삼각형','둔각삼각형','직각삼각형','이등변삼각형','만들 수 없다'],0,'8² = 64 < 6² + 7² = 85.'],
+['가로 12 cm, 세로 5 cm인 직사각형의 대각선의 길이는?',['13 cm','17 cm','15 cm','11 cm','14 cm'],0,''],
+['좌표평면 위의 두 점 (1, 2), (4, 6) 사이의 거리는?',['5','7','25','4','6'],0,'가로 3, 세로 4인 직각삼각형의 빗변.'],
+['직각삼각형의 세 변을 각각 한 변으로 하는 정사각형을 그렸다. 두 작은 정사각형의 넓이가 9, 16일 때 가장 큰 정사각형의 넓이는?',['25','7','144','12.5','5'],0,'피타고라스 정리의 넓이 해석: 9 + 16.'],
+['두 대각선의 길이가 16, 12인 마름모의 한 변의 길이는?',['10','14','20','8','28'],0,'대각선은 서로를 수직이등분 → 8과 6의 직각삼각형.'],
+['한 변의 길이가 6인 정사각형 ABCD에서 변 BC의 중점을 M이라 할 때 AM²의 값은?',['45','36','40','54','72'],0,'AB = 6, BM = 3 → 36 + 9.'],
+],
+'경우의 수':[
+['주사위 한 개를 던질 때, 3의 배수 또는 5의 눈이 나오는 경우의 수는?',['3','2','4','5','6'],0,'3의 배수 2가지(3, 6) + 5 1가지. 동시에 일어나지 않으면 합의 법칙.'],
+['티셔츠 3종류와 바지 4종류 중에서 하나씩 골라 입는 경우의 수는?',['12','7','4','3','24'],0,'곱의 법칙.'],
+['A, B, C, D 네 명을 한 줄로 세우는 경우의 수는?',['24','12','16','4','10'],0,'4 × 3 × 2 × 1.'],
+['0, 1, 2, 3이 적힌 카드 4장 중 2장으로 만들 수 있는 두 자리 자연수의 개수는?',['9','12','16','6','8'],0,'십의 자리에 0이 올 수 없음: 3 × 3.'],
+['5명 중에서 회장 1명, 부회장 1명을 뽑는 경우의 수는?',['20','10','25','9','5'],0,'자격이 다르면 순서 있음: 5 × 4.'],
+['5명 중에서 대표 2명을 뽑는 경우의 수는?',['10','20','25','5','15'],0,'자격이 같으면 같은 쌍이 두 번 세어짐: 5 × 4 ÷ 2.'],
+['동전 2개와 주사위 1개를 동시에 던질 때 일어나는 모든 경우의 수는?',['24','12','8','36','10'],0,'2 × 2 × 6.'],
+['A, B, C, D, E 다섯 명을 한 줄로 세울 때 A가 맨 앞에 서는 경우의 수는?',['24','120','20','60','12'],0,'나머지 4명을 세우면 4!.'],
+],
+'확률':[
+['서로 다른 주사위 2개를 던질 때, 두 눈의 수의 합이 5일 확률은?',['1/9','1/6','5/36','1/12','1/4'],0,'(1,4), (2,3), (3,2), (4,1): 4/36.'],
+['동전 3개를 던질 때, 적어도 한 개는 앞면이 나올 확률은?',['7/8','1/8','3/8','1/2','3/4'],0,'1 − (모두 뒷면일 확률).'],
+['빨간 공 3개, 파란 공 2개가 든 주머니에서 공을 한 개씩 두 번 꺼낼 때, 꺼낸 공을 다시 넣지 않는다면 두 번 모두 빨간 공일 확률은?',['3/10','9/25','3/5','6/25','2/5'],0,'3/5 × 2/4.'],
+['위 주머니에서 꺼낸 공을 다시 넣고 두 번 꺼낼 때, 두 번 모두 빨간 공일 확률은?',['9/25','3/10','3/5','6/25','1/5'],0,'3/5 × 3/5.'],
+['A가 목표물을 맞힐 확률은 3/4, B가 맞힐 확률은 2/3이다. 두 사람이 한 번씩 쏠 때 적어도 한 사람이 맞힐 확률은?',['11/12','1/2','5/12','1/12','17/12'],0,'1 − (둘 다 못 맞힐 확률) = 1 − 1/4 × 1/3.'],
+['확률에 대한 설명으로 옳지 않은 것은?',['어떤 사건이 일어날 확률은 1보다 클 수 있다.','반드시 일어나는 사건의 확률은 1이다.','절대로 일어나지 않는 사건의 확률은 0이다.','사건 A가 일어나지 않을 확률은 1 − (A가 일어날 확률)이다.','확률 p의 범위는 0 ≤ p ≤ 1이다.'],0,''],
+['내일 비가 올 확률은 30%, 모레 비가 올 확률은 40%이다. 이틀 모두 비가 오지 않을 확률은? (두 사건은 서로 영향을 주지 않는다.)',['42%','12%','30%','58%','70%'],0,'0.7 × 0.6 = 0.42.'],
+['1부터 5까지의 숫자 카드 5장 중 2장을 뽑아 두 자리 자연수를 만들 때, 그 수가 짝수일 확률은?',['2/5','1/2','3/5','1/5','1/4'],0,'일의 자리가 2 또는 4 → 2 × 4 = 8, 전체 5 × 4 = 20.'],
+['주사위 한 개를 두 번 던질 때, 처음에는 짝수, 두 번째에는 3의 배수가 나올 확률은?',['1/6','1/2','1/3','5/6','1/4'],0,'1/2 × 1/3.'],
+],
+},
+sci:{
+'Ⅶ. 전기와 자기':[
+['두 물체를 마찰할 때 한 물체에서 다른 물체로 이동하는 것은?',['전자','양성자','원자핵','중성자','원자'],0,'전자를 잃은 물체는 (+), 얻은 물체는 (−)로 대전돼요.'],
+['털가죽으로 플라스틱 막대를 문질렀더니 막대가 (−)전하를 띠었다. 이에 대한 설명으로 옳은 것은?',['털가죽의 전자가 막대로 이동하였다.','막대의 전자가 털가죽으로 이동하였다.','털가죽의 양성자가 막대로 이동하였다.','막대의 양성자가 털가죽으로 이동하였다.','마찰로 전자가 새로 만들어졌다.'],0,'털가죽은 전자를 잃어 (+)로 대전돼요.'],
+['(+)대전체를 대전되지 않은 검전기의 금속판에 가까이 가져갔을 때의 설명으로 옳은 것은?',['금속판은 (−), 금속박은 (+)로 대전되어 금속박이 벌어진다.','금속판은 (+), 금속박은 (−)로 대전되어 금속박이 오므라든다.','금속판과 금속박 모두 (−)로 대전된다.','전자가 대전체로 이동한다.','금속박은 변화가 없다.'],0,'정전기 유도: 전자가 대전체 쪽(금속판)으로 끌려와요.'],
+['전류의 방향과 전자의 이동 방향에 대한 설명으로 옳은 것은?',['전류는 (+)극 → (−)극, 전자는 (−)극 → (+)극으로 이동한다.','둘 다 (+)극에서 (−)극으로 이동한다.','둘 다 (−)극에서 (+)극으로 이동한다.','전류는 (−)극 → (+)극, 전자는 (+)극 → (−)극으로 이동한다.','전자는 움직이지 않는다.'],0,'전류의 방향은 전자가 발견되기 전에 정해졌어요.'],
+['전류계와 전압계를 회로에 연결하는 방법으로 옳은 것은?',['전류계는 직렬, 전압계는 병렬로 연결한다.','전류계는 병렬, 전압계는 직렬로 연결한다.','둘 다 직렬로 연결한다.','둘 다 병렬로 연결한다.','전원 장치에 직접 연결한다.'],0,'측정값을 모를 때는 가장 큰 (−)단자부터 연결해요.'],
+['4 Ω의 저항에 2 A의 전류가 흐를 때 저항에 걸린 전압은?',['8 V','2 V','0.5 V','6 V','16 V'],0,'V = IR.'],
+['같은 물질로 된 니크롬선의 저항에 대한 설명으로 옳은 것은?',['길이가 길수록, 단면적이 작을수록 저항이 크다.','길이가 짧을수록 저항이 크다.','단면적이 클수록 저항이 크다.','길이와 저항은 관계가 없다.','전압이 클수록 저항이 크다.'],0,'저항은 길이에 비례, 단면적에 반비례.'],
+['3 Ω과 6 Ω 저항을 직렬로 연결하고 9 V 전압을 걸었을 때 회로에 흐르는 전류는?',['1 A','3 A','1.5 A','4.5 A','2 A'],0,'전체 저항 9 Ω → 9 V ÷ 9 Ω.'],
+['3 Ω과 6 Ω 저항을 병렬로 연결하고 6 V 전압을 걸었을 때 전체 전류는?',['3 A','1 A','2 A','0.67 A','9 A'],0,'각 저항에 6 V: 2 A + 1 A.'],
+['가정의 전기 기구를 병렬로 연결하는 까닭으로 옳은 것은?',['각 기구에 같은 전압이 걸리고, 하나를 꺼도 나머지는 작동하기 때문이다.','전체 저항이 커지기 때문이다.','각 기구에 같은 전류가 흐르기 때문이다.','전기 요금이 줄어들기 때문이다.','전선이 덜 필요하기 때문이다.'],0,''],
+['직선 도선 주위의 자기장 방향을 찾는 방법은?',['오른손 엄지를 전류 방향으로 하고 네 손가락으로 감아쥔 방향','오른손 네 손가락을 전류 방향으로 감아쥘 때 엄지 방향','왼손 엄지를 전류 방향으로 할 때 손바닥 방향','전류와 같은 방향','전류와 반대 방향'],0,'코일에서는 네 손가락을 전류 방향으로 감아쥐면 엄지가 N극.'],
+['전동기가 회전하는 원리로 옳은 것은?',['자기장 속에서 전류가 흐르는 도선이 힘을 받는다.','마찰로 전기가 생긴다.','정전기 유도가 일어난다.','전자가 원자핵에서 떨어져 나온다.','저항이 열을 낸다.'],0,'선풍기, 세탁기 등에 쓰여요.'],
+['자기장 속에서 도선이 받는 힘을 크게 하는 방법으로 옳은 것은?',['도선에 흐르는 전류를 세게 한다.','전류의 방향을 바꾼다.','자석의 극을 바꾼다.','도선을 자기장과 나란하게 놓는다.','전류를 끊는다.'],0,'자석의 세기를 강하게 해도 돼요. 방향을 바꾸면 힘의 방향만 바뀌어요.'],
+['전자석의 세기를 강하게 하는 방법이 아닌 것은?',['코일을 감은 방향을 바꾼다.','코일을 감은 수를 늘린다.','코일에 흐르는 전류를 세게 한다.','코일 속에 철심을 넣는다.','더 강한 전원을 쓴다.'],0,'감은 방향을 바꾸면 극만 바뀌어요.'],
+],
+'Ⅷ. 별과 우주':[
+['시차에 대한 설명으로 옳은 것은?',['관측자로부터 물체까지의 거리가 멀수록 시차는 작아진다.','거리가 멀수록 시차가 커진다.','시차는 물체의 크기에 비례한다.','시차는 거리와 관계없다.','가까운 별일수록 시차가 작다.'],0,''],
+['연주 시차에 대한 설명으로 옳은 것은?',['지구 공전 궤도의 양 끝에서 측정한 별의 시차의 1/2이다.','지구 자전으로 생기는 시차이다.','모든 별의 연주 시차는 같다.','멀리 있는 별일수록 크다.','달의 공전으로 생긴다.'],0,'연주 시차가 생기는 것은 지구가 공전한다는 증거예요.'],
+['연주 시차가 0.5″인 별까지의 거리는?',['2 pc','0.5 pc','5 pc','20 pc','1 pc'],0,'거리(pc) = 1 ÷ 연주 시차(″).'],
+['1 pc은 약 몇 광년일까요?',['약 3.26광년','약 1광년','약 10광년','약 0.3광년','약 100광년'],0,'연주 시차가 1″인 별까지의 거리.'],
+['같은 밝기의 별을 현재 거리의 2배 거리로 옮기면 밝기는 어떻게 될까요?',['1/4배','1/2배','2배','4배','변화 없음'],0,'밝기는 거리의 제곱에 반비례.'],
+['1등급 별은 6등급 별보다 약 몇 배 밝을까요?',['100배','5배','6배','2.5배','10배'],0,'1등급 차이 ≈ 2.5배, 5등급 차이 = 100배.'],
+['절대 등급에 대한 설명으로 옳은 것은?',['별이 10 pc 거리에 있다고 가정했을 때의 밝기 등급이다.','눈에 보이는 밝기 등급이다.','별의 표면 온도를 나타낸다.','숫자가 클수록 실제로 밝다.','별까지의 거리가 1 pc일 때의 등급이다.'],0,'겉보기 등급은 눈에 보이는 밝기.'],
+['표면 온도가 가장 높은 별의 색은?',['청색','적색','황색','주황색','백색'],0,'청 > 청백 > 백 > 황백 > 황 > 주황 > 적.'],
+['우리은하를 옆에서 본 모양으로 옳은 것은?',['중심부가 볼록한 원반 모양','완전한 구 모양','정육면체 모양','막대 모양','고리 모양'],0,'위에서 보면 막대 나선 모양.'],
+['우리은하에서 태양계의 위치로 옳은 것은?',['은하 중심에서 약 3만 광년 떨어진 나선팔','은하의 정중앙','은하 중심의 막대 부분','은하 바깥의 헤일로','은하 중심에서 약 3광년 떨어진 곳'],0,'우리은하의 지름은 약 10만 광년.'],
+['우리나라에서 은하수가 여름철에 더 밝고 넓게 보이는 까닭은?',['여름철 밤하늘이 우리은하의 중심 방향이기 때문이다.','여름에는 별이 더 많이 태어나기 때문이다.','여름에는 지구가 태양에 가장 가깝기 때문이다.','겨울에는 은하수가 사라지기 때문이다.','여름에는 달이 뜨지 않기 때문이다.'],0,'궁수자리 방향이 은하 중심이에요.'],
+['구상 성단의 특징으로 옳은 것은?',['나이가 많은 붉은 별들이 공 모양으로 빽빽하게 모여 있다.','젊고 푸른 별들이 엉성하게 모여 있다.','주로 나선팔에 분포한다.','별이 수십 개 정도로 적다.','성간 물질이 빛을 내는 것이다.'],0,'산개 성단: 젊고 푸른 별, 나선팔에 분포.'],
+['주변 별빛을 반사하여 주로 푸르게 보이는 성운은?',['반사 성운','방출 성운','암흑 성운','구상 성단','산개 성단'],0,'방출 성운: 스스로 빛(붉게), 암흑 성운: 뒤쪽 빛을 가림.'],
+['풍선 모형 실험으로 알 수 있는 우주 팽창의 특징이 아닌 것은?',['우주에는 팽창의 중심이 있다.','은하들은 서로 멀어진다.','멀리 있는 은하일수록 빨리 멀어진다.','우주는 팽창하고 있다.','어느 은하에서 보아도 다른 은하가 멀어진다.'],0,'우주 팽창에는 특정한 중심이 없어요.'],
+['우주가 매우 뜨겁고 밀도가 높은 한 점에서 대폭발로 시작되었다는 이론은?',['대폭발 우주론(빅뱅 우주론)','정상 우주론','지구 중심설','판 구조론','대륙 이동설'],0,''],
+['우주 망원경을 이용하는 까닭으로 옳은 것은?',['지구 대기의 영향을 받지 않고 관측할 수 있기 때문이다.','별에 더 가까이 가기 위해서이다.','낮에만 관측하기 위해서이다.','지구의 중력을 측정하기 위해서이다.','망원경 크기를 작게 하기 위해서이다.'],0,''],
+],
+},
+eng:{
+'문법(Lesson 7·8 공통)':[
+['This is the book ___ I bought yesterday.',['which','who','whose','what','where'],0,'사물 선행사 + 목적격 관계대명사 which(that). 목적격은 생략할 수도 있어요.'],
+['He was ___ tired that he fell asleep on the bus.',['so','too','very','such','enough'],0,'so + 형용사 + that: 너무 ~해서 …하다.'],
+['The box is too heavy ___ me to carry.',['for','of','to','with','by'],0,'to부정사의 의미상 주어: for + 목적격.'],
+['It was kind ___ you to help the old lady.',['of','for','to','with','at'],0,'kind, nice, wise 등 사람의 성품 형용사 뒤에는 of + 목적격.'],
+['Can you tell me ___?',['where the station is','where is the station','where the station','is where the station','where does the station'],0,'간접의문문: 의문사 + 주어 + 동사.'],
+['I wonder ___ he will join our club.',['if','that','what','which','because'],0,'"~인지 아닌지"는 if/whether.'],
+['___ you need is a little rest.',['What','That','Which','Who','It'],0,'선행사를 포함한 관계대명사 what = the thing which.'],
+['Reading books ___ good for your mind.',['is','are','be','were','have'],0,'동명사 주어는 단수 취급.'],
+['I saw him ___ the street.',['cross','to cross','crossed','crosses','be crossed'],0,'지각동사 + 목적어 + 동사원형(또는 -ing).'],
+['My teacher wants us ___ harder.',['to study','study','studying','studied','studies'],0,'want + 목적어 + to부정사.'],
+['These cookies were made ___ my sister.',['by','to','of','for','at'],0,'수동태: be + p.p. + by 행위자.'],
+['Every student ___ a different idea.',['has','have','are','were','having'],0,'every + 단수명사 → 단수 동사.'],
+['She is as tall ___ her brother.',['as','than','so','like','that'],0,'as + 원급 + as.'],
+['The volunteers helped us ___ the park.',['clean','to cleaning','cleaned','cleans','be cleaned'],0,'help + 목적어 + (to) 동사원형.'],
+],
+'의사소통·어휘':[
+['걱정을 나타내는 표현은?',["I'm worried about the test.","I'm looking forward to the trip.","That sounds great.","Thank you for your help.","Why don't we go together?"],0,''],
+['상대방이 알고 있는지 묻는 표현은?',['Have you heard about the new library?','What do you think about it?','How about going to the library?','I hope you like the library.','Can I borrow this book?'],0,'Do you know about ~? 도 같은 기능.'],
+['제안하는 표현이 아닌 것은?',["I'm sorry, but I can't.","How about planting trees?","Why don't we clean the park?","Let's pick up the trash.","What about joining the club?"],0,'거절하는 표현이에요.'],
+['"volunteer"의 뜻은?',['자원봉사자; 자원봉사하다','이웃','기부','공동체','발명'],0,''],
+['"community"의 뜻으로 알맞은 것은?',['공동체, 지역 사회','의사소통','경쟁','편의 시설','위원회'],0,''],
+['"donate"와 뜻이 가장 가까운 것은?',['give','borrow','sell','steal','keep'],0,'donate: 기부하다.'],
+['"creative"의 뜻은?',['창의적인','반복적인','위험한','평범한','정확한'],0,''],
+['"solve a problem"의 뜻은?',['문제를 해결하다','문제를 만들다','문제를 숨기다','문제를 무시하다','문제를 읽다'],0,''],
+],
+},
+};
+const EXAM_MATH=['sim','pyth','cent','perm','probd'];
+function genExamMath(){
+  const t=pick(EXAM_MATH);let q,a,c,e;
+  if(t==='sim'){const m=rnd(1,4),n=m+rnd(1,3),k=rnd(1,5),A=k*m*m;q=`닮음비가 ${m} : ${n}인 두 도형에서 작은 도형의 넓이가 ${A}일 때, 큰 도형의 넓이는?`;a=k*n*n;c=numOpts(a,[k*n*m-a,A*n/m-a,k,-k,n*n],String);e=`넓이의 비 ${m*m} : ${n*n} → ${A} × ${n*n}/${m*m}`}
+  else if(t==='pyth'){const T=pick([[3,4,5],[5,12,13],[8,15,17],[7,24,25],[6,8,10],[9,12,15],[20,21,29]]),s=pick([1,1,2,3]),[x,y,z]=T.map(v=>v*s);
+    if(Math.random()<.5){q=`두 변의 길이가 ${x}, ${y}인 직각삼각형의 빗변의 길이는?`;a=z;e=`${x}² + ${y}² = ${z*z} = ${z}²`}else{q=`빗변의 길이가 ${z}, 한 변의 길이가 ${x}인 직각삼각형의 나머지 한 변의 길이는?`;a=y;e=`${z}² − ${x}² = ${y*y} = ${y}²`}c=numOpts(a,[1,-1,2,-2,x-a+1,z-a-1].filter(Boolean),String)}
+  else if(t==='cent'){const k=rnd(2,9);if(Math.random()<.5){q=`삼각형 ABC의 무게중심을 G, 중선을 AD라 하자. AD = ${3*k}일 때 AG의 길이는?`;a=2*k;e=`AG : GD = 2 : 1`}else{q=`넓이가 ${6*k}인 삼각형 ABC의 무게중심을 G라 할 때, 삼각형 GAB의 넓이는?`;a=2*k;e=`세 삼각형 GAB, GBC, GCA의 넓이는 같아요: ${6*k} ÷ 3`}c=numOpts(a,[k,-k,1,-1,a],String)}
+  else if(t==='perm'){const n=rnd(4,7);if(Math.random()<.5){q=`${n}명 중에서 회장 1명, 부회장 1명을 뽑는 경우의 수는?`;a=n*(n-1);e=`${n} × ${n-1}`}else{q=`${n}명 중에서 대표 2명을 뽑는 경우의 수는?`;a=n*(n-1)/2;e=`${n} × ${n-1} ÷ 2`}c=numOpts(a,[a,-a/2,n,-n,1].filter(x=>x&&x!==-a),String)}
+  else{const k=rnd(3,11),n=6-Math.abs(k-7);q=`서로 다른 주사위 2개를 던질 때, 두 눈의 수의 합이 ${k}일 확률은?`;a=red(n,36);c=[...new Set([a,red(n+1,36),red(n,6),red(Math.max(1,n-1),36),red(n+2,36)])].slice(0,5);e=`합이 ${k}인 경우 ${n}가지 / 36가지`}
+  return {q,c,ans:String(a),e};
+}
+
 const MATH_KINDS={'수와 연산':['mod','divs','int'],'식의 계산':['expo','expand','pow'],'방정식·부등식':['lin2','ineq','eq'],'함수':['slope'],'확률·경우의 수':['prob'],'도형':['angle']};
 const SCI_KINDS={'힘과 운동':['newton','accel','work'],'전기와 자기':['ohm','series'],'물질':['density','heat'],'생명':[],'지구와 우주':[]};
-const units=s=>Object.keys(BANK[s]);
+const units=s=>Object.keys((S&&S.mode==='exam'?NAESIN:BANK)[s]||{});
 const allRows=s=>Object.values(BANK[s]).flat();
 const WORDS=[['abundant','풍부한'],['achieve','성취하다'],['analyze','분석하다'],['ancient','고대의'],['approach','접근하다'],['available','이용 가능한'],['behavior','행동'],['conclusion','결론'],['consume','소비하다'],['contribute','기여하다'],['curious','호기심 많은'],['decrease','감소하다'],['define','정의하다'],['evidence','증거'],['evaluate','평가하다'],['efficient','효율적인'],['emphasize','강조하다'],['essential','필수적인'],['experiment','실험'],['flexible','유연한'],['generate','생성하다'],['hypothesis','가설'],['identify','확인하다'],['indicate','나타내다'],['influence','영향을 미치다'],['investigate','조사하다'],['maintain','유지하다'],['observe','관찰하다'],['obvious','명백한'],['occur','발생하다'],['opportunity','기회'],['phenomenon','현상'],['predict','예측하다'],['previous','이전의'],['require','요구하다'],['resource','자원'],['significant','중요한'],['structure','구조'],['sufficient','충분한'],['theory','이론'],['transform','변형시키다'],['vary','다양하다'],['reluctant','꺼리는'],['consequence','결과']];
 const fromBank=r=>({q:r[0],c:r[1],ans:r[1][r[2]],e:r[3]||''});
@@ -699,10 +913,21 @@ function genEng(g){
 }
 function buildQuiz(s,review){
   if(review)return shuf(S.wrong.filter(w=>w.s===s)).slice(0,5).map(w=>({q:w.q,c:shuf(w.c),ans:w.ans,e:w.e,pid:w.pid||'',rv:1})).sort((a,b)=>(a.pid||'').localeCompare(b.pid||''));
+  if(S.mode==='exam'&&NAESIN[s])return buildExam(s);
   const f=(S.focus||{})[s]||'',sets=(PASS[s]||[]).filter(x=>!f||x.u===f);let pass=[];
   if(sets.length){S.pseen=S.pseen||{};const mn=Math.min(...sets.map(x=>S.pseen[x.id]||0)),st=pick(sets.filter(x=>(S.pseen[x.id]||0)===mn));S.pseen[st.id]=mn+1;
     pass=st.qs.map(r=>({...fromBank(r),h:1,pid:st.id,c:shuf(r[1])}))}
   return [...pass,...buildRest(s).slice(0,5-pass.length)];
+}
+function buildExam(s){
+  S.qseen=S.qseen||{};const f=(S.focus||{})[s]||'',rows=f&&NAESIN[s][f]?NAESIN[s][f]:Object.values(NAESIN[s]).flat();
+  const items=shuf(S.custom.filter(x=>x.s===s)).slice(0,2).map(x=>({q:x.q,c:x.c,ans:x.c[x.a],e:x.e||''}));
+  const need=(s==='math'?3:5)-items.length,key=r=>s+'|'+r[0];
+  const pickd=shuf(rows).sort((a,b)=>(S.qseen[key(a)]||0)-(S.qseen[key(b)]||0)).slice(0,Math.max(0,need));
+  pickd.forEach(r=>S.qseen[key(r)]=(S.qseen[key(r)]||0)+1);
+  items.push(...pickd.map(r=>({...fromBank(r),h:1,n:1})));
+  while(items.length<5)items.push(s==='math'?{...genExamMath(),h:1,n:1}:{...fromBank(pick(rows)),h:1,n:1});
+  return shuf(items).map(x=>({...x,c:shuf(x.c)}));
 }
 function buildRest(s){
   const custom=shuf(S.custom.filter(x=>x.s===s)).slice(0,2).map(x=>({q:x.q,c:x.c,ans:x.c[x.a],e:x.e||''}));
@@ -730,7 +955,7 @@ const BADGES=[
  {id:'lv10',g:'10',n:'레벨 10',t:S=>lvl(S.xp).L>=10},
 ];
 function lvl(xp){let L=1,need=100;while(xp>=need){xp-=need;L++;need=100+(L-1)*40}return {L,cur:xp,need}}
-function fresh(){return {v:1,name:'우리 아들',grade:8,lv2:true,level:'hard',lv3:true,pin:'0000',xp:0,earned:0,pseen:{},streak:0,lastDay:'',goals:{kor:10,eng:10,math:10,sci:10},log:{},wrong:[],badges:[],sound:true,focus:{kor:'',eng:'',math:'',sci:''},
+function fresh(){return {v:1,name:'우리 아들',grade:8,lv2:true,level:'hard',lv3:true,mode:'exam',lv4:true,pin:'0000',xp:0,earned:0,pseen:{},qseen:{},streak:0,lastDay:'',goals:{kor:10,eng:10,math:10,sci:10,hist:10},log:{},wrong:[],badges:[],sound:true,focus:{kor:'',eng:'',math:'',sci:'',hist:''},
  rewards:[{id:'r1',name:'게임 30분',cost:50},{id:'r2',name:'좋아하는 간식',cost:30},{id:'r3',name:'용돈 1,000원',cost:80},{id:'r4',name:'주말 외식 메뉴 고르기',cost:120}],
  requests:[],custom:[],stats:{answered:0,correct:0,perfect:0,allDays:0},sample:false}}
 function seed(){
@@ -742,8 +967,9 @@ function seed(){
   S.stats={answered:140,correct:112,perfect:2,allDays:0};S.badges=['first','streak3','perfect'];
   return S;
 }
-function migrate(v){const o=Object.assign(fresh(),v);if(o.earned==null||isNaN(o.earned))o.earned=(+v.coins||0)+(o.requests||[]).filter(r=>r.st!=='no').reduce((a,r)=>a+(+r.cost||0),0);delete o.coins;o.focus=Object.assign({kor:'',eng:'',math:'',sci:''},o.focus);if(!o.lv2)up2(o);if(!o.lv3){o.level='hard';o.lv3=true}return o}
-function up2(o){o.grade=Math.max(8,o.grade||8);o.focus={kor:'',eng:'',math:'',sci:''};o.lv2=true}
+function migrate(v){const o=Object.assign(fresh(),v);if(o.earned==null||isNaN(o.earned))o.earned=(+v.coins||0)+(o.requests||[]).filter(r=>r.st!=='no').reduce((a,r)=>a+(+r.cost||0),0);delete o.coins;o.focus=Object.assign({kor:'',eng:'',math:'',sci:'',hist:''},o.focus);if(!o.lv2)up2(o);if(!o.lv3){o.level='hard';o.lv3=true}up4(o);return o}
+function up2(o){o.grade=Math.max(8,o.grade||8);o.focus={kor:'',eng:'',math:'',sci:'',hist:''};o.lv2=true}
+function up4(o){o.goals=Object.assign({hist:10},o.goals);o.focus=Object.assign({hist:''},o.focus);if(!o.lv4){o.mode='exam';o.focus={kor:'',eng:'',math:'',sci:'',hist:''};o.lv4=true}}
 function load(d){
   if(d&&d.S)return migrate(d.S);
   try{const r=localStorage.getItem(KEY);if(r){const v=JSON.parse(r);if(v&&v.v===1)return migrate(v)}}catch(e){}
@@ -754,7 +980,7 @@ const save=()=>{markKid();try{localStorage.setItem(KEY,JSON.stringify(S))}catch(
 const coins=()=>Math.max(0,S.earned-S.requests.filter(r=>r.st!=='no').reduce((a,r)=>a+(+r.cost||0),0));
 
 /* ---------- 가족 동기화 (부모·아이 휴대폰이 같은 기록) ---------- */
-const KIDF=['xp','earned','streak','lastDay','log','wrong','badges','stats','pseen'],CFGF=['name','grade','pin','goals','rewards','custom','sound','focus','lv2','level','lv3'];
+const KIDF=['xp','earned','streak','lastDay','log','wrong','badges','stats','pseen','qseen'],CFGF=['name','grade','pin','goals','rewards','custom','sound','focus','lv2','level','lv3','mode','lv4'];
 const pickF=(o,ks)=>JSON.parse(JSON.stringify(Object.fromEntries(ks.map(k=>[k,o[k]]))));
 let db=null,owner=false,sync='local',kidT=null,kidQ=Promise.resolve(),cfgQ=Promise.resolve(),lastKid='',lastCfg='',sentKid='',sentCfg='',reqInit=false;
 function markKid(){const k=JSON.stringify(pickF(S,KIDF));if(k!==lastKid){lastKid=k;S.kidAt=Date.now()}const c=JSON.stringify(pickF(S,CFGF));if(c!==lastCfg){lastCfg=c;S.cfgAt=Date.now()}}
@@ -780,7 +1006,7 @@ async function connect(){
   db.doc('family/config').onSnapshot(sn=>{if(sn.metadata.fromCache&&!sn.exists)return;ok();
     if(!sn.exists){if(owner)pushCfg();return}
     const d=sn.data();if(sn.metadata.hasPendingWrites)return;
-    if((d.at||0)>=(S.cfgAt||0)||!owner){sentCfg=JSON.stringify(pickF(d,CFGF));adopt(d,CFGF,'cfgAt');if(!S.lv2||!S.lv3){if(!S.lv2)up2(S);if(!S.lv3){S.level='hard';S.lv3=true}if(owner){S.cfgAt=Date.now();save()}}}else pushCfg()},()=>{});
+    if((d.at||0)>=(S.cfgAt||0)||!owner){sentCfg=JSON.stringify(pickF(d,CFGF));adopt(d,CFGF,'cfgAt');if(!S.lv2||!S.lv3||!S.lv4){if(!S.lv4)up4(S);if(!S.lv2)up2(S);if(!S.lv3){S.level='hard';S.lv3=true}if(owner){S.cfgAt=Date.now();save()}}}else pushCfg()},()=>{});
   db.collection('requests').orderBy('ts','desc').limit(60).onSnapshot(qs=>{
     if(qs.metadata.fromCache&&qs.empty)return;ok();
     if(qs.empty&&!reqInit){reqInit=true;S.requests.forEach(r=>pushReq({...r,ts:r.ts||Date.now()}));return}
@@ -812,18 +1038,24 @@ function passHtml(p){
 function weekAcc(){let n=0,c=0;for(let i=-6;i<=0;i++){const d=S.log[dayOff(i)]||{};SK.forEach(s=>{if(d[s]){n+=d[s].n;c+=d[s].c}})}return n?Math.round(c/n*100):null}
 
 /* ---------- 화면: 학습 홈 ---------- */
+function examCard(){
+  const t=today(),first=EXAM.days[0].d,last=EXAM.days[EXAM.days.length-1].d,dd=Math.round((parseD(first)-parseD(t))/864e5);
+  if(t>last)return `<div class="card"><b>${EXAM.name}이 끝났어요. 수고했어요!</b><p class="small mute" style="margin:6px 0 0">학부모 → 설정 → 학습 모드에서 <b>영재고 대비</b>로 바꾸면 실력반 문제로 돌아가요.</p></div>`;
+  return `<div class="card dday"><div class="row"><b class="sp">${EXAM.name}</b><span class="dn">${dd>0?'D-'+dd:dd===0?'D-DAY':'시험 기간'}</span></div>
+   <table class="tt">${EXAM.days.map(x=>`<tr class="${x.d<t?'past':x.d===t?'now':''}"><th>${+x.d.slice(5,7)}/${+x.d.slice(8)} (${x.w})</th><td>${x.subs.map(y=>`${y[1]} <b>${SUBJ[y[0]].n}</b>`).join(' · ')}</td></tr>`).join('')}</table></div>`;
+}
 function vHome(){
   const lv=lvl(S.xp),d=S.log[today()]||{},dt=new Date(),W='일월화수목금토';
   const goalS=SK.filter(s=>S.goals[s]),doneN=goalS.filter(s=>((d[s]||{}).n||0)>=S.goals[s]).length,wa=weekAcc();
-  const tasks=SK.map(s=>{const x=d[s]||{},n=x.n||0,g=S.goals[s]||0,pct=g?Math.min(100,n/g*100):100,ok=g&&n>=g;
+  const ex=S.mode==='exam';const tasks=SK.map(s=>{const ed=ex&&examDay(s),x=d[s]||{},n=x.n||0,g=S.goals[s]||0,pct=g?Math.min(100,n/g*100):100,ok=g&&n>=g;
     return `<div class="task"><span class="tag" style="background:${col(s)}"></span>
-    <div><div class="row" style="gap:6px"><h3>${SUBJ[s].n}</h3><span class="chip">${esc(S.focus[s]||'전 단원')}</span>${S.level==='hard'?'<span class="chip hard">실력반</span>':''}${ok?'<span class="chip ok">완료</span>':''}</div>
-    <div class="meta">${g?`오늘 ${n} / ${g}문항`:'오늘 과제 없음'}${n?` · 정답률 ${Math.round((x.c||0)/n*100)}%`:''}</div>
+    <div><div class="row" style="gap:6px"><h3>${SUBJ[s].n}</h3>${ex?`<span class="chip ${ed.d<today()?'no':'hard'}">${ed.d<today()?'시험 끝':`${+ed.d.slice(5,7)}/${+ed.d.slice(8)}(${ed.w}) ${ed.p}`}</span>`:''}<span class="chip">${esc(S.focus[s]||(ex?'시험 범위 전체':'전 단원'))}</span>${!ex&&S.level==='hard'?'<span class="chip hard">실력반</span>':''}${ok?'<span class="chip ok">완료</span>':''}</div>
+    ${ex?`<div class="meta">${esc(EXAM.scope[s])}</div>`:''}<div class="meta">${g?`오늘 ${n} / ${g}문항`:'오늘 과제 없음'}${n?` · 정답률 ${Math.round((x.c||0)/n*100)}%`:''}</div>
     <div class="qbar"><i style="width:${pct}%;background:${col(s)}"></i></div></div>
     <button class="btn sm ${ok?'':'pri'}" data-a="play" data-v="${s}">${ok?'추가 학습':'학습 시작'}</button></div>`}).join('');
   return `<div class="stack">
   ${HOSTED&&!STANDALONE&&!S.hideInstall?`<div class="card" style="background:var(--soft)"><div class="row"><b class="sp">홈 화면에 설치하기</b><button class="btn sm" data-a="hideinst">닫기</button></div><p class="small" style="margin:6px 0 0">${IOS?'Safari 아래쪽 <b>공유 버튼</b>(네모에 위쪽 화살표) → <b>홈 화면에 추가</b>. 홈 화면 아이콘으로 열면 앱처럼 전체 화면으로 열리고 기록도 오래 보관돼요.':'브라우저 메뉴(⋮) → <b>홈 화면에 추가</b> 또는 <b>앱 설치</b>.'}</p></div>`:''}
-  <div class="hello"><div class="small mute">${dt.getMonth()+1}월 ${dt.getDate()}일 ${W[dt.getDay()]}요일 · ${gradeName(S.grade)} · 영재고 ${levelName()}</div>
+  <div class="hello"><div class="small mute">${dt.getMonth()+1}월 ${dt.getDate()}일 ${W[dt.getDay()]}요일 · ${gradeName(S.grade)} · ${ex?'내신 대비':'영재고 '+levelName()}</div>
    <h1>${esc(S.name)} 학생, 오늘 과제 ${doneN} / ${goalS.length} 완료</h1></div>
   <div class="kpi">
    <div>학습 레벨<b>Lv.${lv.L}</b><div class="bar"><i style="width:${lv.cur/lv.need*100}%"></i></div><span class="small">${lv.cur} / ${lv.need}</span></div>
@@ -831,9 +1063,10 @@ function vHome(){
    <div>연속 학습<b>${S.streak}<small>일</small></b></div>
    <div>주간 정답률<b>${wa==null?'–':wa+'<small>%</small>'}</b></div>
   </div>
+  ${ex?examCard():''}
   <div class="sec">오늘의 과제</div>
   <div class="card" style="padding:0 0 0 0">${tasks}</div>
-  <p class="small mute" style="margin:6px 2px 0">과제 1회 = 5문항(지문형 세트 포함) · 4과목을 모두 마치면 보너스 50 경험치, 20 P</p>
+  <p class="small mute" style="margin:6px 2px 0">과제 1회 = 5문항${ex?' · 시험 범위 문항, 정답 20 경험치':'(지문형 세트 포함)'} · ${SK.length}과목을 모두 마치면 보너스 50 경험치, 20 P</p>
   <div class="sec">성취</div>
   <div class="badges">${BADGES.map(b=>`<span class="medal ${S.badges.includes(b.id)?'':'off'}">${b.n}</span>`).join('')}</div>
   ${S.sample?'<p class="note">지금 보이는 기록은 예시예요. 학부모 → 데이터에서 지우고 시작하세요.</p>':''}
@@ -855,7 +1088,7 @@ function vQuiz(){
     const what=Q.s==='sci'?'자료를 보고':Q.s==='math'?'상황을 읽고':P0.u==='문학'?'시를 읽고':'글을 읽고';
     pass=`<div class="passage"><span class="ttl">${esc(P0.t)}</span><span class="lead">[${idx[0]+1}~${idx[idx.length-1]+1}] 다음 ${what} 물음에 답하시오.</span>${passHtml(P0.p)}</div>`}}
   return `<div class="exam">
-  <div class="qhead"><button class="btn sm" data-a="quit">그만하기</button><b>${SUBJ[Q.s].n} · ${Q.review?'오답 복습':it.h?'실력반':'기본'}</b><span class="sp"></span><span class="small mute nw">${Q.i+1} / ${n} 문항</span></div>
+  <div class="qhead"><button class="btn sm" data-a="quit">그만하기</button><b>${SUBJ[Q.s].n} · ${Q.review?'오답 복습':it.n?'내신 대비':it.h?'실력반':'기본'}</b><span class="sp"></span><span class="small mute nw">${Q.i+1} / ${n} 문항</span></div>
   <div class="prog"><i style="width:${(Q.res.length)/n*100}%"></i></div>
   ${pass}
   <p class="stem" id="stem"><span class="no">${Q.i+1}.</span><span>${esc(it.q)}</span></p>
@@ -882,14 +1115,14 @@ function finish(){
   d.bonus=d.bonus||{};
   const g=S.goals[Q.s];
   if(g&&(d[Q.s]||{}).n>=g&&!d.bonus[Q.s]){d.bonus[Q.s]=1;S.earned+=20;Q.coins+=20;bonus.push(SUBJ[Q.s].n+' 오늘 과제 완료 +20 P')}
-  if(!d.bonus.all&&SK.every(s=>!S.goals[s]||((d[s]||{}).n||0)>=S.goals[s])){d.bonus.all=1;S.xp+=50;S.earned+=20;Q.xp+=50;Q.coins+=20;S.stats.allDays++;bonus.push('4과목 과제 모두 완료 +50 경험치, +20 P')}
+  if(!d.bonus.all&&SK.every(s=>!S.goals[s]||((d[s]||{}).n||0)>=S.goals[s])){d.bonus.all=1;S.xp+=50;S.earned+=20;Q.xp+=50;Q.coins+=20;S.stats.allDays++;bonus.push(SK.length+'과목 과제 모두 완료 +50 경험치, +20 P')}
   const nb=BADGES.filter(b=>!S.badges.includes(b.id)&&b.t(S));nb.forEach(b=>S.badges.push(b.id));
   R={...Q,bonus,nb,L1:lvl(S.xp).L};save();V='result';render();$('#main').scrollTop=0;
 }
 function vResult(){
   const n=R.items.length,sc=Math.round(R.right/n*100);
   return `<div class="stack">
-  <div class="card"><div class="small mute">${SUBJ[R.s].n} · ${R.review?'오답 복습':levelName()} · 채점 결과</div>
+  <div class="card"><div class="small mute">${SUBJ[R.s].n} · ${R.review?'오답 복습':S.mode==='exam'?'내신 대비':levelName()} · 채점 결과</div>
    <div class="score"><div class="big">${sc}<small>점</small></div><div style="padding-bottom:6px">${n}문항 중 <b>${R.right}</b>문항 정답 · 최고 ${R.best}연속<br><span class="small mute">경험치 +${R.xp} · 포인트 +${R.coins} P</span></div></div></div>
   ${R.L1>R.L0?`<div class="card" style="border-color:var(--brand)"><b>학습 레벨 Lv.${R.L1} 달성</b><div class="small mute">Lv.${R.L0}에서 올랐어요. 꾸준히 이어 가세요.</div></div>`:''}
   <div class="card" style="padding:6px 12px"><table class="res"><tr><th>문항</th><th>정답</th><th>내 답</th><th class="c">채점</th></tr>
@@ -975,6 +1208,7 @@ function pRew(){
 function pSet(){
   return `<div class="card stack"><div><label class="f" for="sn">아이 이름</label><input id="sn" type="text" maxlength="12" value="${esc(S.name)}"></div>
    <div><label class="f" for="sg">학년 (수학·영어 난이도)</label><select id="sg">${[1,2,3,4,5,6,7,8,9].map(g=>`<option value="${g}" ${S.grade===g?'selected':''}>${gradeName(g)}</option>`).join('')}</select></div>
+   <div><label class="f" for="sm">학습 모드</label><select id="sm"><option value="exam" ${S.mode==='exam'?'selected':''}>내신 대비 · 2학기 2회고사 (역사 포함)</option><option value="gifted" ${S.mode!=='exam'?'selected':''}>영재고 대비 (국영수과)</option></select><p class="small mute" style="margin:4px 0 0">모드를 바꾸면 집중 단원이 초기화돼요. 아래 난이도는 영재고 대비 모드에만 적용돼요.</p></div>
    <div><label class="f" for="sl">난이도</label><select id="sl"><option value="hard" ${S.level==='hard'?'selected':''}>실력반 · 영재고 고난이도 (정답 20 XP, 4포인트)</option><option value="base" ${S.level!=='hard'?'selected':''}>기본 · 개념 다지기 (정답 10 XP, 2포인트)</option></select><p class="small mute" style="margin:4px 0 0">실력반: 수학·과학은 경시형 4문제 + 계산 1문제, 국어·영어는 고난이도 2문제 + 기본 3문제</p></div>
    <div><label class="f">과목별 하루 목표 (문제 수, 한 판 = 5문제)</label><div class="grid2">${SK.map(s=>`<div><label class="small" for="g-${s}">${SUBJ[s].n}</label><input id="g-${s}" type="number" min="0" max="50" step="5" value="${S.goals[s]}"></div>`).join('')}</div></div>
    <div><label class="f">집중 단원 (비우면 전 단원에서 골고루)</label><div class="grid2">${SK.map(s=>`<div><label class="small" for="u-${s}">${SUBJ[s].n}</label><select id="u-${s}"><option value="">전체</option>${units(s).map(u=>`<option ${S.focus[s]===u?'selected':''}>${u}</option>`).join('')}</select></div>`).join('')}</div></div>
@@ -1008,7 +1242,7 @@ function pData(){
 
 /* ---------- 렌더 & 이벤트 ---------- */
 function badge(){try{if(!('setAppBadge' in navigator))return;const d=S.log[today()]||{},n=SK.filter(s=>S.goals[s]&&((d[s]||{}).n||0)<S.goals[s]).length;n?navigator.setAppBadge(n):navigator.clearAppBadge()}catch(e){}}
-function render(){
+function render(){setSK();{const m=document.getElementById('mode');if(m)m.textContent=S.mode==='exam'?'2학기 2회고사 내신':'영재고 실력반'}
   badge();
   const w=$('#who');if(w&&S)w.textContent=S.name+' · Lv.'+lvl(S.xp).L;
   const m=$('#main');
@@ -1038,7 +1272,7 @@ document.addEventListener('click',ev=>{
   else if(a==='delr'){S.rewards=S.rewards.filter(r=>r.id!==v);save();render()}
   else if(a==='addr'){const n=val('rn').trim(),c=Math.round(+val('rc'));if(!n||!(c>0)){toast('이름과 포인트을 입력해 주세요');return}S.rewards.push({id:uid(),name:n,cost:c});save();render()}
   else if(a==='saveset'){const n=val('sn').trim(),p=val('sp');if(p&&!/^\d{4}$/.test(p)){toast('PIN은 숫자 4자리예요');return}
-    if(n)S.name=n;S.level=val('sl')==='base'?'base':'hard';S.grade=+val('sg')||S.grade;SK.forEach(s=>{const g=Math.round(+val('g-'+s));S.goals[s]=g>=0&&g<=50?g:S.goals[s]});SK.forEach(s=>{const u=val('u-'+s);S.focus[s]=units(s).includes(u)?u:''});if(p)S.pin=p;S.sound=$('#ss').checked;save();toast('저장했어요');render()}
+    if(n)S.name=n;S.level=val('sl')==='base'?'base':'hard';S.grade=+val('sg')||S.grade;SK.forEach(s=>{const g=Math.round(+val('g-'+s));S.goals[s]=g>=0&&g<=50?g:S.goals[s]});SK.forEach(s=>{const u=val('u-'+s);S.focus[s]=units(s).includes(u)?u:''});const md=val('sm')==='exam'?'exam':'gifted';if(md!==S.mode){S.mode=md;S.focus={kor:'',eng:'',math:'',sci:'',hist:''}}if(p)S.pin=p;S.sound=$('#ss').checked;save();toast('저장했어요');render()}
   else if(a==='addq'){const s=val('qs'),q=val('qq').trim(),c=[0,1,2,3].map(i=>val('qc'+i).trim()),ai=+(document.querySelector('input[name=qa]:checked')||{}).value||0;
     const opts=c.filter(Boolean);if(!q||opts.length<2||!c[ai]){toast('문제, 보기 2개 이상, 정답 보기를 채워 주세요');return}
     if(new Set(opts).size!==opts.length){toast('보기가 서로 달라야 해요');return}
@@ -1047,7 +1281,7 @@ document.addEventListener('click',ev=>{
   else if(a==='copy'){navigator.clipboard.writeText(JSON.stringify(S)).then(()=>toast('백업을 복사했어요. 메모장 등에 붙여 넣어 두세요'),()=>{const t=$('#imp');t.value=JSON.stringify(S);t.select();toast('복사가 막혔어요. 아래 칸의 내용을 직접 복사하세요')})}
   else if(a==='imp'){try{const v2=JSON.parse(val('imp'));if(!v2||v2.v!==1||typeof v2.xp!=='number')throw 0;S=migrate(v2);S.sample=false;markKid();S.kidAt=Date.now();S.cfgAt=Date.now();save();toast('불러왔어요');render()}catch(e){toast('백업 내용이 올바르지 않아요')}}
   else if(a==='reset'){if(!P.confirm){P.confirm=true;render();return}
-    if(db)S.requests.forEach(r=>db.doc('requests/'+r.id).delete().catch(()=>{}));const keep={name:S.name==='도윤'&&S.sample?'우리 아들':S.name,grade:S.grade,pin:S.pin,goals:S.goals,rewards:S.rewards,custom:S.custom,sound:S.sound};S=Object.assign(fresh(),keep,{focus:S.focus});S.requests=[];P.confirm=false;markKid();S.kidAt=Date.now();save();toast('초기화했어요. 설정에서 이름을 확인하세요');render()}
+    if(db)S.requests.forEach(r=>db.doc('requests/'+r.id).delete().catch(()=>{}));const keep={name:S.name==='도윤'&&S.sample?'우리 아들':S.name,grade:S.grade,pin:S.pin,goals:S.goals,rewards:S.rewards,custom:S.custom,sound:S.sound,mode:S.mode};S=Object.assign(fresh(),keep,{focus:S.focus});S.requests=[];P.confirm=false;markKid();S.kidAt=Date.now();save();toast('초기화했어요. 설정에서 이름을 확인하세요');render()}
 });
 function start(d){
   S=load(d);
