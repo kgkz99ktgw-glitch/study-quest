@@ -77,6 +77,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 .chip{display:inline-block;border:1px solid var(--line);border-radius:4px;padding:1px 7px;font-size:12px;font-weight:600;white-space:nowrap}
 .chip.wait{border-color:var(--gold);color:var(--gold)}.chip.ok{border-color:var(--ok);color:var(--ok)}.chip.no{color:var(--mute)}
 .dday .dn{font:700 22px/1 var(--sans,inherit);color:var(--pen)}.tt{width:100%;border-collapse:collapse;margin-top:8px;font-size:14px}.tt th{text-align:left;white-space:nowrap;padding:6px 10px 6px 0;font-weight:600;color:var(--mute);width:1%}.tt td{padding:6px 0}.tt tr+tr{border-top:1px solid var(--line)}.tt tr.past{opacity:.45}.tt tr.now td,.tt tr.now th{color:var(--pen)}
+.clk{font:700 56px/1.1 var(--mono,ui-monospace,Menlo,monospace);font-variant-numeric:tabular-nums;letter-spacing:1px;margin:14px 0 16px}.clk.sm{font-size:30px;margin:6px 0 10px;text-align:center}
 .chip.hard{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .badges{display:flex;gap:6px;flex-wrap:wrap}
 .medal{font-size:12px;border:1px solid var(--line);border-radius:4px;padding:3px 8px;color:var(--ink)}
@@ -964,7 +965,7 @@ const BADGES=[
  {id:'lv10',g:'10',n:'레벨 10',t:S=>lvl(S.xp).L>=10},
 ];
 function lvl(xp){let L=1,need=100;while(xp>=need){xp-=need;L++;need=100+(L-1)*40}return {L,cur:xp,need}}
-function fresh(){return {v:1,name:'우리 아들',grade:8,lv2:true,level:'hard',lv3:true,mode:'exam',lv4:true,pin:'0000',xp:0,earned:0,pseen:{},qseen:{},streak:0,lastDay:'',goals:{kor:10,eng:10,math:10,sci:10,hist:10},log:{},wrong:[],badges:[],sound:true,focus:{kor:'',eng:'',math:'',sci:'',hist:''},
+function fresh(){return {v:1,name:'우리 아들',grade:8,lv2:true,level:'hard',lv3:true,mode:'exam',lv4:true,tmGoal:120,pin:'0000',xp:0,earned:0,pseen:{},qseen:{},streak:0,lastDay:'',goals:{kor:10,eng:10,math:10,sci:10,hist:10},log:{},wrong:[],badges:[],sound:true,focus:{kor:'',eng:'',math:'',sci:'',hist:''},
  rewards:[{id:'r1',name:'게임 30분',cost:50},{id:'r2',name:'좋아하는 간식',cost:30},{id:'r3',name:'용돈 1,000원',cost:80},{id:'r4',name:'주말 외식 메뉴 고르기',cost:120}],
  requests:[],custom:[],stats:{answered:0,correct:0,perfect:0,allDays:0},sample:false}}
 function seed(){
@@ -989,7 +990,7 @@ const save=()=>{markKid();try{localStorage.setItem(KEY,JSON.stringify(S))}catch(
 const coins=()=>Math.max(0,S.earned-S.requests.filter(r=>r.st!=='no').reduce((a,r)=>a+(+r.cost||0),0));
 
 /* ---------- 가족 동기화 (부모·아이 휴대폰이 같은 기록) ---------- */
-const KIDF=['xp','earned','streak','lastDay','log','wrong','badges','stats','pseen','qseen'],CFGF=['name','grade','pin','goals','rewards','custom','sound','focus','lv2','level','lv3','mode','lv4'];
+const KIDF=['xp','earned','streak','lastDay','log','wrong','badges','stats','pseen','qseen'],CFGF=['name','grade','pin','goals','rewards','custom','sound','focus','lv2','level','lv3','mode','lv4','tmGoal'];
 const pickF=(o,ks)=>JSON.parse(JSON.stringify(Object.fromEntries(ks.map(k=>[k,o[k]]))));
 let db=null,owner=false,sync='local',kidT=null,kidQ=Promise.resolve(),cfgQ=Promise.resolve(),lastKid='',lastCfg='',sentKid='',sentCfg='',reqInit=false;
 function markKid(){const k=JSON.stringify(pickF(S,KIDF));if(k!==lastKid){lastKid=k;S.kidAt=Date.now()}const c=JSON.stringify(pickF(S,CFGF));if(c!==lastCfg){lastCfg=c;S.cfgAt=Date.now()}}
@@ -1055,6 +1056,7 @@ function reportText(){
   const gs=SK.filter(s=>S.goals[s]),done=gs.filter(s=>((d[s]||{}).n||0)>=S.goals[s]).length;let N=0,C=0;
   L.push('',`오늘 과제 ${done} / ${gs.length} 완료`);
   SK.forEach(s=>{const x=d[s]||{},n=x.n||0,c=x.c||0;N+=n;C+=c;L.push(`· ${SUBJ[s].n} ${n}문항${n?`, 정답 ${c} (${Math.round(c/n*100)}%)`:''}${S.goals[s]&&n>=S.goals[s]?' ✔':S.goals[s]?` (목표 ${S.goals[s]})`:''}`)});
+  {const tm=tmMin(t),by=tmBy(t);L.push(`순공 ${hmin(tm)}${S.tmGoal?` / 목표 ${hmin(S.tmGoal)}${tm>=S.tmGoal?' ✔':''}`:''}${tm?` (${Object.entries(by).map(([s,x])=>tmName(s)+' '+hmin(x)).join(', ')})`:''}`);tmDay(t).forEach(x=>L.push(`  ${hm(x.a)}부터 ${tmName(x.s)} ${hmin(x.m)}`))}
   L.push(N?`합계 ${N}문항 · 정답률 ${Math.round(C/N*100)}%`:'오늘은 아직 푼 문항이 없어요.',`연속 학습 ${S.streak}일 · Lv.${lvl(S.xp).L} · 보유 ${coins()}P`);
   const w=S.wrong.filter(x=>x.t===t);
   if(w.length){L.push('',`틀린 문제 ${w.length}개`);w.slice(0,6).forEach(x=>{const q=x.q.replace(/\s+/g,' ');L.push(`· [${(SUBJ[x.s]||{n:''}).n}] ${q.length>40?q.slice(0,40)+'…':q}`,`  → 정답: ${x.ans}`)});if(w.length>6)L.push(`  외 ${w.length-6}개 (오답노트에 저장됨)`)}
@@ -1068,6 +1070,53 @@ async function sendReport(){
   window.prompt('아래 내용을 복사해서 보내세요',text);
 }
 const repBtn=()=>{const r=(S.log[today()]||{}).rep;return `<button class="btn wide" data-a="report" style="margin-top:10px">부모님께 오늘 보고서 보내기</button>${r?`<p class="small mute" style="margin:6px 2px 0">오늘 ${hm(r)}에 보냈어요. 더 풀었다면 다시 보내도 돼요.</p>`:''}`};
+
+/* ---------- 순공 타이머 ---------- */
+const TMS=()=>[...SK,'etc'],tmName=s=>s==='etc'?'기타':(SUBJ[s]||{n:'기타'}).n,TMCAP=4*36e5;
+const tmEl=()=>S.tm?Math.min(TMCAP,S.tm.acc+(S.tm.run?Date.now()-S.tm.st:0)):0;
+const clk=ms=>{const t=Math.floor(ms/1000),p=n=>String(n).padStart(2,'0');return `${p(Math.floor(t/3600))}:${p(Math.floor(t/60)%60)}:${p(t%60)}`};
+const hmin=m=>m>=60?`${Math.floor(m/60)}시간${m%60?' '+m%60+'분':''}`:`${m}분`;
+const tmDay=d=>((S.log[d]||{}).tm||[]);
+const tmMin=d=>tmDay(d).reduce((a,x)=>a+x.m,0);
+const tmBy=d=>{const o={};tmDay(d).forEach(x=>o[x.s]=(o[x.s]||0)+x.m);return o};
+let wl=null;
+async function wake(on){try{if(on&&!wl&&navigator.wakeLock&&document.visibilityState==='visible'){wl=await navigator.wakeLock.request('screen');wl.addEventListener('release',()=>{wl=null})}else if(!on&&wl){await wl.release();wl=null}}catch(e){}}
+document.addEventListener('visibilitychange',()=>{if(S&&S.tm&&S.tm.run&&V==='timer')wake(true);tick()});
+function tick(){if(!S||!S.tm)return;const ms=tmEl();document.querySelectorAll('[data-clock]').forEach(e=>e.textContent=clk(ms));if(ms>=TMCAP&&S.tm.run){S.tm.acc=TMCAP;S.tm.run=false;localOnly();if(V==='timer'||V==='home')render();toast('4시간이 넘어 일시정지했어요. 계속 공부 중이면 종료 후 새로 시작하세요')}}
+setInterval(tick,1000);
+function tmStart(s){S.tm={s:s||S.tmS||SK[0],st:Date.now(),acc:0,run:true,a:Date.now()};S.tmS=S.tm.s;localOnly();V='timer';render();wake(true)}
+function tmStop(){if(!S.tm)return;const ms=tmEl(),m=Math.floor(ms/6e4),s=S.tm.s,a=S.tm.a;S.tm=null;wake(false);
+  if(m<1){localOnly();toast('1분이 안 돼서 기록하지 않았어요');V='home';render();return}
+  const d=dayLog(dstr(new Date(a)));(d.tm||(d.tm=[])).push({s,a,m});const xp=Math.floor(m/10)*5;S.xp+=xp;
+  const t=today();if(S.lastDay!==t){S.streak=S.lastDay===dayOff(-1)?S.streak+1:1;S.lastDay=t}
+  save();V='home';render();toast(`순공 ${hmin(m)} 기록 · 경험치 +${xp}`)}
+function tmHome(){
+  const m=tmMin(today()),g=S.tmGoal||0,by=tmBy(today());
+  if(S.tm)return `<div class="card tmc"><div class="row"><b class="sp">순공 타이머 · ${tmName(S.tm.s)}</b><span class="chip ${S.tm.run?'hard':''}">${S.tm.run?'측정 중':'일시정지'}</span></div><div class="clk sm" data-clock>${clk(tmEl())}</div><button class="btn pri wide" data-a="go" data-v="timer">타이머 화면으로</button></div>`;
+  return `<div class="card tmc"><div class="row"><b class="sp">오늘 순공 시간</b><span class="num"><b style="font-size:22px">${hmin(m)}</b>${g?` <span class="small mute">/ ${hmin(g)}</span>`:''}</span></div>
+   ${g?`<div class="qbar"><i style="width:${Math.min(100,m/g*100)}%;background:var(--brand)"></i></div>`:''}
+   ${m?`<p class="small mute" style="margin:6px 0 0">${Object.entries(by).map(([s,x])=>`${tmName(s)} ${hmin(x)}`).join(' · ')}</p>`:''}
+   <button class="btn pri wide" style="margin-top:10px" data-a="go" data-v="timer">순공 타이머 시작</button></div>`;
+}
+function vTimer(){
+  const t=S.tm,m=tmMin(today());
+  return `<div class="stack">
+  <div class="row"><h1 style="font-size:26px" class="sp">순공 타이머</h1><span class="small mute">오늘 ${hmin(m)}</span></div>
+  <div class="card" style="text-align:center">
+   <div class="small mute">${t?`${tmName(t.s)} · ${hm(t.a)} 시작`:'과목을 고르고 시작하세요'}</div>
+   <div class="clk" data-clock>${clk(tmEl())}</div>
+   ${t?`<div class="grid2"><button class="btn" data-a="tmpause">${t.run?'일시정지':'계속'}</button><button class="btn pri" data-a="tmstop">종료하고 기록</button></div>`
+   :`<div class="sw" style="justify-content:center;flex-wrap:wrap;margin:6px 0 12px">${TMS().map(s=>`<button class="${(S.tmS||SK[0])===s?'on':''}" data-a="tmsub" data-v="${s}">${tmName(s)}</button>`).join('')}</div><button class="btn pri wide" data-a="tmgo">시작</button>`}
+  </div>
+  <p class="small mute" style="margin:0">교과서 읽기, 문제집 풀이, 인강처럼 앱 밖에서 공부할 때 켜 두세요. 화면이 꺼지지 않게 유지돼요(iOS 16.4 이상). 10분마다 경험치 5. 한 번에 최대 4시간까지 기록돼요.</p>
+  ${tmDay(today()).length?`<div class="card" style="padding:6px 14px"><table class="res"><tr><th>시작</th><th>과목</th><th class="c">시간</th></tr>${tmDay(today()).slice().reverse().map(x=>`<tr><td>${hm(x.a)}</td><td>${tmName(x.s)}</td><td class="c">${hmin(x.m)}</td></tr>`).join('')}</table></div>`:''}
+  </div>`;
+}
+function tmCard(){
+  const days=[...Array(7)].map((_,i)=>dayOff(i-6)),W='일월화수목금토',mx=Math.max(1,...days.map(tmMin)),tot=days.reduce((a,d)=>a+tmMin(d),0);
+  return `<div class="card"><h3 style="font-size:20px;margin-bottom:4px">최근 7일 순공 시간</h3><p class="small mute" style="margin:0 0 10px">합계 ${hmin(tot)} · 하루 평균 ${hmin(Math.round(tot/7))}${S.tmGoal?` · 목표 하루 ${hmin(S.tmGoal)}`:''}</p>
+   ${days.map(d=>{const dt=parseD(d),by=tmBy(d),m=tmMin(d);return `<div class="wk"><span class="nw">${dt.getMonth()+1}/${dt.getDate()} ${W[dt.getDay()]}</span><div class="seg">${Object.entries(by).map(([s,x])=>`<i style="width:${x/mx*100}%;background:${s==='etc'?'var(--mute)':col(s)}" title="${tmName(s)} ${x}분"></i>`).join('')}</div><span class="num nw">${m?(m>=60?Math.floor(m/60)+':'+String(m%60).padStart(2,'0'):m+'분'):'–'}</span></div>`}).join('')}</div>`;
+}
 
 /* ---------- 화면: 학습 홈 ---------- */
 function examCard(){
@@ -1096,6 +1145,7 @@ function vHome(){
    <div>주간 정답률<b>${wa==null?'–':wa+'<small>%</small>'}</b></div>
   </div>
   ${ex?examCard():''}
+  ${tmHome()}
   <div class="sec">오늘의 과제</div>
   <div class="card" style="padding:0 0 0 0">${tasks}</div>
   ${repBtn()}
@@ -1210,7 +1260,8 @@ function vParent(){
   return `<div class="stack"><div class="row"><h1 style="font-size:30px">부모 관리</h1><span class="sp"></span><button class="btn sm" data-a="lock">잠그기</button></div>
   <div class="tabs">${Object.entries(T).map(([k,n])=>`<button class="${P.tab===k?'on':''}" data-a="ptab" data-v="${k}">${n}${k==='rew'&&wait?` (${wait})`:''}</button>`).join('')}</div>${body}</div>`;
 }
-function pStat(){
+function pStat(){return pStat0()+tmCard()}
+function pStat0(){
   const days=[...Array(7)].map((_,i)=>dayOff(i-6)),W='일월화수목금토';
   const tot=d=>SK.reduce((a,s)=>a+(((S.log[d]||{})[s]||{}).n||0),0),mx=Math.max(1,...days.map(tot));
   const sum={};SK.forEach(s=>{sum[s]={n:0,c:0,g:0};days.forEach(d=>{const x=(S.log[d]||{})[s];if(x){sum[s].n+=x.n;sum[s].c+=x.c;if(S.goals[s]&&x.n>=S.goals[s])sum[s].g++}})});
@@ -1244,6 +1295,7 @@ function pSet(){
    <div><label class="f" for="sg">학년 (수학·영어 난이도)</label><select id="sg">${[1,2,3,4,5,6,7,8,9].map(g=>`<option value="${g}" ${S.grade===g?'selected':''}>${gradeName(g)}</option>`).join('')}</select></div>
    <div><label class="f" for="sm">학습 모드</label><select id="sm"><option value="exam" ${S.mode==='exam'?'selected':''}>내신 대비 · 2학기 2회고사 (역사 포함)</option><option value="gifted" ${S.mode!=='exam'?'selected':''}>영재고 대비 (국영수과)</option></select><p class="small mute" style="margin:4px 0 0">모드를 바꾸면 집중 단원이 초기화돼요. 아래 난이도는 영재고 대비 모드에만 적용돼요.</p></div>
    <div><label class="f" for="sl">난이도</label><select id="sl"><option value="hard" ${S.level==='hard'?'selected':''}>실력반 · 영재고 고난이도 (정답 20 XP, 4포인트)</option><option value="base" ${S.level!=='hard'?'selected':''}>기본 · 개념 다지기 (정답 10 XP, 2포인트)</option></select><p class="small mute" style="margin:4px 0 0">실력반: 수학·과학은 경시형 4문제 + 계산 1문제, 국어·영어는 고난이도 2문제 + 기본 3문제</p></div>
+   <div><label class="f" for="tg">하루 순공 목표 (분, 0이면 없음)</label><input id="tg" type="number" min="0" max="720" step="10" value="${S.tmGoal||0}"></div>
    <div><label class="f">과목별 하루 목표 (문제 수, 한 판 = 5문제)</label><div class="grid2">${SK.map(s=>`<div><label class="small" for="g-${s}">${SUBJ[s].n}</label><input id="g-${s}" type="number" min="0" max="50" step="5" value="${S.goals[s]}"></div>`).join('')}</div></div>
    <div><label class="f">집중 단원 (비우면 전 단원에서 골고루)</label><div class="grid2">${SK.map(s=>`<div><label class="small" for="u-${s}">${SUBJ[s].n}</label><select id="u-${s}"><option value="">전체</option>${units(s).map(u=>`<option ${S.focus[s]===u?'selected':''}>${u}</option>`).join('')}</select></div>`).join('')}</div></div>
    <div><label class="f" for="sp">새 PIN (숫자 4자리, 비우면 유지)</label><input id="sp" type="password" inputmode="numeric" maxlength="4" autocomplete="off"></div>
@@ -1280,7 +1332,7 @@ function render(){setSK();{const m=document.getElementById('mode');if(m)m.textCo
   badge();
   const w=$('#who');if(w&&S)w.textContent=S.name+' · Lv.'+lvl(S.xp).L;
   const m=$('#main');
-  m.innerHTML=V==='quiz'?vQuiz():V==='result'?vResult():V==='shop'?vShop():V==='notes'?vNotes():V==='parent'?vParent():vHome();
+  m.innerHTML=V==='quiz'?vQuiz():V==='result'?vResult():V==='shop'?vShop():V==='notes'?vNotes():V==='parent'?vParent():V==='timer'?vTimer():vHome();
   document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===V||(V!=='shop'&&V!=='notes'&&V!=='parent'&&b.dataset.v==='home')));
   $('#nav').style.display=V==='quiz'?'none':'';
 }
@@ -1296,6 +1348,10 @@ document.addEventListener('click',ev=>{
   else if(a==='next'){if(Q.i+1<Q.items.length){Q.i++;Q.pick=null;render();const pv=Q.items[Q.i-1].pid;if(pv&&pv===Q.items[Q.i].pid){const e=$('#stem');e&&e.scrollIntoView({block:'start'})}else $('#main').scrollTop=0}else finish()}
   else if(a==='quit'){if(Q.res.length){const d=today();if(S.lastDay!==d){S.streak=S.lastDay===dayOff(-1)?S.streak+1:1;S.lastDay=d}save()}Q=null;V='home';render()}
   else if(a==='report')sendReport();
+  else if(a==='tmsub'){S.tmS=v;localOnly();render()}
+  else if(a==='tmgo')tmStart(S.tmS);
+  else if(a==='tmpause'){const t=S.tm;if(!t)return;if(t.run){t.acc=tmEl();t.run=false;wake(false)}else{t.st=Date.now();t.run=true;wake(true)}localOnly();render()}
+  else if(a==='tmstop'){if(confirm('순공 시간을 기록하고 끝낼까요?'))tmStop()}
   else if(a==='hideinst'){S.hideInstall=true;localOnly();render()}
   else if(a==='nf'){noteF=v;render()}
   else if(a==='buy'){const r=S.rewards.find(x=>x.id===v);if(!r||coins()<r.cost)return;const nr={id:uid(),name:r.name,cost:r.cost,t:today(),st:'wait',ts:Date.now()};S.requests.unshift(nr);pushReq(nr);save();toast(r.name+' 신청 완료! 부모님께 알려 주세요');render()}
@@ -1307,7 +1363,7 @@ document.addEventListener('click',ev=>{
   else if(a==='delr'){S.rewards=S.rewards.filter(r=>r.id!==v);save();render()}
   else if(a==='addr'){const n=val('rn').trim(),c=Math.round(+val('rc'));if(!n||!(c>0)){toast('이름과 포인트을 입력해 주세요');return}S.rewards.push({id:uid(),name:n,cost:c});save();render()}
   else if(a==='saveset'){const n=val('sn').trim(),p=val('sp');if(p&&!/^\d{4}$/.test(p)){toast('PIN은 숫자 4자리예요');return}
-    if(n)S.name=n;S.level=val('sl')==='base'?'base':'hard';S.grade=+val('sg')||S.grade;SK.forEach(s=>{const g=Math.round(+val('g-'+s));S.goals[s]=g>=0&&g<=50?g:S.goals[s]});SK.forEach(s=>{const u=val('u-'+s);S.focus[s]=units(s).includes(u)?u:''});const md=val('sm')==='exam'?'exam':'gifted';if(md!==S.mode){S.mode=md;S.focus={kor:'',eng:'',math:'',sci:'',hist:''}}if(p)S.pin=p;S.sound=$('#ss').checked;save();toast('저장했어요');render()}
+    if(n)S.name=n;S.level=val('sl')==='base'?'base':'hard';S.grade=+val('sg')||S.grade;SK.forEach(s=>{const g=Math.round(+val('g-'+s));S.goals[s]=g>=0&&g<=50?g:S.goals[s]});SK.forEach(s=>{const u=val('u-'+s);S.focus[s]=units(s).includes(u)?u:''});{const tg=Math.round(+val('tg'));S.tmGoal=tg>=0&&tg<=720?tg:S.tmGoal}const md=val('sm')==='exam'?'exam':'gifted';if(md!==S.mode){S.mode=md;S.focus={kor:'',eng:'',math:'',sci:'',hist:''}}if(p)S.pin=p;S.sound=$('#ss').checked;save();toast('저장했어요');render()}
   else if(a==='addq'){const s=val('qs'),q=val('qq').trim(),c=[0,1,2,3].map(i=>val('qc'+i).trim()),ai=+(document.querySelector('input[name=qa]:checked')||{}).value||0;
     const opts=c.filter(Boolean);if(!q||opts.length<2||!c[ai]){toast('문제, 보기 2개 이상, 정답 보기를 채워 주세요');return}
     if(new Set(opts).size!==opts.length){toast('보기가 서로 달라야 해요');return}
@@ -1323,7 +1379,7 @@ function start(d){
   if(HOSTED&&S.sample&&STANDALONE){const k=S.hideInstall;S=Object.assign(fresh(),{hideInstall:k})}
   try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
   if(d&&d.V&&d.V!=='quiz'&&d.V!=='result'&&d.V!=='parent')V=d.V;
-  lastKid=JSON.stringify(pickF(S,KIDF));lastCfg=JSON.stringify(pickF(S,CFGF));render();connect();
+  if(S.tm&&S.tm.run)V='timer';lastKid=JSON.stringify(pickF(S,KIDF));lastCfg=JSON.stringify(pickF(S,CFGF));render();connect();
 }
 window.claude?.hot?.snapshot?.(()=>({S,V}));
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
