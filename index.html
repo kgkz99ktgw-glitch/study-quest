@@ -1105,7 +1105,7 @@ function vTimer(){
   <div class="card" style="text-align:center">
    <div class="small mute">${t?`${tmName(t.s)} · ${hm(t.a)} 시작`:'과목을 고르고 시작하세요'}</div>
    <div class="clk" data-clock>${clk(tmEl())}</div>
-   ${t?`<div class="grid2"><button class="btn" data-a="tmpause">${t.run?'일시정지':'계속'}</button><button class="btn pri" data-a="tmstop">종료하고 기록</button></div>`
+   ${t?(P.tmc?`<p style="margin:0 0 10px"><b>${hmin(Math.floor(tmEl()/6e4))}</b>을 기록하고 끝낼까요?</p><div class="grid2"><button class="btn" data-a="tmask">계속 공부</button><button class="btn pri" data-a="tmstop">기록하기</button></div>`:`<div class="grid2"><button class="btn" data-a="tmpause">${t.run?'일시정지':'계속'}</button><button class="btn pri" data-a="tmask">종료하고 기록</button></div>`)
    :`<div class="sw" style="justify-content:center;flex-wrap:wrap;margin:6px 0 12px">${TMS().map(s=>`<button class="${(S.tmS||SK[0])===s?'on':''}" data-a="tmsub" data-v="${s}">${tmName(s)}</button>`).join('')}</div><button class="btn pri wide" data-a="tmgo">시작</button>`}
   </div>
   <p class="small mute" style="margin:0">교과서 읽기, 문제집 풀이, 인강처럼 앱 밖에서 공부할 때 켜 두세요. 화면이 꺼지지 않게 유지돼요(iOS 16.4 이상). 10분마다 경험치 5. 한 번에 최대 4시간까지 기록돼요.</p>
@@ -1351,7 +1351,8 @@ document.addEventListener('click',ev=>{
   else if(a==='tmsub'){S.tmS=v;localOnly();render()}
   else if(a==='tmgo')tmStart(S.tmS);
   else if(a==='tmpause'){const t=S.tm;if(!t)return;if(t.run){t.acc=tmEl();t.run=false;wake(false)}else{t.st=Date.now();t.run=true;wake(true)}localOnly();render()}
-  else if(a==='tmstop'){if(confirm('순공 시간을 기록하고 끝낼까요?'))tmStop()}
+  else if(a==='tmstop'){P.tmc=false;tmStop()}
+  else if(a==='tmask'){P.tmc=!P.tmc;render()}
   else if(a==='hideinst'){S.hideInstall=true;localOnly();render()}
   else if(a==='nf'){noteF=v;render()}
   else if(a==='buy'){const r=S.rewards.find(x=>x.id===v);if(!r||coins()<r.cost)return;const nr={id:uid(),name:r.name,cost:r.cost,t:today(),st:'wait',ts:Date.now()};S.requests.unshift(nr);pushReq(nr);save();toast(r.name+' 신청 완료! 부모님께 알려 주세요');render()}
