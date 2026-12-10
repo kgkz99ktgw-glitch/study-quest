@@ -1229,7 +1229,7 @@ function vHome(){
   const goalS=SK.filter(s=>S.goals[s]),doneN=goalS.filter(s=>((d[s]||{}).n||0)>=S.goals[s]).length,wa=weekAcc();
   const ex=S.mode==='exam';const tasks=SK.map(s=>{const ed=ex&&examDay(s),x=d[s]||{},n=x.n||0,g=S.goals[s]||0,pct=g?Math.min(100,n/g*100):100,ok=g&&n>=g;
     return `<div class="task"><span class="tag" style="background:${col(s)}"></span>
-    <div><div class="row" style="gap:6px"><h3>${SUBJ[s].n}</h3>${ex?`<span class="chip ${ed.d<today()?'no':'hard'}">${ed.d<today()?'시험 끝':`${+ed.d.slice(5,7)}/${+ed.d.slice(8)}(${ed.w}) ${ed.p}`}</span>`:''}<span class="chip">${esc(S.focus[s]||(ex?'시험 범위 전체':'전 단원'))}</span>${(ex?S.exLv!=='std':S.level==='hard')?`<span class="chip hard">${ex?'최고난도':'실력반'}</span>`:''}${ok?'<span class="chip ok">완료</span>':''}</div>
+    <div><div class="row" style="gap:6px"><h3>${SUBJ[s].n}</h3>${ex?`<span class="chip ${ed.d<today()?'no':'hard'}">${ed.d<today()?'시험 끝':`${+ed.d.slice(5,7)}/${+ed.d.slice(8)}(${ed.w}) ${ed.p}`}</span>`:''}<span class="chip">${esc(S.focus[s]||(ex?'시험 범위 전체':'전 단원'))}</span>${(ex?S.exLv!=='std'&&NTOP[s]:S.level==='hard')?`<span class="chip hard">${ex?'최고난도':'실력반'}</span>`:''}${ok?'<span class="chip ok">완료</span>':''}</div>
     ${ex?`<div class="meta">${esc(EXAM.scope[s])}</div>`:''}<div class="meta">${g?`오늘 ${n} / ${g}문항`:'오늘 과제 없음'}${n?` · 정답률 ${Math.round((x.c||0)/n*100)}%`:''}</div>
     <div class="qbar"><i style="width:${pct}%;background:${col(s)}"></i></div></div>
     <button class="btn sm ${ok?'':'pri'}" data-a="play" data-v="${s}">${ok?'추가 학습':'학습 시작'}</button></div>`}).join('');
@@ -1270,7 +1270,7 @@ function vQuiz(){
     const what=Q.s==='sci'?'자료를 보고':Q.s==='math'?'상황을 읽고':P0.u==='문학'?'시를 읽고':'글을 읽고';
     pass=`<div class="passage"><span class="ttl">${esc(P0.t)}</span><span class="lead">[${idx[0]+1}~${idx[idx.length-1]+1}] 다음 ${what} 물음에 답하시오.</span>${passHtml(P0.p)}</div>`}}
   return `<div class="exam">
-  <div class="qhead"><button class="btn sm" data-a="quit">그만하기</button><b>${SUBJ[Q.s].n} · ${Q.review?'오답 복습':it.n?(S.exLv!=='std'?'내신 최고난도':'내신 대비'):it.h?'실력반':'기본'}</b><span class="sp"></span><span class="small mute nw">${Q.i+1} / ${n} 문항</span></div>
+  <div class="qhead"><button class="btn sm" data-a="quit">그만하기</button><b>${SUBJ[Q.s].n} · ${Q.review?'오답 복습':it.n?(S.exLv!=='std'&&NTOP[Q.s]?'내신 최고난도':'내신 대비'):it.h?'실력반':'기본'}</b><span class="sp"></span><span class="small mute nw">${Q.i+1} / ${n} 문항</span></div>
   <div class="prog"><i style="width:${(Q.res.length)/n*100}%"></i></div>
   ${pass}
   <p class="stem" id="stem"><span class="no">${Q.i+1}.</span><span>${stemHtml(it.q)}</span></p>
