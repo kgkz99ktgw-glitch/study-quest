@@ -95,7 +95,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 .passage tr:first-child td{background:var(--soft);font-weight:600}
 .tw{overflow-x:auto}
 .stem{font:700 17px/1.65 "Noto Serif KR",serif;word-break:keep-all;margin:0 0 14px;display:flex;gap:8px}
-.stem .no{flex:none;font-family:"IBM Plex Sans KR",sans-serif}
+.bogi{display:block;position:relative;border:1px solid var(--ink);padding:14px 14px 10px;margin:12px 0 2px;font:500 15.5px/1.75 "Noto Serif KR",serif}.bogi .bl{position:absolute;top:-10px;left:50%;transform:translateX(-50%);background:var(--card);padding:0 8px;font:600 13px/20px "IBM Plex Sans KR",sans-serif}.stem .no{flex:none;font-family:"IBM Plex Sans KR",sans-serif}
 .ch{display:grid;gap:6px}
 .opt{display:grid;grid-template-columns:30px minmax(0,1fr);gap:6px;align-items:start;text-align:left;border:1px solid transparent;border-radius:8px;background:none;padding:10px 10px;font:16px/1.55 "Noto Serif KR",serif;cursor:pointer;word-break:keep-all;min-height:44px}
 .opt:hover{background:var(--soft)}
@@ -632,7 +632,7 @@ math:[
 ]},
 ],
 };
-const passById=id=>{for(const B of [PASS,typeof NPASS==='undefined'?{}:NPASS])for(const s in B)for(const x of B[s])if(x.id===id)return x;return null};
+const passById=id=>{for(const B of [PASS,typeof NPASS==='undefined'?{}:NPASS,typeof NPASS_TOP==='undefined'?{}:NPASS_TOP])for(const s in B)for(const x of B[s])if(x.id===id)return x;return null};
 /* ---------- 내신 대비: 2학기 2회 정기시험 (중2) ---------- */
 const EXAM={name:'2학기 2회 정기시험',days:[{d:'2026-12-09',w:'수',subs:[['hist','3교시']]},{d:'2026-12-10',w:'목',subs:[['math','2교시'],['kor','3교시']]},{d:'2026-12-11',w:'금',subs:[['sci','2교시'],['eng','3교시']]}],
  scope:{kor:'미래엔(신유식) 3. 우리말 우리글 ~ 4. 소중한 경험, 빛나는 표현 (115~193쪽), 학습지',hist:'천재(이종관) 역사① · 서양사(빈 체제~러시아 혁명) · 중국사(원·명·청, 근대화) · 일본사(고대~제국주의화)',math:'능률(권오남) Ⅴ. 도형의 닮음과 피타고라스 정리 ~ Ⅵ. 확률 (182~250쪽)',sci:'비상(임태훈) Ⅶ. 전기와 자기 ~ Ⅷ. 별과 우주 (241~312쪽), 학습지',eng:'YBM(박준언) Lesson 7 A Better Community · Lesson 8 Think in New Ways (118~153쪽), 클래스카드 Unit 01~28'}};
@@ -835,6 +835,96 @@ His idea was so simple that everyone was surprised. "What a smart idea!" said hi
 ['윗글의 "His idea was so simple that everyone was surprised."와 구조가 같은 문장은?',["The box was so heavy that I couldn't lift it.",'He is as tall as his father.','I want you to help me.','How kind you are!','This is the book which I read.'],0,'so + 형용사 + that ~'],
 ['윗글의 "it worked as well as an expensive umbrella stand"의 뜻으로 알맞은 것은?',['비싼 우산꽂이만큼 효과가 있었다','비싼 우산꽂이보다 효과가 없었다','비싼 우산꽂이를 대신 샀다','비싼 우산꽂이처럼 값이 비쌌다','비싼 우산꽂이와 함께 쓰였다'],0,'as well as: ~만큼 잘'],
 ]}]};
+const NTOP={
+sci:{
+'전기의 발생':[
+['대전되지 않은 검전기의 금속판에 (−)대전체를 가까이 한 채로 금속판에 손가락을 댔다가 떼고, 그다음 대전체를 멀리 치웠다. 최종 상태로 옳은 것은?',['검전기는 (+)전하를 띠고 금속박은 벌어진다.','검전기는 (−)전하를 띠고 금속박은 벌어진다.','검전기는 전하를 띠지 않고 금속박은 오므라든다.','검전기는 (+)전하를 띠고 금속박은 오므라든다.','검전기는 (−)전하를 띠고 금속박은 오므라든다.'],0,'(−)대전체가 전자를 밀어냄 → 손가락을 통해 전자가 몸으로 빠져나감 → 손가락을 떼면 전자가 부족한 상태로 고정 → 대전체를 치우면 (+)전하가 검전기 전체에 퍼져 금속박이 벌어져요.'],
+['서로 접촉해 있는 대전되지 않은 금속구 A, B 중 A 쪽에 (+)대전체를 가까이 한 채로 A와 B를 떼어 놓고, 대전체를 치웠다. A, B가 띠는 전하로 옳은 것은?',['A: (−), B: (+)','A: (+), B: (−)','A: (−), B: (−)','A: (+), B: (+)','A, B 모두 전하를 띠지 않는다.'],0,'전자가 (+)대전체 쪽인 A로 끌려간 상태에서 분리되므로 A는 전자가 남고 B는 전자가 부족해요.'],
+['털가죽과 플라스틱 막대를 문지른 뒤, 막대를 가벼운 종잇조각에 가까이 하였더니 종잇조각이 끌려왔다. 이에 대한 설명으로 옳은 것만을 있는 대로 고른 것은?\nㄱ. 털가죽과 막대는 서로 다른 종류의 전하를 띤다.\nㄴ. 마찰 전후 털가죽과 막대의 전체 전하량의 합은 변하지 않는다.\nㄷ. 종잇조각이 끌려온 것은 종잇조각이 처음부터 대전되어 있었기 때문이다.',['ㄱ, ㄴ','ㄱ','ㄷ','ㄴ, ㄷ','ㄱ, ㄴ, ㄷ'],0,'ㄴ: 전자가 이동할 뿐 새로 생기거나 사라지지 않아요. ㄷ: 대전되지 않은 종이도 정전기 유도로 끌려와요.'],
+],
+'전기 회로와 에너지':[
+['전압이 12 V인 전원에 2 Ω 저항과, 3 Ω과 6 Ω을 병렬로 연결한 부분이 직렬로 연결되어 있다. 옳은 것만을 있는 대로 고른 것은?\nㄱ. 회로의 전체 저항은 4 Ω이다.\nㄴ. 3 Ω 저항에 흐르는 전류는 2 A이다.\nㄷ. 2 Ω 저항에 걸리는 전압은 6 Ω 저항에 걸리는 전압보다 크다.',['ㄱ, ㄴ','ㄱ','ㄷ','ㄴ, ㄷ','ㄱ, ㄴ, ㄷ'],0,'병렬 부분 2 Ω → 전체 4 Ω, 전류 3 A. 병렬 부분 전압 6 V → 3 Ω에 2 A. 2 Ω 저항 전압도 3 × 2 = 6 V로 같아요.'],
+['위 회로(12 V, 2 Ω과 [3 Ω ∥ 6 Ω] 직렬)에서 2 Ω, 3 Ω, 6 Ω 저항의 소비 전력의 비는?',['3 : 2 : 1','1 : 2 : 3','2 : 3 : 6','1 : 1 : 1','3 : 1 : 2'],0,'P = VI: 2 Ω은 6 V × 3 A = 18 W, 3 Ω은 6 V × 2 A = 12 W, 6 Ω은 6 V × 1 A = 6 W.'],
+['"220 V–100 W" 전구 A와 "220 V–50 W" 전구 B를 220 V에 ① 직렬로 연결할 때와 ② 병렬로 연결할 때, 더 밝은 전구를 순서대로 고른 것은?',['① B ② A','① A ② A','① B ② B','① A ② B','① 같다 ② A'],0,'저항 A < B. 직렬은 전류가 같아 저항이 큰 B의 소비 전력이 크고, 병렬은 전압이 같아 정격대로 A(100 W)가 더 밝아요.'],
+['소비 전력이 1200 W인 전기난로를 하루 3시간씩 30일 동안 사용하였다. 전기 요금이 1 kWh당 100원이라면 이 기간의 전기 요금은?',['10,800원','3,600원','108,000원','1,080원','36,000원'],0,'1.2 kW × 3 h × 30 = 108 kWh → 108 × 100원.'],
+['220 V에서 5 A의 전류가 흐르는 전열기를 10분 동안 사용할 때 전열기가 사용한 전기 에너지는?',['660 kJ','11 kJ','66 kJ','6600 kJ','1100 J'],0,'전력 1100 W × 600 s = 660000 J.'],
+['같은 물질로 된 니크롬선 A(길이 l, 단면적 2S)와 B(길이 2l, 단면적 S)를 병렬로 연결하여 전압을 걸었다. A와 B에 흐르는 전류의 비(A : B)는?',['4 : 1','1 : 4','2 : 1','1 : 1','1 : 2'],0,'저항은 길이에 비례, 단면적에 반비례 → A : B = 1 : 4. 병렬은 전압이 같으므로 전류는 저항에 반비례.'],
+['저항이 같은 전구 3개로 회로를 만들었다. 전구 1개와, 병렬로 연결한 전구 2개를 직렬로 연결하고 전압을 걸었을 때 옳은 것만을 있는 대로 고른 것은?\nㄱ. 단독으로 연결된 전구가 가장 밝다.\nㄴ. 병렬로 연결된 전구 중 하나를 빼면 단독 전구는 더 어두워진다.\nㄷ. 병렬로 연결된 두 전구의 밝기는 같다.',['ㄱ, ㄴ, ㄷ','ㄱ','ㄴ','ㄱ, ㄷ','ㄴ, ㄷ'],0,'ㄴ: 하나를 빼면 전체 저항이 R + R/2 → 2R로 커져 전체 전류가 줄어 단독 전구가 어두워져요.'],
+],
+'전류의 자기 작용':[
+['자기장 속에 놓인 도선에 전류가 흐를 때 도선이 받는 힘에 대한 설명으로 옳은 것만을 있는 대로 고른 것은?\nㄱ. 전류의 방향을 바꾸면 힘의 방향이 반대가 된다.\nㄴ. 자석의 극과 전류의 방향을 동시에 바꾸면 힘의 방향은 그대로이다.\nㄷ. 도선을 자기장 방향과 나란하게 놓으면 힘이 가장 크다.',['ㄱ, ㄴ','ㄱ','ㄷ','ㄴ, ㄷ','ㄱ, ㄴ, ㄷ'],0,'도선이 자기장과 나란하면 힘을 받지 않고, 수직일 때 가장 커요.'],
+['전동기의 회전 속도를 빠르게 하는 방법으로 옳은 것만을 있는 대로 고른 것은?\nㄱ. 코일에 흐르는 전류를 세게 한다.\nㄴ. 더 강한 자석을 사용한다.\nㄷ. 코일에 흐르는 전류의 방향을 반대로 한다.',['ㄱ, ㄴ','ㄱ','ㄷ','ㄴ, ㄷ','ㄱ, ㄴ, ㄷ'],0,'전류 방향을 바꾸면 회전 방향만 바뀌어요.'],
+['코일에 전류가 흘러 코일의 오른쪽 끝이 N극이 되었다. 이에 대한 설명으로 옳은 것만을 있는 대로 고른 것은?\nㄱ. 코일 오른쪽에 막대자석의 S극을 가까이 하면 서로 끌어당긴다.\nㄴ. 전류의 방향을 반대로 하면 오른쪽 끝은 S극이 된다.\nㄷ. 코일 속에 철심을 넣으면 자기장이 약해진다.',['ㄱ, ㄴ','ㄱ','ㄷ','ㄴ, ㄷ','ㄱ, ㄴ, ㄷ'],0,'철심을 넣으면 전자석이 더 강해져요.'],
+],
+'별까지의 거리':[
+['연주 시차로 거리를 구할 수 있는 별이 비교적 가까운 별로 한정되는 까닭은?',['멀리 있는 별은 연주 시차가 너무 작아 측정하기 어렵기 때문이다.','멀리 있는 별은 연주 시차가 너무 커서 측정하기 어렵기 때문이다.','멀리 있는 별은 지구 공전과 관계없이 움직이기 때문이다.','가까운 별만 스스로 빛을 내기 때문이다.','멀리 있는 별은 밝기가 변하기 때문이다.'],0,'연주 시차는 거리에 반비례해요.'],
+['별 A, B, C의 연주 시차는 각각 0.5″, 0.1″, 0.05″이다. 옳은 것만을 있는 대로 고른 것은?\nㄱ. 가장 가까운 별은 A이다.\nㄴ. C까지의 거리는 A까지의 거리의 10배이다.\nㄷ. B까지의 거리는 약 32.6광년이다.',['ㄱ, ㄴ, ㄷ','ㄱ','ㄱ, ㄴ','ㄴ, ㄷ','ㄷ'],0,'A 2 pc, B 10 pc(약 32.6광년), C 20 pc.'],
+],
+'별의 특성':[
+['별 A는 별 B보다 100배 밝게 보인다. B의 겉보기 등급이 3등급이라면 A의 겉보기 등급은?',['−2등급','8등급','1등급','−97등급','5등급'],0,'100배 밝으면 5등급 작아요.'],
+['어떤 별까지의 거리가 지금의 10배가 되면 이 별의 겉보기 등급과 절대 등급은 각각 어떻게 될까요?',['겉보기 등급은 5등급 커지고, 절대 등급은 변하지 않는다.','겉보기 등급은 5등급 작아지고, 절대 등급은 변하지 않는다.','두 등급 모두 5등급 커진다.','겉보기 등급은 10등급 커지고, 절대 등급은 5등급 커진다.','두 등급 모두 변하지 않는다.'],0,'거리 10배 → 밝기 1/100 → 겉보기 등급 +5. 절대 등급은 10 pc 기준이라 그대로예요.'],
+['청백색 별 리겔, 적색 별 베텔게우스, 황색 별 태양에 대한 설명으로 옳은 것만을 있는 대로 고른 것은?\nㄱ. 표면 온도는 리겔 > 태양 > 베텔게우스 순이다.\nㄴ. 겉보기 등급이 작을수록 표면 온도가 높다.\nㄷ. 별의 색으로 별까지의 거리를 알 수 있다.',['ㄱ','ㄱ, ㄴ','ㄴ','ㄴ, ㄷ','ㄱ, ㄷ'],0,'등급(밝기)과 색(온도)은 서로 다른 성질이고, 색으로 거리를 알 수는 없어요.'],
+],
+'우리은하와 우주 탐사':[
+['성운과 성단에 대한 설명으로 옳은 것만을 있는 대로 고른 것은?\nㄱ. 산개 성단은 주로 나선팔에 분포하며 젊은 별이 많다.\nㄴ. 구상 성단은 주로 나이가 많은 붉은색 별로 이루어져 있다.\nㄷ. 암흑 성운은 스스로 빛을 내어 밝게 보인다.',['ㄱ, ㄴ','ㄱ','ㄷ','ㄴ, ㄷ','ㄱ, ㄴ, ㄷ'],0,'암흑 성운은 뒤쪽 별빛을 가려 어둡게 보여요.'],
+['풍선에 단추 A, B, C를 붙이고 풍선을 불었더니 A–B 거리는 2 cm에서 4 cm로, A–C 거리는 4 cm에서 8 cm로 늘어났다. 옳은 것만을 있는 대로 고른 것은?\nㄱ. A에서 볼 때 C가 B보다 빨리 멀어진다.\nㄴ. 팽창의 중심은 A이다.\nㄷ. B에서 보아도 다른 단추들은 멀어진다.',['ㄱ, ㄷ','ㄱ','ㄴ','ㄱ, ㄴ','ㄱ, ㄴ, ㄷ'],0,'같은 시간에 C는 4 cm, B는 2 cm 멀어졌어요. 우주 팽창에는 중심이 없어요.'],
+['우리은하에 대한 설명으로 옳은 것만을 있는 대로 고른 것은?\nㄱ. 위에서 보면 막대 나선 모양이다.\nㄴ. 태양계는 우리은하의 중심부에 있다.\nㄷ. 은하수는 지구에서 본 우리은하의 일부이다.',['ㄱ, ㄷ','ㄱ','ㄴ','ㄴ, ㄷ','ㄱ, ㄴ, ㄷ'],0,'태양계는 중심에서 약 3만 광년 떨어진 나선팔에 있어요.'],
+],
+},
+eng:{
+'Lesson 7 A Better Community':[
+['어법상 옳은 문장의 개수는?\n(a) My parents want me to be a doctor.\n(b) The teacher advised us not to use our phones.\n(c) She asked him help her with homework.\n(d) This is the song which I listen to it every day.\n(e) The man whom I met yesterday was kind.',['3개','1개','2개','4개','5개'],0,'(c) asked him to help, (d) 관계대명사가 목적어를 대신하므로 it 삭제.'],
+['관계대명사를 생략할 수 없는 문장은?',['This is the house in which he lives.','This is the house which he lives in.','The pen that I lost was new.','The man whom you met is my uncle.','The pizza which we ordered was cold.'],0,'"전치사 + 관계대명사"에서는 관계대명사를 생략할 수 없어요.'],
+['that의 쓰임이 나머지와 다른 것은?',['I know that he is honest.','This is the bag that I bought.','The cake that she made was sweet.','He is the boy that I like.','The book that you lent me is fun.'],0,'1번은 명사절을 이끄는 접속사, 나머지는 목적격 관계대명사.'],
+['Mom told me ___ late again.',['not to be','to not being','don\'t be','not be','to be not'],0,'to부정사의 부정: not + to부정사.'],
+['"그가 내게 빌려준 책은 매우 흥미로웠다."를 바르게 영작한 것은?',['The book he lent me was very interesting.','The book he lent me it was very interesting.','The book lent he me was very interesting.','The book was he lent me very interesting.','He lent me the book was very interesting.'],0,'목적격 관계대명사 which(that)가 생략된 형태.'],
+['다음 중 대화가 자연스럽지 않은 것은?',["A: I failed the test. B: I'm sure you will.","A: My dog is sick. B: That's too bad. I know how you feel.","A: Do I have to wear a helmet? B: Yes, you must. It's for your safety.","A: Will it rain tomorrow? B: I doubt it. The sky is clear.","A: What a cute puppy! B: Thanks. I got him last week."],0,'시험에 떨어졌다는 말에는 공감 표현이 자연스러워요.'],
+['어법상 어색한 문장은?',['The doctor advised him to not eating fast food.','I asked my brother to turn off the TV.','We want the city to build more parks.','The book which Mina recommended was useful.','The volunteers whom we met were friendly.'],0,'advised him not to eat.'],
+],
+'Lesson 8 Think in New Ways':[
+['"The question was so easy that everyone could solve it."와 뜻이 같은 문장은?',['The question was easy enough for everyone to solve.','The question was too easy for everyone to solve.','The question was so easy for everyone to solve it.','The question was easy enough for everyone to solve it.','The question was too easy that everyone could solve.'],0,'so ~ that + can = 형용사 + enough + to부정사. 문장의 주어(the question)가 to부정사의 목적어이므로 it을 쓰지 않아요.'],
+['"The box was too heavy for me to lift."와 뜻이 같은 문장은?',["The box was so heavy that I couldn't lift it.",'The box was so heavy that I could lift it.','The box was heavy enough for me to lift.',"The box was so heavy that I couldn't lift.","The box was too heavy that I couldn't lift it."],0,'that절은 완전한 문장이므로 목적어 it이 필요해요.'],
+['"My bag is three times as heavy as yours."의 뜻으로 알맞은 것은?',['내 가방은 네 가방보다 세 배 무겁다.','내 가방은 네 가방 무게의 3분의 1이다.','내 가방은 네 가방만큼 무겁지 않다.','네 가방이 내 가방보다 세 배 무겁다.','내 가방과 네 가방의 무게는 같다.'],0,'배수사 + as + 원급 + as.'],
+['"Tom is not as tall as Jake."와 뜻이 같은 문장은?',['Jake is taller than Tom.','Tom is taller than Jake.','Tom is as tall as Jake.','Jake is not as tall as Tom.','Jake is shorter than Tom.'],0,''],
+['"It is a very exciting game."을 감탄문으로 바르게 바꾼 것은?',['What an exciting game it is!','What a exciting game it is!','How an exciting game it is!','What exciting game it is!','How exciting game it is!'],0,'What + a(n) + 형용사 + 명사 + 주어 + 동사! exciting은 모음 소리로 시작해 an.'],
+['"The stars are very bright."를 감탄문으로 바르게 바꾼 것은?',['How bright the stars are!','How bright are the stars!','What bright the stars are!','What a bright the stars are!','How the stars are bright!'],0,'How + 형용사 + 주어 + 동사!'],
+['어법상 옳은 문장의 개수는?\n(a) He ran as fast as he could.\n(b) This room is as larger as that one.\n(c) It was so cold that we stayed home.\n(d) What a beautiful day it is!\n(e) How a smart boy he is!',['3개','1개','2개','4개','5개'],0,'(b) as large as, (e) What a smart boy he is!'],
+],
+},
+};
+const NPASS_TOP={
+sci:[{id:'t-s8',u:'별의 특성',t:'별 A~D의 자료',p:`표는 별 A~D의 연주 시차와 겉보기 등급을 나타낸 것이다.
+
+| 별 | 연주 시차 | 겉보기 등급
+| A | 0.1″ | 3
+| B | 0.01″ | 4
+| C | 0.2″ | 4
+| D | 0.001″ | 6`,qs:[
+['A~D 중 지구에서 가장 가까운 별은?',['C','A','B','D','모두 같다'],0,'연주 시차가 클수록 가까워요. C는 5 pc.'],
+['A~D 중 실제로 가장 밝은 별(절대 등급이 가장 작은 별)은?',['D','A','B','C','모두 같다'],0,'D는 1000 pc로 10 pc의 100배 거리 → 절대 등급 = 6 − 10 = −4등급. B는 100 pc → −1등급. A는 10 pc → 3등급.'],
+['A~D 중 겉보기 등급이 절대 등급보다 큰 별만을 있는 대로 고른 것은?',['B, D','A, C','C','B','A, B, D'],0,'10 pc보다 멀리 있는 별은 실제보다 어둡게 보여 겉보기 등급이 절대 등급보다 커요. A는 정확히 10 pc라 두 등급이 같아요.'],
+]}],
+eng:[
+{id:'t-e7',u:'Lesson 7 A Better Community',t:'Who Pays for the Streetlights?',p:`Last month, our class visited the city hall. An officer showed us a chart (A)[which / who] explained how the city spends its money. Most of it comes from taxes (B)[that / what] people pay every year. The officer asked us (C)[to guess / guessing] the cost of one streetlight. We were surprised to learn that it costs more than one million won.
+
+"Some people complain about taxes," she said, "but think about the things you use every day. The library books you borrow, the parks you play in, and the clean water you drink are all paid for by taxes." She advised us __________. Before we left, she gave us a small booklet that showed how much tax goes into each service.
+
+On the way back, I looked at the streetlights along the road. They no longer looked ordinary to me. They were gifts that the whole community had given to each other.`,qs:[
+['(A), (B), (C)의 각 [ ] 안에서 어법에 맞는 것끼리 바르게 짝지은 것은?',['which – that – to guess','who – that – to guess','which – what – guessing','who – what – guessing','which – what – to guess'],0,'(A) 선행사 a chart(사물) → which, (B) 선행사 taxes가 있으므로 what 불가 → that, (C) ask + 목적어 + to부정사.'],
+['윗글의 빈칸에 들어갈 말로 가장 알맞은 것은?',['to think of taxes as a way of sharing','to stop using the library','not to pay any taxes','to buy more streetlights','to complain about taxes'],0,'세금으로 모두가 쓰는 것을 함께 마련한다는 흐름.'],
+['윗글의 "The library books you borrow"에서 books와 you 사이에 생략된 말로 알맞은 것은?',['which','who','what','where','whose'],0,'사물 선행사 + 목적격 관계대명사 which(that) 생략.'],
+['마지막 문단에 드러난 글쓴이의 생각으로 가장 알맞은 것은?',['가로등을 공동체가 함께 마련한 것으로 새롭게 보게 되었다.','가로등이 너무 비싸서 줄여야 한다고 생각했다.','세금을 더 적게 내야 한다고 느꼈다.','시청 견학이 지루했다고 느꼈다.','가로등이 오래되어 바꿔야 한다고 생각했다.'],0,''],
+]},
+{id:'t-e8',u:'Lesson 8 Think in New Ways',t:'The Ice Cream Problem',p:`A small ice cream shop had a problem. In winter, almost nobody bought ice cream, so the shop was (A)[so / too] quiet that the owner thought about closing it. One day, his daughter said, "Why don't we sell something warm with the ice cream?" At first, he thought her idea was strange. But he decided to try it.
+
+He started selling hot chocolate with a small scoop of vanilla ice cream on top. The cold ice cream melted slowly into the warm drink. Customers loved it. "What a great combination!" they said. Soon the shop was as (B)[busy / busily] in winter as it was in summer.
+
+The owner learned an important lesson. A problem can look impossible when you see it in only one way. But if you turn it around, it can become an opportunity. Sometimes the best ideas come from the people (C)[who / which] see things differently.`,qs:[
+['(A), (B), (C)의 각 [ ] 안에서 어법에 맞는 것끼리 바르게 짝지은 것은?',['so – busy – who','too – busy – which','so – busily – who','too – busily – which','so – busy – which'],0,'(A) so ~ that, (B) be동사의 보어 → 형용사 busy, (C) 선행사 the people → who.'],
+['윗글의 요지로 가장 알맞은 것은?',['문제를 다른 방향에서 보면 기회가 될 수 있다.','겨울에는 아이스크림 가게를 닫아야 한다.','가족과 함께 일하는 것은 어렵다.','따뜻한 음료가 건강에 좋다.','손님의 의견은 무시해도 된다.'],0,''],
+['윗글의 내용과 일치하지 않는 것은?',['주인은 딸의 아이디어를 처음부터 훌륭하다고 생각했다.','겨울에는 아이스크림이 거의 팔리지 않았다.','주인은 가게 문을 닫을까 고민했다.','핫초코 위에 바닐라 아이스크림을 올렸다.','가게는 겨울에도 여름만큼 바빠졌다.'],0,'"At first, he thought her idea was strange."'],
+['윗글의 "Why don\'t we sell something warm with the ice cream?"의 의사소통 기능은?',['제안하기','감탄하기','확신 표현하기','의무 표현하기','공감하기'],0,''],
+]}]};
 const EXAM_MATH=['sim','pyth','cent','perm','probd','par'];
 function genExamMath(){
   const t=pick(EXAM_MATH);let q,a,c,e;
@@ -907,6 +997,11 @@ function genSci(kinds){
   else if(t==='work'){const m=rnd(2,20),h=rnd(2,9);q=`질량 ${m} kg인 물체를 ${h} m 들어 올릴 때 중력에 대해 한 일은? (g = 10 m/s²)`;a=10*m*h;u='J';c=numOpts(a,[-9*m*h,m*h-a,10*m,-10*m],U(u));e=`W = mgh = ${m} × 10 × ${h}`}
   else if(t==='ohm'){const R=rnd(2,12),i=rnd(1,5),V=R*i;q=`저항 ${R} Ω에 ${V} V의 전압을 걸었을 때 흐르는 전류는?`;a=i;u='A';c=numOpts(a,[1,-1,2,R,-1+0].filter(x=>x),U(u));e=`I = V ÷ R = ${V} ÷ ${R}`}
   else if(t==='series'){const r1=rnd(1,6),r2=rnd(2,9),i=rnd(1,4),V=i*(r1+r2);q=`${r1} Ω과 ${r2} Ω 저항을 직렬로 연결하고 ${V} V를 걸었을 때 ${r2} Ω 저항에 걸리는 전압은?`;a=i*r2;u='V';c=numOpts(a,[i*r1-a,V-a,i,-i,1].filter(x=>x),U(u));e=`I = ${V} ÷ ${r1+r2} = ${i} A → ${i} × ${r2}`}
+  else if(t==='mix'){const P=pick([[3,6,2],[4,4,2],[6,12,4],[2,2,1],[4,12,3],[10,15,6],[6,3,2]]),r1=rnd(1,6),i=rnd(1,4),Rt=r1+P[2],V=i*Rt,k=rnd(0,2);
+    const base=`${r1} Ω 저항에, ${P[0]} Ω과 ${P[1]} Ω을 병렬로 연결한 부분을 직렬로 연결하고 ${V} V의 전압을 걸었다.`;
+    if(k===0){q=base+' 회로의 전체 저항은?';a=Rt;u='Ω';c=numOpts(a,[P[0]+P[1]-P[2],P[2],-P[2],r1,1].filter(x=>x&&x!==-a&&a+x>0),U(u));e=`병렬 부분 ${P[0]}×${P[1]}÷(${P[0]}+${P[1]}) = ${P[2]} Ω → ${r1} + ${P[2]}`}
+    else if(k===1){q=base+' 전체 회로에 흐르는 전류는?';a=i;u='A';c=numOpts(a,[1,-1,2,i].filter(x=>x&&a+x>0),U(u));e=`전체 저항 ${Rt} Ω → ${V} ÷ ${Rt}`}
+    else{q=base+' 병렬로 연결된 부분에 걸리는 전압은?';a=i*P[2];u='V';c=numOpts(a,[i*r1-a,V-a,i,-i,1].filter(x=>x&&a+x>0),U(u));e=`전체 전류 ${i} A × 병렬 부분 저항 ${P[2]} Ω (${r1} Ω에는 ${i*r1} V)`}}
   else if(t==='power'){const V=pick([100,110,220]),I=pick([1,2,3,4,5,10]);q=`${V} V의 전압에서 ${I} A의 전류가 흐르는 전기 기구의 소비 전력은?`;a=V*I;u='W';c=numOpts(a,[V,-V,I*10,a,-a/2].filter(x=>x&&x!==-a),U(u));e=`P = VI = ${V} × ${I}`}
   else if(t==='pwh'){const P=pick([20,40,50,100,200,500,1000]),T=rnd(2,8);q=`소비 전력이 ${P} W인 전기 기구를 ${T}시간 동안 사용했을 때 전력량은?`;a=P*T;u='Wh';c=numOpts(a,[P,-P,a,T*10].filter(x=>x),U(u));e=`전력량 = 전력 × 시간 = ${P} × ${T}`}
   else if(t==='density'){const V=rnd(2,20),p=pick([2,3,5,8,11]);q=`질량 ${p*V} g, 부피 ${V} cm³인 물질의 밀도는?`;a=p;u='g/cm³';c=numOpts(a,[1,-1,2,3,-2],U(u));e=`밀도 = 질량 ÷ 부피`}
@@ -927,16 +1022,19 @@ function buildQuiz(s,review){
   return [...pass,...buildRest(s).slice(0,5-pass.length)];
 }
 function buildExam(s){
-  S.qseen=S.qseen||{};S.pseen=S.pseen||{};const f=(S.focus||{})[s]||'',rows=f&&NAESIN[s][f]?NAESIN[s][f]:Object.values(NAESIN[s]).flat();
-  const sets=(NPASS[s]||[]).filter(x=>!f||x.u===f);let pass=[];
+  S.qseen=S.qseen||{};S.pseen=S.pseen||{};const f=(S.focus||{})[s]||'',top=S.exLv!=='std',key=r=>s+'|'+r[0];
+  const pool=B=>B&&B[s]?(f?(B[s][f]||[]):Object.values(B[s]).flat()):[],bySeen=a=>shuf(a).sort((x,y)=>(S.qseen[key(x)]||0)-(S.qseen[key(y)]||0));
+  const std=pool(NAESIN),tops=top?pool(NTOP):[],rows=[...bySeen(tops),...bySeen(std)];
+  const sets=((top?NPASS_TOP:NPASS)[s]||[]).filter(x=>!f||x.u===f);let pass=[];
   if(sets.length&&Math.random()<.6){const mn=Math.min(...sets.map(x=>S.pseen[x.id]||0)),st=pick(sets.filter(x=>(S.pseen[x.id]||0)===mn));S.pseen[st.id]=mn+1;
     pass=st.qs.map(r=>({...fromBank(r),h:1,n:1,pid:st.id,c:shuf(r[1])}))}
   const items=shuf(S.custom.filter(x=>x.s===s)).slice(0,2).map(x=>({q:x.q,c:x.c,ans:x.c[x.a],e:x.e||''}));
-  const room=5-pass.length,need=(s==='math'?3:s==='sci'?4:room)-items.length,key=r=>s+'|'+r[0];
-  const pickd=shuf(rows).sort((a,b)=>(S.qseen[key(a)]||0)-(S.qseen[key(b)]||0)).slice(0,Math.max(0,need));
+  const room=5-pass.length,need=(s==='math'?3:s==='sci'?4:room)-items.length;
+  const pickd=rows.slice(0,Math.max(0,need));
   pickd.forEach(r=>S.qseen[key(r)]=(S.qseen[key(r)]||0)+1);
   items.push(...pickd.map(r=>({...fromBank(r),h:1,n:1})));
-  while(items.length<room)items.push(s==='math'?{...genExamMath(),h:1,n:1}:s==='sci'?{...genSci(['ohm','series','power','pwh']),h:1,n:1}:{...fromBank(pick(rows)),h:1,n:1});
+  const all=std.length?std:Object.values(NAESIN[s]).flat();
+  while(items.length<room)items.push(s==='math'?{...genExamMath(),h:1,n:1}:s==='sci'?{...genSci(top?['mix','mix','pwh','series']:['ohm','series','power','pwh']),h:1,n:1}:{...fromBank(pick(all)),h:1,n:1});
   return [...pass,...shuf(items).slice(0,room).map(x=>({...x,c:shuf(x.c)}))];
 }
 function buildRest(s){
@@ -965,7 +1063,7 @@ const BADGES=[
  {id:'lv10',g:'10',n:'레벨 10',t:S=>lvl(S.xp).L>=10},
 ];
 function lvl(xp){let L=1,need=100;while(xp>=need){xp-=need;L++;need=100+(L-1)*40}return {L,cur:xp,need}}
-function fresh(){return {v:1,name:'우리 아들',grade:8,lv2:true,level:'hard',lv3:true,mode:'exam',lv4:true,tmGoal:120,pin:'0000',xp:0,earned:0,pseen:{},qseen:{},streak:0,lastDay:'',goals:{kor:10,eng:10,math:10,sci:10,hist:10},log:{},wrong:[],badges:[],sound:true,focus:{kor:'',eng:'',math:'',sci:'',hist:''},
+function fresh(){return {v:1,name:'우리 아들',grade:8,lv2:true,level:'hard',lv3:true,mode:'exam',lv4:true,lv5:true,exLv:'top',tmGoal:120,pin:'0000',xp:0,earned:0,pseen:{},qseen:{},streak:0,lastDay:'',goals:{kor:10,eng:10,math:10,sci:10,hist:10},log:{},wrong:[],badges:[],sound:true,focus:{kor:'',eng:'',math:'',sci:'',hist:''},
  rewards:[{id:'r1',name:'게임 30분',cost:50},{id:'r2',name:'좋아하는 간식',cost:30},{id:'r3',name:'용돈 1,000원',cost:80},{id:'r4',name:'주말 외식 메뉴 고르기',cost:120}],
  requests:[],custom:[],stats:{answered:0,correct:0,perfect:0,allDays:0},sample:false}}
 function seed(){
@@ -979,7 +1077,7 @@ function seed(){
 }
 function migrate(v){const o=Object.assign(fresh(),v);if(o.earned==null||isNaN(o.earned))o.earned=(+v.coins||0)+(o.requests||[]).filter(r=>r.st!=='no').reduce((a,r)=>a+(+r.cost||0),0);delete o.coins;o.focus=Object.assign({kor:'',eng:'',math:'',sci:'',hist:''},o.focus);if(!o.lv2)up2(o);if(!o.lv3){o.level='hard';o.lv3=true}up4(o);return o}
 function up2(o){o.grade=Math.max(8,o.grade||8);o.focus={kor:'',eng:'',math:'',sci:'',hist:''};o.lv2=true}
-function up4(o){o.goals=Object.assign({hist:10},o.goals);o.focus=Object.assign({hist:''},o.focus);if(!o.lv4){o.mode='exam';o.focus={kor:'',eng:'',math:'',sci:'',hist:''};o.lv4=true}}
+function up4(o){if(!o.lv5){o.exLv='top';o.lv5=true}o.goals=Object.assign({hist:10},o.goals);o.focus=Object.assign({hist:''},o.focus);if(!o.lv4){o.mode='exam';o.focus={kor:'',eng:'',math:'',sci:'',hist:''};o.lv4=true}}
 function load(d){
   if(d&&d.S)return migrate(d.S);
   try{const r=localStorage.getItem(KEY);if(r){const v=JSON.parse(r);if(v&&v.v===1)return migrate(v)}}catch(e){}
@@ -990,7 +1088,7 @@ const save=()=>{markKid();try{localStorage.setItem(KEY,JSON.stringify(S))}catch(
 const coins=()=>Math.max(0,S.earned-S.requests.filter(r=>r.st!=='no').reduce((a,r)=>a+(+r.cost||0),0));
 
 /* ---------- 가족 동기화 (부모·아이 휴대폰이 같은 기록) ---------- */
-const KIDF=['xp','earned','streak','lastDay','log','wrong','badges','stats','pseen','qseen'],CFGF=['name','grade','pin','goals','rewards','custom','sound','focus','lv2','level','lv3','mode','lv4','tmGoal'];
+const KIDF=['xp','earned','streak','lastDay','log','wrong','badges','stats','pseen','qseen'],CFGF=['name','grade','pin','goals','rewards','custom','sound','focus','lv2','level','lv3','mode','lv4','tmGoal','exLv','lv5'];
 const pickF=(o,ks)=>JSON.parse(JSON.stringify(Object.fromEntries(ks.map(k=>[k,o[k]]))));
 let db=null,owner=false,sync='local',kidT=null,kidQ=Promise.resolve(),cfgQ=Promise.resolve(),lastKid='',lastCfg='',sentKid='',sentCfg='',reqInit=false;
 function markKid(){const k=JSON.stringify(pickF(S,KIDF));if(k!==lastKid){lastKid=k;S.kidAt=Date.now()}const c=JSON.stringify(pickF(S,CFGF));if(c!==lastCfg){lastCfg=c;S.cfgAt=Date.now()}}
@@ -1016,7 +1114,7 @@ async function connect(){
   db.doc('family/config').onSnapshot(sn=>{if(sn.metadata.fromCache&&!sn.exists)return;ok();
     if(!sn.exists){if(owner)pushCfg();return}
     const d=sn.data();if(sn.metadata.hasPendingWrites)return;
-    if((d.at||0)>=(S.cfgAt||0)||!owner){sentCfg=JSON.stringify(pickF(d,CFGF));adopt(d,CFGF,'cfgAt');if(!S.lv2||!S.lv3||!S.lv4){if(!S.lv4)up4(S);if(!S.lv2)up2(S);if(!S.lv3){S.level='hard';S.lv3=true}if(owner){S.cfgAt=Date.now();save()}}}else pushCfg()},()=>{});
+    if((d.at||0)>=(S.cfgAt||0)||!owner){sentCfg=JSON.stringify(pickF(d,CFGF));adopt(d,CFGF,'cfgAt');if(!S.lv2||!S.lv3||!S.lv4||!S.lv5){if(!S.lv4||!S.lv5)up4(S);if(!S.lv2)up2(S);if(!S.lv3){S.level='hard';S.lv3=true}if(owner){S.cfgAt=Date.now();save()}}}else pushCfg()},()=>{});
   db.collection('requests').orderBy('ts','desc').limit(60).onSnapshot(qs=>{
     if(qs.metadata.fromCache&&qs.empty)return;ok();
     if(qs.empty&&!reqInit){reqInit=true;S.requests.forEach(r=>pushReq({...r,ts:r.ts||Date.now()}));return}
@@ -1040,6 +1138,7 @@ function toast(t){document.querySelectorAll('.toast').forEach(x=>x.remove());con
 /* ---------- 공통 ---------- */
 const NUM='①②③④⑤⑥';
 const levelName=()=>S.level==='hard'?'실력반':'기본반';
+function stemHtml(q){const [a,...r]=String(q).split('\n');if(!r.length)return esc(a);const bg=/^ㄱ\./.test(r[0]);return esc(a)+`<span class="bogi">${bg?'<span class="bl">보기</span>':''}${r.map(esc).join('<br>')}</span>`}
 function passHtml(p){
   return p.split('\n\n').map(b=>{const L=b.split('\n');
     if(L.every(l=>l.trim().startsWith('|')))return `<div class="tw"><table>${L.map(l=>`<tr>${l.split('|').slice(1).map(c=>`<td>${esc(c.trim())}</td>`).join('')}</tr>`).join('')}</table></div>`;
@@ -1130,7 +1229,7 @@ function vHome(){
   const goalS=SK.filter(s=>S.goals[s]),doneN=goalS.filter(s=>((d[s]||{}).n||0)>=S.goals[s]).length,wa=weekAcc();
   const ex=S.mode==='exam';const tasks=SK.map(s=>{const ed=ex&&examDay(s),x=d[s]||{},n=x.n||0,g=S.goals[s]||0,pct=g?Math.min(100,n/g*100):100,ok=g&&n>=g;
     return `<div class="task"><span class="tag" style="background:${col(s)}"></span>
-    <div><div class="row" style="gap:6px"><h3>${SUBJ[s].n}</h3>${ex?`<span class="chip ${ed.d<today()?'no':'hard'}">${ed.d<today()?'시험 끝':`${+ed.d.slice(5,7)}/${+ed.d.slice(8)}(${ed.w}) ${ed.p}`}</span>`:''}<span class="chip">${esc(S.focus[s]||(ex?'시험 범위 전체':'전 단원'))}</span>${!ex&&S.level==='hard'?'<span class="chip hard">실력반</span>':''}${ok?'<span class="chip ok">완료</span>':''}</div>
+    <div><div class="row" style="gap:6px"><h3>${SUBJ[s].n}</h3>${ex?`<span class="chip ${ed.d<today()?'no':'hard'}">${ed.d<today()?'시험 끝':`${+ed.d.slice(5,7)}/${+ed.d.slice(8)}(${ed.w}) ${ed.p}`}</span>`:''}<span class="chip">${esc(S.focus[s]||(ex?'시험 범위 전체':'전 단원'))}</span>${(ex?S.exLv!=='std':S.level==='hard')?`<span class="chip hard">${ex?'최고난도':'실력반'}</span>`:''}${ok?'<span class="chip ok">완료</span>':''}</div>
     ${ex?`<div class="meta">${esc(EXAM.scope[s])}</div>`:''}<div class="meta">${g?`오늘 ${n} / ${g}문항`:'오늘 과제 없음'}${n?` · 정답률 ${Math.round((x.c||0)/n*100)}%`:''}</div>
     <div class="qbar"><i style="width:${pct}%;background:${col(s)}"></i></div></div>
     <button class="btn sm ${ok?'':'pri'}" data-a="play" data-v="${s}">${ok?'추가 학습':'학습 시작'}</button></div>`}).join('');
@@ -1171,10 +1270,10 @@ function vQuiz(){
     const what=Q.s==='sci'?'자료를 보고':Q.s==='math'?'상황을 읽고':P0.u==='문학'?'시를 읽고':'글을 읽고';
     pass=`<div class="passage"><span class="ttl">${esc(P0.t)}</span><span class="lead">[${idx[0]+1}~${idx[idx.length-1]+1}] 다음 ${what} 물음에 답하시오.</span>${passHtml(P0.p)}</div>`}}
   return `<div class="exam">
-  <div class="qhead"><button class="btn sm" data-a="quit">그만하기</button><b>${SUBJ[Q.s].n} · ${Q.review?'오답 복습':it.n?'내신 대비':it.h?'실력반':'기본'}</b><span class="sp"></span><span class="small mute nw">${Q.i+1} / ${n} 문항</span></div>
+  <div class="qhead"><button class="btn sm" data-a="quit">그만하기</button><b>${SUBJ[Q.s].n} · ${Q.review?'오답 복습':it.n?(S.exLv!=='std'?'내신 최고난도':'내신 대비'):it.h?'실력반':'기본'}</b><span class="sp"></span><span class="small mute nw">${Q.i+1} / ${n} 문항</span></div>
   <div class="prog"><i style="width:${(Q.res.length)/n*100}%"></i></div>
   ${pass}
-  <p class="stem" id="stem"><span class="no">${Q.i+1}.</span><span>${esc(it.q)}</span></p>
+  <p class="stem" id="stem"><span class="no">${Q.i+1}.</span><span>${stemHtml(it.q)}</span></p>
   <div class="ch">${it.c.map((x,k)=>{let cl='';if(done){if(k===ai)cl='o';else if(k===Q.pick)cl='x'}else if(k===Q.pick)cl='sel';
    return `<button class="opt ${cl}" data-a="ans" data-v="${k}" ${done?'disabled':''}><span class="n">${NUM[k]}</span><span>${esc(x)}</span></button>`}).join('')}</div>
   ${done?`<div class="exp"><span class="mk ${ok?'ok':''}">${ok?'정답':'오답'}</span> <span class="small mute">· 정답 ${NUM[ai]}${ok?` · 경험치 +${Q.last}`:''}${Q.combo>=3?` · ${Q.combo}연속 정답`:''}</span>${it.e?`<p><b>해설</b> ${esc(it.e)}</p>`:''}</div>
@@ -1293,7 +1392,7 @@ function pRew(){
 function pSet(){
   return `<div class="card stack"><div><label class="f" for="sn">아이 이름</label><input id="sn" type="text" maxlength="12" value="${esc(S.name)}"></div>
    <div><label class="f" for="sg">학년 (수학·영어 난이도)</label><select id="sg">${[1,2,3,4,5,6,7,8,9].map(g=>`<option value="${g}" ${S.grade===g?'selected':''}>${gradeName(g)}</option>`).join('')}</select></div>
-   <div><label class="f" for="sm">학습 모드</label><select id="sm"><option value="exam" ${S.mode==='exam'?'selected':''}>내신 대비 · 2학기 2회고사 (역사 포함)</option><option value="gifted" ${S.mode!=='exam'?'selected':''}>영재고 대비 (국영수과)</option></select><p class="small mute" style="margin:4px 0 0">모드를 바꾸면 집중 단원이 초기화돼요. 아래 난이도는 영재고 대비 모드에만 적용돼요.</p></div>
+   <div><label class="f" for="sm">학습 모드</label><select id="sm"><option value="exam" ${S.mode==='exam'?'selected':''}>내신 대비 · 2학기 2회고사 (역사 포함)</option><option value="gifted" ${S.mode!=='exam'?'selected':''}>영재고 대비 (국영수과)</option></select><select id="sx" style="margin-top:6px"><option value="top" ${S.exLv!=='std'?'selected':''}>내신 최고난도 · 보기 고르기·개수·자료 해석·어법 지문 위주</option><option value="std" ${S.exLv==='std'?'selected':''}>내신 기본 · 개념 확인</option></select><p class="small mute" style="margin:4px 0 0">모드를 바꾸면 집중 단원이 초기화돼요. 아래 난이도는 영재고 대비 모드에만 적용돼요.</p></div>
    <div><label class="f" for="sl">난이도</label><select id="sl"><option value="hard" ${S.level==='hard'?'selected':''}>실력반 · 영재고 고난이도 (정답 20 XP, 4포인트)</option><option value="base" ${S.level!=='hard'?'selected':''}>기본 · 개념 다지기 (정답 10 XP, 2포인트)</option></select><p class="small mute" style="margin:4px 0 0">실력반: 수학·과학은 경시형 4문제 + 계산 1문제, 국어·영어는 고난이도 2문제 + 기본 3문제</p></div>
    <div><label class="f" for="tg">하루 순공 목표 (분, 0이면 없음)</label><input id="tg" type="number" min="0" max="720" step="10" value="${S.tmGoal||0}"></div>
    <div><label class="f">과목별 하루 목표 (문제 수, 한 판 = 5문제)</label><div class="grid2">${SK.map(s=>`<div><label class="small" for="g-${s}">${SUBJ[s].n}</label><input id="g-${s}" type="number" min="0" max="50" step="5" value="${S.goals[s]}"></div>`).join('')}</div></div>
@@ -1364,7 +1463,7 @@ document.addEventListener('click',ev=>{
   else if(a==='delr'){S.rewards=S.rewards.filter(r=>r.id!==v);save();render()}
   else if(a==='addr'){const n=val('rn').trim(),c=Math.round(+val('rc'));if(!n||!(c>0)){toast('이름과 포인트을 입력해 주세요');return}S.rewards.push({id:uid(),name:n,cost:c});save();render()}
   else if(a==='saveset'){const n=val('sn').trim(),p=val('sp');if(p&&!/^\d{4}$/.test(p)){toast('PIN은 숫자 4자리예요');return}
-    if(n)S.name=n;S.level=val('sl')==='base'?'base':'hard';S.grade=+val('sg')||S.grade;SK.forEach(s=>{const g=Math.round(+val('g-'+s));S.goals[s]=g>=0&&g<=50?g:S.goals[s]});SK.forEach(s=>{const u=val('u-'+s);S.focus[s]=units(s).includes(u)?u:''});{const tg=Math.round(+val('tg'));S.tmGoal=tg>=0&&tg<=720?tg:S.tmGoal}const md=val('sm')==='exam'?'exam':'gifted';if(md!==S.mode){S.mode=md;S.focus={kor:'',eng:'',math:'',sci:'',hist:''}}if(p)S.pin=p;S.sound=$('#ss').checked;save();toast('저장했어요');render()}
+    if(n)S.name=n;S.level=val('sl')==='base'?'base':'hard';S.grade=+val('sg')||S.grade;SK.forEach(s=>{const g=Math.round(+val('g-'+s));S.goals[s]=g>=0&&g<=50?g:S.goals[s]});SK.forEach(s=>{const u=val('u-'+s);S.focus[s]=units(s).includes(u)?u:''});{const tg=Math.round(+val('tg'));S.tmGoal=tg>=0&&tg<=720?tg:S.tmGoal}S.exLv=val('sx')==='std'?'std':'top';const md=val('sm')==='exam'?'exam':'gifted';if(md!==S.mode){S.mode=md;S.focus={kor:'',eng:'',math:'',sci:'',hist:''}}if(p)S.pin=p;S.sound=$('#ss').checked;save();toast('저장했어요');render()}
   else if(a==='addq'){const s=val('qs'),q=val('qq').trim(),c=[0,1,2,3].map(i=>val('qc'+i).trim()),ai=+(document.querySelector('input[name=qa]:checked')||{}).value||0;
     const opts=c.filter(Boolean);if(!q||opts.length<2||!c[ai]){toast('문제, 보기 2개 이상, 정답 보기를 채워 주세요');return}
     if(new Set(opts).size!==opts.length){toast('보기가 서로 달라야 해요');return}
