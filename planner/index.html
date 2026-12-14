@@ -344,7 +344,7 @@ nav.bot{display:none}
  <div class="wrap sets">
   <div>
    <h2>입시 일정</h2>
-   <p class="sub">기본값은 예상치입니다. 원서는 올해 5월 초 접수를 참고했고, 3단계는 양영의 작년 3단계 대비 수업(7월 중순~8월 중순)에 맞췄어요. 학교 모집요강이 나오면 꼭 고쳐 주세요.</p>
+   <p class="sub">올해(2027학년도) 세과영 일정을 내년 같은 날짜로 옮긴 추정치예요. 올해는 원서 5월 18~20일, 2단계 7월 12일, 3단계 8월 8일, 발표 8월 21일이었어요. 모집요강이 나오면 꼭 고쳐 주세요.</p>
    <div class="fl">
     <label>원서 접수<input type="date" id="dApply"></label>
     <label>2단계 영재성 평가<input type="date" id="dS2"></label>
@@ -370,7 +370,7 @@ nav.bot{display:none}
 {
 const S=[{k:'math',n:'수학',c:'#2340d6'},{k:'phy',n:'물리',c:'#ff5a3c'},{k:'chem',n:'화학',c:'#e0a100'},{k:'bio',n:'생명',c:'#16a37a'},{k:'earth',n:'지구',c:'#7a5cff'},{k:'fus',n:'융합·서술',c:'#d6337a'}];
 const SN=Object.fromEntries(S.map(s=>[s.k,s]));
-const DEF={dates:{apply:'2027-05-06',s2:'2027-05-30',camp:'2027-08-14'},
+const DEF={dv:2,dates:{apply:'2027-05-18',s2:'2027-07-12',camp:'2027-08-08',res:'2027-08-21'},
 doc:{ck:{},sci:0,etc:0,topics:[],es:{}},
 tv:3,
 targets:[{math:8,phy:2,chem:4,bio:2,earth:3,fus:1},{math:5,phy:1,chem:3,bio:1,earth:2,fus:2},{math:5,phy:1,chem:3,bio:1,earth:2,fus:2},{math:2,phy:1,chem:1,bio:1,earth:1,fus:6}],
@@ -413,7 +413,7 @@ let db=null,planLoaded=false;
 let plan=LS.get('sg_plan',null)||clone(DEF);
 let logs=LS.get('sg_logs',[]);
 let mocks=LS.get('sg_mocks',[]);
-const fix=()=>{if(!plan.tv||plan.tv<3){plan.tv=3;plan.targets=clone(DEF.targets)}plan.doc=Object.assign(clone(DEF.doc),plan.doc||{});plan.doc.ck=plan.doc.ck||{};plan.doc.es=plan.doc.es||{};plan.doc.topics=plan.doc.topics||[]};
+const fix=()=>{if(!plan.dv||plan.dv<2){plan.dv=2;plan.dates=clone(DEF.dates)}if(!plan.tv||plan.tv<3){plan.tv=3;plan.targets=clone(DEF.targets)}plan.doc=Object.assign(clone(DEF.doc),plan.doc||{});plan.doc.ck=plan.doc.ck||{};plan.doc.es=plan.doc.es||{};plan.doc.topics=plan.doc.topics||[]};
 fix();
 let run=LS.get('sg_run',null);
 let sel=run?run.s:LS.get('sg_sel','math');
@@ -429,7 +429,7 @@ function md(s){const d=pd(s);return (d.getMonth()+1)+'/'+d.getDate()}
 function renderHero(){
  const now=new Date(),t0=new Date(now.getFullYear(),now.getMonth(),now.getDate());
  const pi=phaseIdx(now);$('phaseName').textContent=PH[pi].n+' 단계';
- const items=[['원서 접수',plan.dates.apply],['2단계',plan.dates.s2],['3단계 캠프',plan.dates.camp]];
+ const items=[['원서 접수',plan.dates.apply],['2단계',plan.dates.s2],['3단계 캠프',plan.dates.camp],['합격 발표',plan.dates.res||'2027-08-21']];
  let first=true;
  $('dd').innerHTML=items.map(([n,d])=>{const k=Math.round((pd(d)-t0)/864e5);const hot=k>=0&&first;if(k>=0)first=false;return `<div class="${hot?'hot':''}"><b>${k>0?'D-'+k:k===0?'D-day':'완료'}</b><span>${n} · ${md(d)}</span></div>`}).join('');
  const td=ymd(now),ws=ymd(weekStart(now));
