@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#2340d6">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="세과영 플래너">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-192.png">
+<title>세과영 학습 플래너</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.css">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0c1230);--ink:light-dark(#0f1533,#eef1ff);--mute:light-dark(#5a6180,#a8b0d6);--blue:#2340d6;--sky:light-dark(#e4eaff,#18214f);--coral:#ff5a3c;--line:light-dark(#dfe3f2,#26306a);--card:light-dark(#f6f8ff,#131b45)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Pretendard,"Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
+h1,h2{line-height:1.1;margin:0;font-weight:800;letter-spacing:-.02em}
+h2{font-size:clamp(24px,4vw,32px)}
+.band{padding-block:clamp(28px,4vw,56px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+button,input,select{font:inherit;font-size:16px}
+button{min-height:44px;border-radius:12px;border:0;padding:0 18px;font-weight:700;cursor:pointer;background:var(--blue);color:#fff}
+button.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+input,select{min-height:44px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);padding:0 12px}
+.note{font-size:13px;color:var(--mute)}
+.sub{color:var(--mute);margin:6px 0 20px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+#hero{background:var(--blue);color:#fff;padding-top:max(clamp(28px,4vw,56px),calc(env(safe-area-inset-top,0px) + 16px))}
+#hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:32px;align-items:center}
+#hero h1{font-size:clamp(34px,6vw,52px)}
+.kick{opacity:.85;margin:10px 0 22px;font-size:17px}
+.dd{display:flex;flex-wrap:wrap;gap:10px}
+.dd div{background:rgba(255,255,255,.12);border-radius:14px;padding:10px 14px;min-width:120px}
+.dd b{display:block;font-size:28px;line-height:1.1}
+.dd span{font-size:13px;opacity:.85}
+.dd div.hot{background:var(--coral)}
+.today{margin-top:20px;display:flex;gap:24px;flex-wrap:wrap}
+.today b{font-size:34px;display:block;line-height:1}
+.today span{font-size:13px;opacity:.85}
+.tm{display:grid;justify-items:center;gap:14px}
+.ring{position:relative;width:min(300px,78vw);aspect-ratio:1}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring .in{position:absolute;inset:0;display:grid;place-content:center;text-align:center}
+#clock{font-size:clamp(40px,9vw,56px);font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+#ringlab{font-size:14px;opacity:.85}
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.chips button{background:rgba(255,255,255,.14);color:#fff;padding:0 14px;font-weight:600}
+.chips button[aria-pressed=true]{background:#fff;color:var(--blue)}
+#go{background:var(--coral);min-width:180px;font-size:18px}
+#go.on{background:#fff;color:var(--coral)}
+@media(max-width:760px){#hero .wrap{grid-template-columns:minmax(0,1fr)}}
+nav.tabs{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);display:flex;gap:4px;overflow-x:auto;padding:6px max(5vw,16px)}
+nav.tabs a{flex:none;padding:10px 14px;border-radius:10px;color:var(--ink);text-decoration:none;font-weight:600}
+nav.tabs a:hover{background:var(--sky)}
+nav.bot{display:none}
+@media(max-width:600px){
+ nav.tabs{display:none}
+ body{padding-bottom:calc(64px + env(safe-area-inset-bottom,0px))}
+ nav.bot{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));position:fixed;left:0;right:0;bottom:0;z-index:9;background:var(--bg);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px)}
+ nav.bot a{display:grid;place-items:center;gap:2px;min-height:60px;color:var(--ink);text-decoration:none;font-size:13px;font-weight:600}
+ nav.bot svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:2}
+ #hero{padding-top:calc(env(safe-area-inset-top,0px) + 20px)}
+ #hero h1{font-size:30px}
+ .kick{margin:6px 0 14px}
+ .dd div{min-width:0;flex:1;padding:8px 10px}.dd b{font-size:22px}
+ .today b{font-size:26px}
+ .ring{width:min(240px,68vw)}
+ #go{width:100%;min-height:52px}
+}
+</style>
+<section id="hero" class="band">
+ <div class="wrap">
+  <div>
+   <h1>세과영 학습 플래너</h1>
+   <p class="kick">세종과학예술영재학교 · <span id="phaseName"></span></p>
+   <div class="dd" id="dd"></div>
+   <div class="today">
+    <div><b id="tToday">0:00</b><span>오늘 순공</span></div>
+    <div><b id="tWeek">0h</b><span>이번 주 / 목표 <i id="tWeekGoal" style="font-style:normal"></i></span></div>
+    <div><b id="tStreak">0일</b><span>연속 공부</span></div>
+   </div>
+  </div>
+  <div class="tm">
+   <div class="ring">
+    <svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" fill="none" stroke="rgba(255,255,255,.18)" stroke-width="10"/><circle id="arc" cx="60" cy="60" r="52" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round" stroke-dasharray="326.7" stroke-dashoffset="326.7"/></svg>
+    <div class="in"><div id="clock">00:00:00</div><div id="ringlab">과목을 고르고 시작</div></div>
+   </div>
+   <div class="chips" id="chips"></div>
+   <button id="go">시작</button>
+  </div>
+ </div>
+</section>
+<nav class="bot" aria-label="하단 메뉴">
+ <a href="#hero"><svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></svg>타이머</a>
+ <a href="#week"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>이번 주</a>
+ <a href="#tt"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>시간표</a>
+ <a href="#mock"><svg viewBox="0 0 24 24"><path d="M4 18l5-6 4 3 7-9"/></svg>모의고사</a>
+ <a href="#docs"><svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6zM9 12h7M9 16h7"/></svg>서류</a>
+</nav>
+<nav class="tabs"><a href="#week">이번 주</a><a href="#tt">시간표</a><a href="#road">로드맵</a><a href="#docs">서류</a><a href="#mock">모의고사</a><a href="#books">교재</a><a href="#log">기록</a><a href="#set">설정</a></nav>
+
+<style>
+.bars{display:grid;gap:14px}
+.bar{display:grid;grid-template-columns:5.5em minmax(0,1fr) 6.5em;gap:12px;align-items:center}
+.bar .tr{height:22px;background:var(--sky);border-radius:8px;overflow:hidden;position:relative}
+.bar .f{height:100%;border-radius:8px}
+.bar .v{font-variant-numeric:tabular-nums;text-align:right;font-size:15px}
+.bar .v.ok{color:var(--coral);font-weight:800}
+.wk{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:40px}
+.big{font-size:clamp(48px,9vw,72px);font-weight:800;line-height:1;color:var(--blue)}
+:root[data-theme=dark] .big{color:#8fa4ff}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .big{color:#8fa4ff}}
+@media(max-width:760px){.wk{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="week" class="band">
+ <div class="wrap wk">
+  <div>
+   <h2>이번 주 과목별 순공</h2>
+   <p class="sub">현재 단계의 주간 목표 대비. 목표를 채우면 숫자가 주황색으로 바뀝니다.</p>
+   <div class="bars" id="wbars"></div>
+  </div>
+  <div>
+   <div class="big" id="wpct">0%</div>
+   <p class="sub">주간 목표 달성률</p>
+   <p id="wtip" style="margin:0"></p>
+  </div>
+ </div>
+</section>
+
+<style>
+.tt{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin-top:8px}
+.dy{border:1.5px solid var(--line);border-radius:14px;padding:12px}
+.dy.on{border-color:var(--coral);background:var(--card)}
+.dy h3{margin:0 0 8px;font-size:17px;display:flex;justify-content:space-between}
+.cl{display:flex;gap:8px;align-items:center;font-size:15px;padding:3px 0}
+.cl i{font-style:normal;color:var(--mute);font-size:13px;width:3.2em;flex:none;font-variant-numeric:tabular-nums}
+.cl b{font-weight:600}.cl s{text-decoration:none;color:var(--mute);font-size:13px}
+@media(max-width:1000px){.tt{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:560px){.tt{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section id="tt" class="band" style="padding-top:0">
+ <div class="wrap">
+  <h2>GN3 학원 시간표</h2>
+  <p class="sub" id="ttSub">2학기 시간표 기준이에요. 1월 11일(예정) G1~G4로 재편되면 바뀝니다. 수업마다 70분, 오늘은 주황 테두리.</p>
+  <div class="tt" id="ttG"></div>
+ </div>
+</section>
+
+<style>
+#road{background:var(--sky)}
+.trend{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:24px}
+.trend div{background:var(--bg);border-radius:14px;padding:14px 16px}
+.trend b{display:block;font-size:17px;margin-bottom:2px}
+.trend span{font-size:15px;color:var(--mute)}
+@media(max-width:760px){.trend{grid-template-columns:minmax(0,1fr)}}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:20px}
+.st{background:var(--bg);border-radius:16px;padding:18px;border:2px solid transparent}
+.st.now{border-color:var(--coral)}
+.st h3{margin:4px 0 8px;font-size:19px;line-height:1.25}
+.st .when{font-size:13px;color:var(--mute)}
+.st .now-tag{display:inline-block;background:var(--coral);color:#fff;font-size:13px;font-weight:700;border-radius:6px;padding:1px 8px;margin-left:6px}
+.st ul{margin:0 0 12px;padding-left:18px;font-size:15px}
+.st li{margin-bottom:4px}
+.tg{display:flex;flex-wrap:wrap;gap:6px}
+.tg span{font-size:13px;background:var(--card);border-radius:6px;padding:2px 8px}
+@media(max-width:980px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.steps{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="road" class="band">
+ <div class="wrap">
+  <h2>입시까지 4단계 로드맵</h2>
+  <p class="sub">양영 영재학교 대비반 일정에 맞춘 단계입니다. 1단계 서류 → 2단계 지필 → 3단계 캠프. 주간 목표는 학원 수업을 뺀 순공 기준이며 설정에서 바꿀 수 있어요.</p>
+  <div class="steps" id="steps"></div>
+  <h3 style="margin:32px 0 0;font-size:20px">2단계 출제 경향 (양영 설명회)</h3>
+  <div class="trend">
+   <div><b>기본에 충실</b><span>과도한 선행 문제는 줄고 난이도가 낮아지는 추세</span></div>
+   <div><b>많은 문항 수</b><span>과목별 비슷한 문항 수, 소문항 다수 (서울과고는 예외)</span></div>
+   <div><b>융합형 문제</b><span>과목 사이 경계가 사라짐</span></div>
+   <div><b>서답·서술형</b><span>풀이를 글로 쓰는 서술 능력이 필요</span></div>
+   <div><b>계산형 문제</b><span>기본 능력치를 확인하는 문제</span></div>
+   <div><b>지문 해석</b><span>수능처럼 긴 지문을 읽고 해석하는 능력</span></div>
+  </div>
+ </div>
+</section>
+
+<style>
+.dg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:8px}
+.dg h3{margin:0 0 10px;font-size:18px}
+.ck{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-top:1px solid var(--line);cursor:pointer;font-size:15px}
+.ck input{min-height:22px;width:22px;height:22px;flex:none;accent-color:var(--coral);margin-top:1px}
+.es{border-top:1px solid var(--line);padding:10px 0;display:grid;gap:6px}
+.es .q{font-size:15px;font-weight:600}
+.es .row{display:flex;gap:8px;align-items:center;justify-content:space-between}
+.es select{min-height:40px;font-size:15px}
+.st0{color:var(--mute)}.st3{color:var(--coral);font-weight:700}
+.rd{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.rd label{display:grid;gap:4px;font-size:14px;font-weight:600}
+.rbar{height:14px;background:var(--sky);border-radius:7px;overflow:hidden;display:flex;margin:12px 0 6px}
+.rbar i{display:block;height:100%}
+.tp{display:flex;gap:8px;margin-top:10px}.tp input{flex:1}
+@media(max-width:900px){.dg{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="docs" class="band">
+ <div class="wrap">
+  <h2>1단계 서류 체크리스트</h2>
+  <p class="sub">세과영 자기소개서 4문항과 설명회에서 짚은 준비 항목입니다. 자소서 첨삭은 3월 말에 수·과학 문항부터, 4월 말~5월 초에 전 문항.</p>
+  <div class="dg">
+   <div><h3>학생부·추천서</h3><div id="cks"></div></div>
+   <div><h3>자기소개서 (세과영)</h3><div id="ess"></div></div>
+   <div>
+    <h3>독서 기록 <span class="note" id="rdTot"></span></h3>
+    <div class="rd"><label>수·과학 책<input type="number" min="0" max="60" id="rdSci"></label><label>그 밖의 책<input type="number" min="0" max="60" id="rdEtc"></label></div>
+    <div class="rbar"><i id="rbS" style="background:var(--blue)"></i><i id="rbE" style="background:var(--coral)"></i></div>
+    <p class="note" style="margin:0">목표 15~20권, 그중 절반 정도가 수·과학</p>
+    <h3 style="margin-top:22px">탐구 소재 <span class="note" id="tpN"></span></h3>
+    <div id="tps"></div>
+    <form class="tp" id="tpF"><input id="tpT" placeholder="학교·영재원·개인 탐구" aria-label="탐구 소재"><button>추가</button></form>
+   </div>
+  </div>
+ </div>
+</section>
+
+<style>
+#mock{background:var(--sky)}
+.mk{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:40px}
+.mrow{display:grid;grid-template-columns:4.5em minmax(0,1fr) 7.5em 44px;gap:10px;align-items:center;border-bottom:1px solid var(--line);padding:6px 0;font-size:15px}
+.mrow .d{color:var(--mute)}
+.mrow .sc{font-variant-numeric:tabular-nums;text-align:right}
+.mf{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.mf .w{grid-column:1/-1}
+@media(max-width:760px){.mk{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="mock" class="band">
+ <div class="wrap mk">
+  <div>
+   <h2>실전 모의고사 기록</h2>
+   <p class="sub">3월부터는 매주 봅니다. 반 편성과 4월 중하순 지원 학교 결정의 근거가 되니 점수 흐름을 남겨 두세요.</p>
+   <div id="mks"></div>
+  </div>
+  <div>
+   <h3 style="margin:0 0 10px;font-size:18px">점수 추가</h3>
+   <form class="mf" id="mkF">
+    <input type="date" id="mkD" aria-label="날짜">
+    <input id="mkN" placeholder="양영 자체 / 외부" aria-label="시험 이름">
+    <input type="number" id="mkM" placeholder="수학 점수" aria-label="수학 점수" step="0.5">
+    <input type="number" id="mkS" placeholder="과학 점수" aria-label="과학 점수" step="0.5">
+    <button class="w">추가</button>
+   </form>
+   <h3 style="margin:24px 0 8px;font-size:18px">반 편성 일정</h3>
+   <div id="cls"></div>
+  </div>
+ </div>
+</section>
+
+<style>
+.bk{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:8px}
+.bs h3{margin:0 0 8px;font-size:18px;display:flex;align-items:center;gap:8px}
+.dot{width:12px;height:12px;border-radius:50%;flex:none}
+.bi{border-top:1px solid var(--line);padding:10px 0}
+.bi .row{display:flex;justify-content:space-between;gap:8px;align-items:center}
+.bi .t{font-weight:600;font-size:15px}
+.bi .p{font-variant-numeric:tabular-nums;font-weight:700;font-size:15px}
+.bi input[type=range]{width:100%;min-height:32px;padding:0;border:0;accent-color:var(--blue)}
+.x{background:transparent;color:var(--mute);min-height:44px;min-width:44px;padding:0;font-size:20px;font-weight:400}
+.addb{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.addb input{flex:1 1 220px}
+@media(max-width:900px){.bk{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.bk{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="books" class="band">
+ <div class="wrap">
+  <h2>과목별 교재와 진도</h2>
+  <p class="sub">막대를 밀어 진도를 기록하세요. 기본 목록은 예시이니 다니는 학원 교재로 바꿔 쓰면 됩니다.</p>
+  <div class="bk" id="bk"></div>
+  <form class="addb" id="addb">
+   <select id="bSub" aria-label="과목"></select>
+   <input id="bTitle" placeholder="교재 이름 추가" aria-label="교재 이름">
+   <button>추가</button>
+  </form>
+ </div>
+</section>
+
+<style>
+#log{background:var(--card)}
+.hist{display:flex;align-items:flex-end;gap:6px;height:180px;margin:20px 0 8px}
+.hist div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;gap:4px}
+.hist i{display:block;width:100%;background:var(--blue);border-radius:6px 6px 2px 2px;min-height:2px}
+.hist i.td{background:var(--coral)}
+.hist span{font-size:13px;color:var(--mute)}
+.hist em{font-style:normal;font-size:13px;font-variant-numeric:tabular-nums}
+.lg{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:40px}
+.ses{list-style:none;margin:0;padding:0}
+.ses li{display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--line);padding:4px 0}
+.ses li .d{color:var(--mute);font-size:14px;width:5.5em;flex:none}
+.ses li .s{flex:1;font-weight:600}
+.ses li .m{font-variant-numeric:tabular-nums}
+.man{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}
+.man button{grid-column:1/-1}
+@media(max-width:760px){.lg{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="log" class="band">
+ <div class="wrap lg">
+  <div>
+   <h2>최근 14일 순공</h2>
+   <div class="hist" id="hist"></div>
+   <p class="note" id="avg"></p>
+   <h3 style="margin:28px 0 0;font-size:18px">직접 입력</h3>
+   <p class="note" style="margin:4px 0 0">타이머를 못 켰던 공부도 넣어 두세요.</p>
+   <form class="man" id="man">
+    <input type="date" id="mDate" aria-label="날짜">
+    <select id="mSub" aria-label="과목"></select>
+    <input type="number" id="mMin" min="5" max="600" step="5" value="60" aria-label="분">
+    <button>분 단위로 추가</button>
+   </form>
+  </div>
+  <div>
+   <h3 style="margin:0 0 8px;font-size:18px">최근 기록</h3>
+   <ul class="ses" id="ses"></ul>
+  </div>
+ </div>
+</section>
+
+<style>
+.sets{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:40px}
+.fl{display:grid;gap:12px}
+.fl label{display:grid;gap:4px;font-weight:600;font-size:15px}
+.tgs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+@media(max-width:760px){.sets{grid-template-columns:minmax(0,1fr)}}
+#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:12px;opacity:0;pointer-events:none;transition:opacity .2s}
+#toast.on{opacity:1}
+</style>
+<section id="set" class="band">
+ <div class="wrap sets">
+  <div>
+   <h2>입시 일정</h2>
+   <p class="sub">기본값은 예상치입니다. 원서는 올해 5월 초 접수를 참고했고, 3단계는 양영의 작년 3단계 대비 수업(7월 중순~8월 중순)에 맞췄어요. 학교 모집요강이 나오면 꼭 고쳐 주세요.</p>
+   <div class="fl">
+    <label>원서 접수<input type="date" id="dApply"></label>
+    <label>2단계 영재성 평가<input type="date" id="dS2"></label>
+    <label>3단계 융합캠프<input type="date" id="dCamp"></label>
+   </div>
+  </div>
+  <div>
+   <h2>단계별 주간 목표(시간)</h2>
+   <p class="sub">학원 수업만 주 32시간 정도라, 학원 시간을 뺀 순공(복습·숙제·오답)으로 현실적으로 잡았어요. 학기 중엔 주로 일요일과 등원 전 시간이에요.</p>
+   <select id="tPh" aria-label="단계" style="margin-bottom:12px;width:100%"></select>
+   <div class="tgs" id="tgs"></div>
+   <p class="note" id="saveNote" style="margin-top:16px"></p>
+   <h2 style="margin-top:32px">백업</h2>
+   <p class="sub">다른 기기로 옮기거나 초기화에 대비해 백업 코드를 복사해 두세요. 붙여 넣고 불러오기를 누르면 복원돼요.</p>
+   <div style="display:flex;gap:8px;flex-wrap:wrap"><button id="bkCopy" type="button">백업 코드 복사</button><button id="bkLoad" type="button" class="ghost">불러오기</button></div>
+   <textarea id="bkText" aria-label="백업 코드" style="width:100%;min-height:90px;margin-top:10px;font:14px/1.4 monospace;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);padding:10px"></textarea>
+  </div>
+ </div>
+</section>
+<div id="toast" role="status"></div>
+
+<script>
+{
+const S=[{k:'math',n:'수학',c:'#2340d6'},{k:'phy',n:'물리',c:'#ff5a3c'},{k:'chem',n:'화학',c:'#e0a100'},{k:'bio',n:'생명',c:'#16a37a'},{k:'earth',n:'지구',c:'#7a5cff'},{k:'fus',n:'융합·서술',c:'#d6337a'}];
+const SN=Object.fromEntries(S.map(s=>[s.k,s]));
+const DEF={dates:{apply:'2027-05-06',s2:'2027-05-30',camp:'2027-08-14'},
+doc:{ck:{},sci:0,etc:0,topics:[],es:{}},
+tv:3,
+targets:[{math:8,phy:2,chem:4,bio:2,earth:3,fus:1},{math:5,phy:1,chem:3,bio:1,earth:2,fus:2},{math:5,phy:1,chem:3,bio:1,earth:2,fus:2},{math:2,phy:1,chem:1,bio:1,earth:1,fus:6}],
+books:[
+['math','GN3 영재학교 수학 기출·실전 (양영)',0],['math','경시 조합·논증형 PAT 교재 (양영)',30],['math','조합 실전 STEP A·B·C (양영)',0],['math','고등수학 TEST 대비',0],
+['phy','GN3 영재학교 과학 기출·실전: 물리',0],['phy','하이탑 물리학 (개념 보충)',20],
+['chem','GN3 영재학교 과학 기출·실전: 화학',0],['chem','하이탑 화학 (개념 보충)',15],
+['bio','GN3 영재학교 과학 기출·실전: 생명',0],['bio','하이탑 생명과학 (개념 보충)',10],
+['earth','GN3 영재학교 과학 기출·실전: 지구',0],['earth','하이탑 지구과학 (개념 보충)',5],
+['fus','복습 테스트 오답 정리',0],['fus','실험 설계·서술형 답안 연습',0]
+].map((b,i)=>({id:'b'+i,s:b[0],t:b[1],p:b[2]}))};
+const PH=[
+{n:'겨울방학 집중 몰입',end:'2027-02-28',f:['1월 11일(예정) G1~G4 재편, 입시 끝까지 유지','수학: 영재학교 기출·실전으로 전환','과학 1~2월: 9~12월 이론을 바탕으로 문제 풀이, 과목별 창의·융합 서술과 심화','복습 테스트·클리닉에서 틀린 것은 그 주에 다시 풀기','1~2월 모의 + 고등수학 TEST가 3월 초 반 변경에 반영','독서 기록 채우기, 탐구 소재 3~4개 정리']},
+{n:'매주 모의고사 + 자소서',end:'apply',f:['3월 매주 실전 모의, 4월 초 마지막 반 편성','과학 파이널: 학교별 기출 분석, 유형별 수업','3월 말~4월 초 자소서 수·과학 문항 첨삭','4월 중하순 지원 학교 결정 상담','4월 말~5월 초 전 문항 첨삭','중3 1학기 내신, 선생님들과 좋은 관계 (추천서)']},
+{n:'2단계 지필 실전',end:'s2',f:['4~5월 매주 모의고사 (내신 기간 제외)','소문항이 많은 시험이라 시간 배분 연습','서술형은 풀이와 이유까지 끝까지 써 보기','약한 과목은 새 문제보다 복습에 비중','5월 2단계 전 마지막 반 편성']},
+{n:'3단계 캠프 대비',end:'camp',f:['2단계 뒤 멘탈 관리','개인·조별 과제, 구술 면접, 실험 설계, 토론, 글쓰기','중등 수·과학 개념과 증명법 다시 다지기','자소서·학생부 내용 숙지 (서류·인성 면접)']}];
+const CK=[['grade','2학년 2학기 내신 All A, 수·과학 100점'],['award','교내 수·과학 대회상, 교과우수상'],['act','수·과학 활동 (체험전, 동아리 등)'],['rec','추천서: 수·과학·정보·담임 선생님과 좋은 관계'],['care','배려·봉사·협동·리더십 경험'],['life','바르고 열정적인 학교생활']];
+const ES=[['e1','수학·과학에서 도전했던 경험과 노력, 배우고 느낀 점',1000],['e2','인문·예술적 소양 또는 융합적 역량을 보여 줄 사례',500],['e3','중학교 생활에서 가장 가치 있었던 덕목 1가지와 실천 사례',500],['e4','비전·진로, 본교가 선발해야 하는 이유',500]];
+const EST=['시작 전','초안','첨삭 중','완성'];
+const TT=[['월',[['5:25','물리','전'],['6:35','생물','준'],['7:45','화학','신'],['8:55','기하','엽']]],
+['화',[['5:25','화학','영'],['6:35','기하','엽'],['7:45','지학','신'],['8:55','조합','박'],['10:05','복습 테스트','']]],
+['수',[['5:25','생물','준'],['6:35','기하','엽'],['7:45','화학','영'],['8:55','대수','배'],['10:05','고등수학','']]],
+['목',[['5:25','대수','배'],['6:35','조합','박'],['7:45','물리','전'],['8:55','지학','신'],['10:05','보완 자습','']]],
+['금',[['5:25','조합','박'],['6:35','지학','백'],['7:45','대수','배'],['8:55','생물','이']]],
+['토',[['12:45','물리','염'],['1:55','조합','박'],['3:05','기하','엽'],['4:15','대수','배'],['5:25','고등수학','']]]];
+const CLS=[['2027-01-11','1월 11일','N·LS 그룹을 G1~G4로 통합 재편 (11~12월 모의 + 고등수학 TEST, 입시 끝까지 유지 예정)'],['2027-03-02','3월 초','1~2월 모의 + 고등수학 TEST로 반 변경'],['2027-04-05','4월 초','3월 매주 모의로 지원 학교 결정 전 마지막 반 편성'],['2027-04-20','4월 중하순','지원 학교 결정 상담'],['2027-05-15','5월','4~5월 매주 모의로 2단계 전 마지막 반 편성']];
+
+const LS={get(k,d){try{const v=JSON.parse(localStorage.getItem(k));return v??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const clone=o=>JSON.parse(JSON.stringify(o));
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=id=>document.getElementById(id);
+const pad=n=>String(n).padStart(2,'0');
+const ymd=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const pd=s=>{const[a,b,c]=s.split('-').map(Number);return new Date(a,b-1,c)};
+const hm=m=>Math.floor(m/60)+':'+pad(Math.round(m%60));
+const hr=m=>(Math.round(m/6)/10)+'h';
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+
+let db=null,planLoaded=false;
+let plan=LS.get('sg_plan',null)||clone(DEF);
+let logs=LS.get('sg_logs',[]);
+let mocks=LS.get('sg_mocks',[]);
+const fix=()=>{if(!plan.tv||plan.tv<3){plan.tv=3;plan.targets=clone(DEF.targets)}plan.doc=Object.assign(clone(DEF.doc),plan.doc||{});plan.doc.ck=plan.doc.ck||{};plan.doc.es=plan.doc.es||{};plan.doc.topics=plan.doc.topics||[]};
+fix();
+let run=LS.get('sg_run',null);
+let sel=run?run.s:LS.get('sg_sel','math');
+let tPh=null;
+
+function toast(t){const e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>e.classList.remove('on'),1800)}
+function phaseIdx(d){const t=ymd(d);for(let i=0;i<PH.length;i++){const e=PH[i].end;const end=e.length>6?e:plan.dates[e];if(t<=end)return i}return 3}
+function phaseEnd(i){const e=PH[i].end;return e.length>6?e:plan.dates[e]}
+function phaseStart(i){if(i===0)return null;const d=pd(phaseEnd(i-1));d.setDate(d.getDate()+1);return ymd(d)}
+function weekStart(d){const x=new Date(d.getFullYear(),d.getMonth(),d.getDate());const w=(x.getDay()+6)%7;x.setDate(x.getDate()-w);return x}
+function md(s){const d=pd(s);return (d.getMonth()+1)+'/'+d.getDate()}
+
+function renderHero(){
+ const now=new Date(),t0=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+ const pi=phaseIdx(now);$('phaseName').textContent=PH[pi].n+' 단계';
+ const items=[['원서 접수',plan.dates.apply],['2단계',plan.dates.s2],['3단계 캠프',plan.dates.camp]];
+ let first=true;
+ $('dd').innerHTML=items.map(([n,d])=>{const k=Math.round((pd(d)-t0)/864e5);const hot=k>=0&&first;if(k>=0)first=false;return `<div class="${hot?'hot':''}"><b>${k>0?'D-'+k:k===0?'D-day':'완료'}</b><span>${n} · ${md(d)}</span></div>`}).join('');
+ const td=ymd(now),ws=ymd(weekStart(now));
+ const tm=logs.filter(l=>l.d===td).reduce((a,l)=>a+l.m,0);
+ const wm=logs.filter(l=>l.d>=ws&&l.d<=td).reduce((a,l)=>a+l.m,0);
+ const goal=Object.values(plan.targets[pi]).reduce((a,b)=>a+b,0);
+ $('tToday').textContent=hm(tm);$('tWeek').textContent=hr(wm);$('tWeekGoal').textContent=goal+'h';
+ const days=new Set(logs.map(l=>l.d));let st=0;const c=new Date(t0);if(!days.has(td))c.setDate(c.getDate()-1);while(days.has(ymd(c))){st++;c.setDate(c.getDate()-1)}
+ $('tStreak').textContent=st+'일';
+}
+function renderChips(){
+ $('chips').innerHTML=S.map(s=>`<button data-k="${s.k}" aria-pressed="${s.k===sel}">${s.n}</button>`).join('');
+}
+function tick(){
+ const now=new Date(),pi=phaseIdx(now);
+ const daily=plan.targets[pi][sel]*60/7;
+ const done=logs.filter(l=>l.d===ymd(now)&&l.s===sel).reduce((a,l)=>a+l.m,0);
+ let el=0;if(run)el=(Date.now()-run.t)/1000;
+ $('clock').textContent=pad(Math.floor(el/3600))+':'+pad(Math.floor(el%3600/60))+':'+pad(Math.floor(el%60));
+ const tot=done+el/60,fr=daily>0?Math.min(1,tot/daily):0;
+ $('arc').setAttribute('stroke-dashoffset',(326.7*(1-fr)).toFixed(1));
+ $('ringlab').textContent=run?SN[run.s].n+' 공부 중':`${SN[sel].n} 오늘 ${hm(done)} / 하루 목표 ${hm(daily)}`;
+ const g=$('go');g.textContent=run?'끝내고 저장':'시작';g.classList.toggle('on',!!run);
+}
+function renderWeek(){
+ const now=new Date(),pi=phaseIdx(now),ws=ymd(weekStart(now)),td=ymd(now),tg=plan.targets[pi];
+ let sum=0,goal=0,worst=null;
+ $('wbars').innerHTML=S.map(s=>{const m=logs.filter(l=>l.s===s.k&&l.d>=ws&&l.d<=td).reduce((a,l)=>a+l.m,0);const g=tg[s.k]*60;sum+=Math.min(m,g);goal+=g;const r=g?m/g:0;if(g&&(!worst||r<worst.r))worst={n:s.n,r,left:g-m};
+  return `<div class="bar"><span>${s.n}</span><div class="tr"><div class="f" style="width:${Math.min(100,r*100).toFixed(0)}%;background:${s.c}"></div></div><span class="v ${r>=1?'ok':''}">${hr(m)} / ${tg[s.k]}h</span></div>`}).join('');
+ const p=goal?Math.round(sum/goal*100):0;$('wpct').textContent=p+'%';
+ const left=7-((now.getDay()+6)%7);
+ $('wtip').textContent=worst&&worst.left>0?`가장 부족한 과목은 ${worst.n}. 남은 ${left}일 동안 ${hr(worst.left)} 더 하면 채워요.`:'이번 주 목표를 모두 채웠어요.';
+}
+function renderRoad(){
+ const pi=phaseIdx(new Date());
+ $('steps').innerHTML=PH.map((p,i)=>{const s=phaseStart(i),e=phaseEnd(i);const tg=plan.targets[i];const tot=Object.values(tg).reduce((a,b)=>a+b,0);
+  return `<div class="st ${i===pi?'now':''}"><div class="when">${s?md(s):'지금'} – ${md(e)}${i===pi?'<span class="now-tag">진행 중</span>':''}</div><h3>${p.n}</h3><ul>${p.f.map(x=>`<li>${x}</li>`).join('')}</ul><div class="tg"><span><b>주 ${tot}h</b></span>${S.map(x=>`<span>${x.n} ${tg[x.k]}</span>`).join('')}</div></div>`}).join('');
+}
+function renderBooks(){
+ $('bk').innerHTML=S.map(s=>{const bs=plan.books.filter(b=>b.s===s.k);
+  return `<div class="bs"><h3><i class="dot" style="background:${s.c}"></i>${s.n}</h3>${bs.length?bs.map(b=>`<div class="bi"><div class="row"><span class="t">${esc(b.t)}</span><span class="p" id="p_${esc(b.id)}">${b.p}%</span><button class="x" data-del="${esc(b.id)}" aria-label="${esc(b.t)} 삭제">×</button></div><input type="range" min="0" max="100" step="5" value="${b.p}" data-b="${esc(b.id)}" aria-label="${esc(b.t)} 진도"></div>`).join(''):'<p class="note">아직 교재가 없어요.</p>'}</div>`}).join('');
+}
+function renderLog(){
+ const now=new Date();const out=[];let tot=0;
+ for(let i=13;i>=0;i--){const d=new Date(now.getFullYear(),now.getMonth(),now.getDate()-i);const k=ymd(d);const m=logs.filter(l=>l.d===k).reduce((a,l)=>a+l.m,0);tot+=m;out.push({k,m,l:i===0?'오늘':d.getDate()})}
+ const mx=Math.max(240,...out.map(o=>o.m));
+ $('hist').innerHTML=out.map(o=>`<div><em>${o.m?hr(o.m):''}</em><i class="${o.l==='오늘'?'td':''}" style="height:${(o.m/mx*100).toFixed(0)}%"></i><span>${o.l}</span></div>`).join('');
+ $('avg').textContent=`14일 합계 ${hr(tot)} · 하루 평균 ${hm(tot/14)}`;
+ const rec=[...logs].sort((a,b)=>(b.at||0)-(a.at||0)).slice(0,12);
+ $('ses').innerHTML=rec.length?rec.map(l=>`<li><span class="d">${md(l.d)}</span><i class="dot" style="background:${SN[l.s]?SN[l.s].c:'#888'}"></i><span class="s">${SN[l.s]?SN[l.s].n:esc(l.s)}</span><span class="m">${hm(l.m)}</span><button class="x" data-dl="${esc(l.id)}" aria-label="기록 삭제">×</button></li>`).join(''):'<li class="note">타이머로 첫 공부를 기록해 보세요.</li>';
+}
+function renderSet(){
+ $('dApply').value=plan.dates.apply;$('dS2').value=plan.dates.s2;$('dCamp').value=plan.dates.camp;
+ if(tPh===null)tPh=phaseIdx(new Date());
+ $('tPh').innerHTML=PH.map((p,i)=>`<option value="${i}" ${i===tPh?'selected':''}>${i+1}. ${p.n}</option>`).join('');
+ $('tgs').innerHTML=S.map(s=>`<label class="fl" style="gap:4px;font-weight:600;font-size:15px">${s.n}<input type="number" min="0" max="40" step="1" id="tg_${s.k}" value="${plan.targets[tPh][s.k]}"></label>`).join('');
+ $('saveNote').textContent='기록은 이 휴대폰에만 저장돼요. 기기를 바꾸기 전에 백업 코드를 복사해 두세요.';
+}
+function renderDocs(){
+ const D=plan.doc;
+ $('cks').innerHTML=CK.map(([k,t])=>`<label class="ck"><input type="checkbox" data-ck="${k}" ${D.ck[k]?'checked':''}><span>${t}</span></label>`).join('');
+ $('ess').innerHTML=ES.map(([k,t,l],i)=>{const s=D.es[k]||0;return `<div class="es"><span class="q">${i+1}. ${t}</span><div class="row"><span class="note">${l.toLocaleString()}자 이내</span><select data-es="${k}" class="st${s}" aria-label="${i+1}번 문항 상태">${EST.map((x,j)=>`<option value="${j}" ${j===s?'selected':''}>${x}</option>`).join('')}</select></div></div>`}).join('');
+ $('rdSci').value=D.sci;$('rdEtc').value=D.etc;
+ const tot=D.sci+D.etc;$('rdTot').textContent=`${tot}권 / 20`;
+ $('rbS').style.width=Math.min(100,D.sci/20*100)+'%';$('rbE').style.width=Math.min(100-Math.min(100,D.sci/20*100),D.etc/20*100)+'%';
+ $('tpN').textContent=`${D.topics.length}개 / 3~4개`;
+ $('tps').innerHTML=D.topics.length?D.topics.map(t=>`<div class="ck" style="cursor:default;align-items:center"><span style="flex:1">${esc(t.t)}</span><button class="x" data-tp="${esc(t.id)}" aria-label="${esc(t.t)} 삭제">×</button></div>`).join(''):'<p class="note" style="margin:0">아직 정리한 소재가 없어요.</p>';
+}
+function renderMocks(){
+ const r=[...mocks].sort((a,b)=>a.d<b.d?1:a.d>b.d?-1:(b.at||0)-(a.at||0));
+ $('mks').innerHTML=r.length?r.map(m=>`<div class="mrow"><span class="d">${md(m.d)}</span><span>${esc(m.n||'모의고사')}</span><span class="sc">수 ${m.m??'–'} · 과 ${m.s??'–'}</span><button class="x" data-mk="${esc(m.id)}" aria-label="기록 삭제">×</button></div>`).join(''):'<p class="note">첫 모의고사 점수를 넣어 보세요.</p>';
+ const td=ymd(new Date());
+ $('cls').innerHTML=CLS.map(([d,l,t])=>`<div class="ck" style="cursor:default${d<td?';opacity:.55':''}"><b style="flex:none;width:5.5em">${l}</b><span>${t}</span></div>`).join('');
+}
+function renderTT(){
+ const wd=new Date().getDay();
+ $('ttG').innerHTML=TT.map(([d,cs],i)=>`<div class="dy ${i+1===wd?'on':''}"><h3>${d}<span class="note">${cs.length}교시</span></h3>${cs.map(([t,s,w])=>`<div class="cl"><i>${t}</i><b>${s}</b>${w?`<s>${w}</s>`:''}</div>`).join('')}</div>`).join('');
+}
+function all(){renderHero();renderChips();tick();renderWeek();renderTT();renderRoad();renderDocs();renderMocks();renderBooks();renderLog();renderSet()}
+
+function savePlan(){LS.set('sg_plan',plan);if(db&&planLoaded){db.doc('plan/main').set(clone(plan)).catch(()=>toast('저장 실패, 다시 시도해 주세요'))}}
+function addLog(l){l.id=uid();l.at=Date.now();if(db){db.doc('logs/'+l.id).set(l).catch(()=>toast('저장 실패'))}else{logs.push(l);LS.set('sg_logs',logs)}if(!db)all()}
+function delLog(id){if(db){db.doc('logs/'+id).delete().catch(()=>toast('삭제 실패'))}else{logs=logs.filter(l=>l.id!==id);LS.set('sg_logs',logs);all()}}
+
+$('chips').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||run)return;sel=b.dataset.k;LS.set('sg_sel',sel);renderChips();tick()});
+$('go').addEventListener('click',()=>{
+ if(!run){run={s:sel,t:Date.now()};LS.set('sg_run',run);tick();return}
+ const m=Math.round((Date.now()-run.t)/60000);const s=run.s,d=ymd(new Date(run.t));run=null;LS.set('sg_run',null);
+ if(m<1){toast('1분 미만은 저장하지 않아요');tick();return}
+ addLog({d,s,m});toast(`${SN[s].n} ${hm(m)} 저장`);tick();
+});
+$('bk').addEventListener('input',e=>{const id=e.target.dataset.b;if(!id)return;const b=plan.books.find(x=>x.id===id);b.p=+e.target.value;$('p_'+id).textContent=b.p+'%'});
+$('bk').addEventListener('change',e=>{if(e.target.dataset.b)savePlan()});
+$('bk').addEventListener('click',e=>{const id=e.target.dataset.del;if(!id)return;const b=plan.books.find(x=>x.id===id);plan.books=plan.books.filter(x=>x.id!==id);savePlan();renderBooks();toast(`'${b.t}' 삭제`)});
+$('bSub').innerHTML=$('mSub').innerHTML=S.map(s=>`<option value="${s.k}">${s.n}</option>`).join('');
+$('addb').addEventListener('submit',e=>{e.preventDefault();const t=$('bTitle').value.trim();if(!t)return;plan.books.push({id:'b'+uid(),s:$('bSub').value,t,p:0});$('bTitle').value='';savePlan();renderBooks()});
+$('mDate').value=ymd(new Date());
+$('man').addEventListener('submit',e=>{e.preventDefault();const m=Math.round(+$('mMin').value);const d=$('mDate').value;if(!d||!(m>0))return;addLog({d,s:$('mSub').value,m});toast(`${SN[$('mSub').value].n} ${hm(m)} 추가`)});
+$('cks').addEventListener('change',e=>{const k=e.target.dataset.ck;if(!k)return;plan.doc.ck[k]=e.target.checked;savePlan()});
+$('ess').addEventListener('change',e=>{const k=e.target.dataset.es;if(!k)return;plan.doc.es[k]=+e.target.value;e.target.className='st'+e.target.value;savePlan()});
+[['rdSci','sci'],['rdEtc','etc']].forEach(([i,k])=>$(i).addEventListener('change',e=>{plan.doc[k]=Math.max(0,Math.round(+e.target.value||0));savePlan();renderDocs()}));
+$('tpF').addEventListener('submit',e=>{e.preventDefault();const t=$('tpT').value.trim();if(!t)return;plan.doc.topics.push({id:'t'+uid(),t});$('tpT').value='';savePlan();renderDocs()});
+$('tps').addEventListener('click',e=>{const id=e.target.dataset.tp;if(!id)return;plan.doc.topics=plan.doc.topics.filter(x=>x.id!==id);savePlan();renderDocs()});
+$('mkD').value=ymd(new Date());
+$('mkF').addEventListener('submit',e=>{e.preventDefault();const d=$('mkD').value;if(!d)return;const num=v=>v===''?null:+v;const m={id:uid(),at:Date.now(),d,n:$('mkN').value.trim(),m:num($('mkM').value),s:num($('mkS').value)};if(m.m===null&&m.s===null){toast('점수를 하나 이상 넣어 주세요');return}
+ if(db){db.doc('mocks/'+m.id).set(m).catch(()=>toast('저장 실패'))}else{mocks.push(m);LS.set('sg_mocks',mocks);renderMocks()}
+ $('mkM').value=$('mkS').value='';toast('모의고사 기록 추가')});
+$('mks').addEventListener('click',e=>{const id=e.target.dataset.mk;if(!id)return;if(db){db.doc('mocks/'+id).delete().catch(()=>toast('삭제 실패'))}else{mocks=mocks.filter(x=>x.id!==id);LS.set('sg_mocks',mocks);renderMocks()}});
+$('ses').addEventListener('click',e=>{const id=e.target.dataset.dl;if(id)delLog(id)});
+[['dApply','apply'],['dS2','s2'],['dCamp','camp']].forEach(([i,k])=>$(i).addEventListener('change',e=>{if(!e.target.value)return;plan.dates[k]=e.target.value;savePlan();all()}));
+$('tPh').addEventListener('change',e=>{tPh=+e.target.value;renderSet()});
+$('tgs').addEventListener('change',e=>{const k=e.target.id.slice(3);plan.targets[tPh][k]=Math.max(0,+e.target.value||0);savePlan();renderHero();renderWeek();renderRoad();tick()});
+
+all();
+setInterval(tick,1000);
+setInterval(()=>{renderHero();renderWeek()},60000);
+
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+$('bkCopy').addEventListener('click',async()=>{const t=JSON.stringify({plan,logs,mocks});$('bkText').value=t;try{await navigator.clipboard.writeText(t);toast('백업 코드를 복사했어요')}catch(e){$('bkText').select();toast('아래 코드를 길게 눌러 복사하세요')}});
+$('bkLoad').addEventListener('click',()=>{try{const o=JSON.parse($('bkText').value.trim());if(!o||!o.plan)throw 0;plan=Object.assign(clone(DEF),o.plan);fix();logs=Array.isArray(o.logs)?o.logs:[];mocks=Array.isArray(o.mocks)?o.mocks:[];LS.set('sg_plan',plan);LS.set('sg_logs',logs);LS.set('sg_mocks',mocks);all();toast('불러왔어요')}catch(e){toast('백업 코드가 올바르지 않아요')}});
+}
+</script>
+</body>
+</html>
