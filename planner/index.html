@@ -414,7 +414,7 @@ let plan=LS.get('sg_plan',null)||clone(DEF);
 let logs=LS.get('sg_logs',[]);
 let mocks=LS.get('sg_mocks',[]);
 const fix=()=>{if(!plan.dv||plan.dv<2){plan.dv=2;plan.dates=clone(DEF.dates)}if(!plan.tv||plan.tv<4){plan.tv=4;plan.targets=clone(DEF.targets)}plan.doc=Object.assign(clone(DEF.doc),plan.doc||{});plan.doc.ck=plan.doc.ck||{};plan.doc.es=plan.doc.es||{};plan.doc.topics=plan.doc.topics||[];if(!plan.tpv){plan.tpv=1;if(!plan.doc.topics.length)plan.doc.topics=[{id:'t_baseball',t:'야구 승률을 수식으로 예측하기: 피타고리안 기대승률, 지수 바꿔 보며 모델링 (수학, 1번 문항 핵심)'},{id:'t_slowmo',t:'슬로모션으로 낙하·투구 운동 분석: 구간별 평균속도 vs 순간속도 (물리)'},{id:'t_deicer',t:'제설제는 왜 염화칼슘일까: 소금·염화칼슘·설탕 얼음 녹이기 비교, 어는점 내림·발열·조해성 (화학)'}]}};
-fix();LS.set('sg_plan',plan);
+fix();if(!plan.mv){plan.mv=1;[{id:'oct20yy',d:'2026-10-20',n:'10월 양영 YY (T점수)',m:46.21,s:40.93},{id:'oct26yy',d:'2026-10-26',n:'10월 양영 YY (T점수)',m:48.73,s:46.02},{id:'nov_yy',d:'2026-11-30',n:'11월 양영 YY (T점수)',m:41.89,s:30.49}].forEach(x=>{if(!mocks.some(y=>y.id===x.id))mocks.push(Object.assign({at:Date.now()},x))});LS.set('sg_mocks',mocks)}LS.set('sg_plan',plan);
 let run=LS.get('sg_run',null);
 let sel=run?run.s:LS.get('sg_sel','math');
 let tPh=null;
