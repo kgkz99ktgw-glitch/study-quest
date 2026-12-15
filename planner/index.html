@@ -372,8 +372,8 @@ const S=[{k:'math',n:'수학',c:'#2340d6'},{k:'phy',n:'물리',c:'#ff5a3c'},{k:'
 const SN=Object.fromEntries(S.map(s=>[s.k,s]));
 const DEF={dv:2,dates:{apply:'2027-05-18',s2:'2027-07-12',camp:'2027-08-08',res:'2027-08-21'},
 doc:{ck:{},sci:0,etc:0,topics:[],es:{}},
-tv:3,
-targets:[{math:8,phy:2,chem:4,bio:2,earth:3,fus:1},{math:5,phy:1,chem:3,bio:1,earth:2,fus:2},{math:5,phy:1,chem:3,bio:1,earth:2,fus:2},{math:2,phy:1,chem:1,bio:1,earth:1,fus:6}],
+tv:4,
+targets:[{math:7,phy:3,chem:3,bio:3,earth:3,fus:1},{math:5,phy:2,chem:2,bio:2,earth:1,fus:2},{math:5,phy:2,chem:2,bio:2,earth:1,fus:2},{math:2,phy:1,chem:1,bio:1,earth:1,fus:6}],
 books:[
 ['math','GN3 영재학교 수학 기출·실전 (양영)',0],['math','경시 조합·논증형 PAT 교재 (양영)',30],['math','조합 실전 STEP A·B·C (양영)',0],['math','고등수학 TEST 대비',0],
 ['phy','GN3 영재학교 과학 기출·실전: 물리',0],['phy','하이탑 물리학 (개념 보충)',20],
@@ -413,7 +413,7 @@ let db=null,planLoaded=false;
 let plan=LS.get('sg_plan',null)||clone(DEF);
 let logs=LS.get('sg_logs',[]);
 let mocks=LS.get('sg_mocks',[]);
-const fix=()=>{if(!plan.dv||plan.dv<2){plan.dv=2;plan.dates=clone(DEF.dates)}if(!plan.tv||plan.tv<3){plan.tv=3;plan.targets=clone(DEF.targets)}plan.doc=Object.assign(clone(DEF.doc),plan.doc||{});plan.doc.ck=plan.doc.ck||{};plan.doc.es=plan.doc.es||{};plan.doc.topics=plan.doc.topics||[];if(!plan.tpv){plan.tpv=1;if(!plan.doc.topics.length)plan.doc.topics=[{id:'t_baseball',t:'야구 승률을 수식으로 예측하기: 피타고리안 기대승률, 지수 바꿔 보며 모델링 (수학, 1번 문항 핵심)'},{id:'t_slowmo',t:'슬로모션으로 낙하·투구 운동 분석: 구간별 평균속도 vs 순간속도 (물리)'},{id:'t_deicer',t:'제설제는 왜 염화칼슘일까: 소금·염화칼슘·설탕 얼음 녹이기 비교, 어는점 내림·발열·조해성 (화학)'}]}};
+const fix=()=>{if(!plan.dv||plan.dv<2){plan.dv=2;plan.dates=clone(DEF.dates)}if(!plan.tv||plan.tv<4){plan.tv=4;plan.targets=clone(DEF.targets)}plan.doc=Object.assign(clone(DEF.doc),plan.doc||{});plan.doc.ck=plan.doc.ck||{};plan.doc.es=plan.doc.es||{};plan.doc.topics=plan.doc.topics||[];if(!plan.tpv){plan.tpv=1;if(!plan.doc.topics.length)plan.doc.topics=[{id:'t_baseball',t:'야구 승률을 수식으로 예측하기: 피타고리안 기대승률, 지수 바꿔 보며 모델링 (수학, 1번 문항 핵심)'},{id:'t_slowmo',t:'슬로모션으로 낙하·투구 운동 분석: 구간별 평균속도 vs 순간속도 (물리)'},{id:'t_deicer',t:'제설제는 왜 염화칼슘일까: 소금·염화칼슘·설탕 얼음 녹이기 비교, 어는점 내림·발열·조해성 (화학)'}]}};
 fix();LS.set('sg_plan',plan);
 let run=LS.get('sg_run',null);
 let sel=run?run.s:LS.get('sg_sel','math');
