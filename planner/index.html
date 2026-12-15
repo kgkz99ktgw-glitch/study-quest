@@ -547,7 +547,7 @@ all();
 setInterval(tick,1000);
 setInterval(()=>{renderHero();renderWeek()},60000);
 
-if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>{r.update();document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')r.update()})}).catch(()=>{});let rl=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!rl){rl=true;location.reload()}})}
 $('bkCopy').addEventListener('click',async()=>{const t=JSON.stringify({plan,logs,mocks});$('bkText').value=t;try{await navigator.clipboard.writeText(t);toast('백업 코드를 복사했어요')}catch(e){$('bkText').select();toast('아래 코드를 길게 눌러 복사하세요')}});
 $('bkLoad').addEventListener('click',()=>{try{const o=JSON.parse($('bkText').value.trim());if(!o||!o.plan)throw 0;plan=Object.assign(clone(DEF),o.plan);fix();logs=Array.isArray(o.logs)?o.logs:[];mocks=Array.isArray(o.mocks)?o.mocks:[];LS.set('sg_plan',plan);LS.set('sg_logs',logs);LS.set('sg_mocks',mocks);all();toast('불러왔어요')}catch(e){toast('백업 코드가 올바르지 않아요')}});
 }
