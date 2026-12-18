@@ -368,14 +368,15 @@ nav.bot{display:none}
 
 <script>
 {
-const S=[{k:'math',n:'수학',c:'#2340d6'},{k:'phy',n:'물리',c:'#ff5a3c'},{k:'chem',n:'화학',c:'#e0a100'},{k:'bio',n:'생명',c:'#16a37a'},{k:'earth',n:'지구',c:'#7a5cff'},{k:'fus',n:'융합·서술',c:'#d6337a'}];
+const S=[{k:'comb',n:'조합',c:'#2340d6'},{k:'geo',n:'기하',c:'#00a3c4'},{k:'alg',n:'대수',c:'#5b3fd1'},{k:'phy',n:'물리',c:'#ff5a3c'},{k:'chem',n:'화학',c:'#e0a100'},{k:'bio',n:'생명',c:'#16a37a'},{k:'earth',n:'지구',c:'#7a5cff'},{k:'fus',n:'융합·서술',c:'#d6337a'}];
 const SN=Object.fromEntries(S.map(s=>[s.k,s]));
+SN.math={k:'math',n:'수학',c:'#2340d6'};
 const DEF={dv:2,dates:{apply:'2027-05-18',s2:'2027-07-12',camp:'2027-08-08',res:'2027-08-21'},
 doc:{ck:{},sci:0,etc:0,topics:[],es:{}},
-tv:4,
-targets:[{math:7,phy:3,chem:3,bio:3,earth:3,fus:1},{math:5,phy:2,chem:2,bio:2,earth:1,fus:2},{math:5,phy:2,chem:2,bio:2,earth:1,fus:2},{math:2,phy:1,chem:1,bio:1,earth:1,fus:6}],
+tv:5,
+targets:[{comb:2,geo:3,alg:2,phy:3,chem:3,bio:3,earth:3,fus:1},{comb:2,geo:2,alg:1,phy:2,chem:2,bio:2,earth:1,fus:2},{comb:2,geo:2,alg:1,phy:2,chem:2,bio:2,earth:1,fus:2},{comb:1,geo:1,alg:0,phy:1,chem:1,bio:1,earth:1,fus:6}],
 books:[
-['math','GN3 영재학교 수학 기출·실전 (양영)',0],['math','경시 조합·논증형 PAT 교재 (양영)',30],['math','조합 실전 STEP A·B·C (양영)',0],['math','고등수학 TEST 대비',0],
+['comb','경시 조합·논증형 PAT 교재 (양영)',30],['comb','조합 실전 STEP A·B·C (양영)',0],['geo','GN3 기하 기출·실전 (양영)',0],['geo','기하 오답 노트',0],['alg','GN3 대수 기출·실전 (양영)',0],['alg','고등수학 TEST 대비',0],
 ['phy','GN3 영재학교 과학 기출·실전: 물리',0],['phy','하이탑 물리학 (개념 보충)',20],
 ['chem','GN3 영재학교 과학 기출·실전: 화학',0],['chem','하이탑 화학 (개념 보충)',15],
 ['bio','GN3 영재학교 과학 기출·실전: 생명',0],['bio','하이탑 생명과학 (개념 보충)',10],
@@ -413,10 +414,10 @@ let db=null,planLoaded=false;
 let plan=LS.get('sg_plan',null)||clone(DEF);
 let logs=LS.get('sg_logs',[]);
 let mocks=LS.get('sg_mocks',[]);
-const fix=()=>{if(!plan.dv||plan.dv<2){plan.dv=2;plan.dates=clone(DEF.dates)}if(!plan.tv||plan.tv<4){plan.tv=4;plan.targets=clone(DEF.targets)}plan.doc=Object.assign(clone(DEF.doc),plan.doc||{});plan.doc.ck=plan.doc.ck||{};plan.doc.es=plan.doc.es||{};plan.doc.topics=plan.doc.topics||[];if(!plan.tpv){plan.tpv=1;if(!plan.doc.topics.length)plan.doc.topics=[{id:'t_baseball',t:'야구 승률을 수식으로 예측하기: 피타고리안 기대승률, 지수 바꿔 보며 모델링 (수학, 1번 문항 핵심)'},{id:'t_slowmo',t:'슬로모션으로 낙하·투구 운동 분석: 구간별 평균속도 vs 순간속도 (물리)'},{id:'t_deicer',t:'제설제는 왜 염화칼슘일까: 소금·염화칼슘·설탕 얼음 녹이기 비교, 어는점 내림·발열·조해성 (화학)'}]}};
+const fix=()=>{(plan.books||[]).forEach(b=>{if(b.s==='math')b.s=/조합/.test(b.t)?'comb':/기하/.test(b.t)?'geo':'alg'});if(!plan.dv||plan.dv<2){plan.dv=2;plan.dates=clone(DEF.dates)}if(!plan.tv||plan.tv<5){plan.tv=5;plan.targets=clone(DEF.targets)}plan.doc=Object.assign(clone(DEF.doc),plan.doc||{});plan.doc.ck=plan.doc.ck||{};plan.doc.es=plan.doc.es||{};plan.doc.topics=plan.doc.topics||[];if(!plan.tpv){plan.tpv=1;if(!plan.doc.topics.length)plan.doc.topics=[{id:'t_baseball',t:'야구 승률을 수식으로 예측하기: 피타고리안 기대승률, 지수 바꿔 보며 모델링 (수학, 1번 문항 핵심)'},{id:'t_slowmo',t:'슬로모션으로 낙하·투구 운동 분석: 구간별 평균속도 vs 순간속도 (물리)'},{id:'t_deicer',t:'제설제는 왜 염화칼슘일까: 소금·염화칼슘·설탕 얼음 녹이기 비교, 어는점 내림·발열·조해성 (화학)'}]}};
 fix();if(!plan.mv){plan.mv=1;[{id:'oct20yy',d:'2026-10-20',n:'10월 양영 YY (T점수)',m:46.21,s:40.93},{id:'oct26yy',d:'2026-10-26',n:'10월 양영 YY (T점수)',m:48.73,s:46.02},{id:'nov_yy',d:'2026-11-30',n:'11월 양영 YY (T점수)',m:41.89,s:30.49}].forEach(x=>{if(!mocks.some(y=>y.id===x.id))mocks.push(Object.assign({at:Date.now()},x))});LS.set('sg_mocks',mocks)}LS.set('sg_plan',plan);
 let run=LS.get('sg_run',null);
-let sel=run?run.s:LS.get('sg_sel','math');
+let sel=run?run.s:LS.get('sg_sel','alg');if(!SN[sel]||sel==='math')sel='alg';
 let tPh=null;
 
 function toast(t){const e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>e.classList.remove('on'),1800)}
