@@ -503,6 +503,69 @@ eng:{
 },
 };
 /* ---------- 지문형 세트 (학원 모의고사형, 5지선다) ---------- */
+const HARD_MORE={
+kor:{
+'문법':[
+['비음화가 일어나는 단어로만 묶인 것은?',['국물, 밥물, 닫는','신라, 칼날, 국물','굳이, 해돋이, 밥물','같이, 닫는, 신라','칼날, 굳이, 국화'],0,'국물[궁물], 밥물[밤물], 닫는[단는]: 비음 앞에서 ㄱ·ㅂ·ㄷ이 ㅇ·ㅁ·ㄴ으로 바뀌어요.'],
+['구개음화가 일어나는 단어로만 묶인 것은?',['굳이, 같이, 해돋이','국물, 신라, 칼날','밥물, 굳이, 국화','같이, 국화, 신라','닫는, 해돋이, 칼날'],0,'ㄷ·ㅌ이 모음 ㅣ를 만나 ㅈ·ㅊ으로 바뀌어요: [구지], [가치], [해도지].'],
+['"신라[실라]"와 같은 종류의 음운 변동이 일어나는 단어는?',['칼날','국물','굳이','국화','좋다'],0,'유음화: 칼날[칼랄].'],
+['음운의 개수가 줄어드는 변동이 일어나는 단어는?',['국화[구콰]','국물[궁물]','신라[실라]','굳이[구지]','밥물[밤물]'],0,'ㄱ + ㅎ → ㅋ (거센소리되기, 축약). 나머지는 한 음운이 다른 음운으로 바뀌는 교체.'],
+['"크다"의 품사가 나머지와 다른 것은?',['아이가 쑥쑥 큰다.','키가 크다.','집이 크다.','목소리가 크다.','꿈이 크다.'],0,'"큰다"는 "자라다"의 뜻인 동사, 나머지는 형용사.'],
+['"나는 동생에게 책을 주었다."에서 생략하면 문장이 불완전해지는 부사어는?',['동생에게','나는','책을','주었다','없다'],0,'"주다"는 주어, 목적어, 부사어가 필요한 세 자리 서술어예요.'],
+['서술어의 자릿수가 3인 문장은?',['그는 친구에게 선물을 보냈다.','꽃이 피었다.','나는 학생이다.','동생이 밥을 먹는다.','물이 얼음이 되었다.'],0,'"되다"는 주어와 보어가 필요한 두 자리 서술어.'],
+['"하늘이 맑다."를 형태소로 나누었을 때 형태소의 개수는?',['4개','3개','5개','2개','6개'],0,'하늘 / 이 / 맑- / -다.'],
+],
+'문학':[
+['"나"가 주인공으로서 자신의 이야기를 하는 소설의 시점은?',['1인칭 주인공 시점','1인칭 관찰자 시점','3인칭 관찰자 시점','전지적 작가 시점','3인칭 주인공 시점'],0,''],
+['시에서 화자의 정서를 대신 드러내는 구체적인 사물을 무엇이라 할까요?',['객관적 상관물','반어','역설','설의','대구'],0,''],
+['반어법이 쓰인 것은?',['(시험을 망친 친구에게) 참 잘했다.','찬란한 슬픔의 봄','소리 없는 아우성','님은 갔지마는 나는 님을 보내지 아니하였습니다','내 마음은 호수요'],0,'2~4번은 역설법, 5번은 은유법.'],
+['화자의 감정을 대상에 옮겨 넣어 표현한 감정 이입이 쓰인 것은?',['우는 저 새는 나처럼 임을 잃었는가','하늘이 맑다','바람이 분다','강물이 흐른다','꽃이 피었다'],0,''],
+['소설의 구성 단계를 순서대로 바르게 나열한 것은?',['발단 → 전개 → 위기 → 절정 → 결말','발단 → 위기 → 전개 → 절정 → 결말','전개 → 발단 → 절정 → 위기 → 결말','발단 → 전개 → 절정 → 위기 → 결말','발단 → 절정 → 전개 → 위기 → 결말'],0,''],
+],
+'비문학':[
+['"그 가수는 노래를 잘하니 그가 광고하는 건강식품도 믿을 만하다."에 나타난 오류는?',['부적합한 권위에 호소하는 오류','성급한 일반화의 오류','흑백 논리의 오류','순환 논증의 오류','인신공격의 오류'],0,'건강식품과 관련 없는 분야의 권위에 기댔어요.'],
+['"내가 만난 그 동네 사람 두 명이 불친절했으니, 그 동네 사람들은 모두 불친절하다."에 나타난 오류는?',['성급한 일반화의 오류','부적합한 권위에 호소하는 오류','흑백 논리의 오류','인신공격의 오류','순환 논증의 오류'],0,''],
+['"나를 좋아하지 않는다면 너는 나를 싫어하는 것이다."에 나타난 오류는?',['흑백 논리의 오류','성급한 일반화의 오류','순환 논증의 오류','인신공격의 오류','부적합한 권위에 호소하는 오류'],0,'중간 상태를 무시했어요.'],
+['"삼각형은 세 개의 선분으로 둘러싸인 도형이다."에 쓰인 설명 방법은?',['정의','예시','분류','인과','서사'],0,''],
+['"기온이 올라가 빙하가 녹았고, 그 결과 해수면이 높아졌다."에 쓰인 설명 방법은?',['인과','정의','비교','분류','예시'],0,''],
+],
+'어휘·한자 성어':[
+['"어부지리(漁夫之利)"의 뜻으로 알맞은 것은?',['두 사람이 다투는 사이에 엉뚱한 사람이 이익을 얻음','적은 노력으로 큰 효과를 봄','쓸데없는 걱정을 함','매우 위급한 상황에 처함','몹시 가난하게 지냄'],0,''],
+['"유비무환(有備無患)"의 뜻으로 알맞은 것은?',['미리 준비해 두면 걱정할 것이 없음','일이 끝난 뒤에야 대책을 세움','뜻밖의 일이 공교롭게 겹침','가까운 것을 오히려 잘 모름','보고 들은 것이 좁아 세상을 모름'],0,'반대 상황을 나타내는 속담: 소 잃고 외양간 고친다.'],
+['"사필귀정(事必歸正)"의 뜻으로 알맞은 것은?',['모든 일은 반드시 바른길로 돌아감','일을 서두르면 실패함','작은 일이 큰일이 됨','같은 일을 반복함','남의 일에 참견함'],0,''],
+['"일할 손이 부족하다."의 "손"과 같은 뜻으로 쓰인 것은?',['농번기라 손이 모자란다.','손을 깨끗이 씻었다.','그와는 손을 끊었다.','이 일은 손이 많이 간다.','그 사람 손에 달렸다.'],0,'일을 하는 사람(일손).'],
+['"배가 고프다."의 "배"와 같은 뜻으로 쓰인 것은?',['배가 불러 더 못 먹겠다.','배를 타고 섬에 갔다.','배를 깎아 먹었다.','값이 두 배로 올랐다.','항구에 배를 띄웠다.'],0,''],
+],
+},
+eng:{
+'문법':[
+['I ___ in Seoul since 2020.',['have lived','lived','am living','live','had lived'],0,'since + 과거 시점 → 현재완료.'],
+['어법상 어색한 문장은?',['I have seen the movie yesterday.','She has just finished her homework.','Have you ever been to Jeju?','They have known each other for ten years.','He has already left.'],0,'yesterday처럼 명확한 과거 시점과 현재완료는 함께 쓰지 않아요.'],
+['It is important ___ enough sleep.',['to get','get','got','gets','to getting'],0,'가주어 It, 진주어 to부정사.'],
+['This is a car ___ in Germany.',['made','making','makes','to make','make'],0,'"독일에서 만들어진" → 과거분사.'],
+['The movie was ___, so I was ___.',['boring – bored','bored – boring','boring – boring','bored – bored','bore – bored'],0,'감정을 일으키면 -ing, 감정을 느끼면 -ed.'],
+['This is the house ___ I was born.',['where','which','what','who','when'],0,'장소 선행사 + 관계부사 where(= in which).'],
+['This bag is ___ heavier than that one.',['much','very','more','so','too'],0,'비교급 강조: much, even, still, far, a lot.'],
+['The more you practice, ___ you get.',['the better','better','the best','the good','more better'],0,'the 비교급 ~, the 비교급 …'],
+['___ is the best player on the team?',['Who do you think','Do you think who','Do you think','Who you think','What do you think who'],0,'think가 있는 간접의문문은 의문사를 문장 맨 앞에.'],
+['My mom made me ___ my room.',['clean','to clean','cleaning','cleaned','to cleaning'],0,'사역동사 make + 목적어 + 동사원형.'],
+],
+'독해·어휘':[
+['"reluctant"와 뜻이 가장 가까운 것은?',['unwilling','eager','curious','grateful','honest'],0,'reluctant: 꺼리는.'],
+['"abandon"의 뜻으로 알맞은 것은?',['버리다','받아들이다','지속하다','감탄하다','확인하다'],0,''],
+['"inevitable"의 뜻으로 알맞은 것은?',['피할 수 없는','믿을 수 없는','눈에 보이지 않는','잊을 수 없는','셀 수 없는'],0,''],
+['"Despite the rain, the game continued."를 바르게 해석한 것은?',['비가 왔음에도 불구하고 경기는 계속되었다.','비 때문에 경기가 중단되었다.','비가 오기 전에 경기가 끝났다.','비가 그친 뒤 경기가 시작되었다.','비가 와서 경기가 연기되었다.'],0,'despite + 명사: ~에도 불구하고.'],
+['I studied very hard for the test. ___, I failed it.',['However','Therefore','For example','In addition','Similarly'],0,'앞뒤 내용이 반대 → 역접.'],
+['It rained heavily all day. ___, the picnic was canceled.',['As a result','However','For instance','On the other hand','In contrast'],0,'원인 → 결과.'],
+],
+'생활 표현':[
+['A: Would you mind closing the window? B: ___ (부탁을 들어줄 때)',["Not at all. I'll do it.",'Yes, I mind. Go ahead.','Yes, I would. Sure.',"No, I won't close it.",'Of course I mind.'],0,'mind는 "꺼리다"라서 들어줄 때는 No / Not at all로 답해요.'],
+['"I\'m afraid I can\'t make it to the party."의 뜻으로 알맞은 것은?',['유감이지만 파티에 갈 수 없어.','파티가 무서워.','파티를 직접 만들 수 없어.','파티에 늦을까 봐 걱정돼.','파티를 내가 준비할게.'],0,"make it: (모임에) 가다, 시간 맞춰 가다."],
+['대화가 자연스럽지 않은 것은?',['A: Would you mind if I sat here? B: Yes, please sit down.','A: Can you give me a hand? B: Sure, what do you need?',"A: I'm so excited about the trip. B: Me too. It'll be fun.",'A: How about going hiking? B: Sounds great.','A: Thank you for helping me. B: My pleasure.'],0,'Would you mind ~?에 Yes라고 하면 "꺼린다"는 뜻이 돼요.'],
+],
+},
+};
+for(const s in HARD_MORE)for(const u in HARD_MORE[s])HARD[s][u]=[...(HARD[s][u]||[]),...HARD_MORE[s][u]];
 const PASS={
 kor:[
 {id:'k1',u:'비문학',t:'과학 · 생태계의 핵심종',p:`생태계를 구성하는 모든 생물이 같은 무게를 지니는 것은 아니다. 어떤 종은 개체 수가 적은데도 생태계 전체의 구조를 좌우한다. 생태학자들은 이런 종을 '핵심종'이라 부르는데, 건축에서 아치 꼭대기에 끼워 전체를 지탱하는 쐐기돌에 빗댄 이름이다. 쐐기돌 하나를 빼면 아치가 무너지듯, 핵심종이 사라지면 생태계가 연쇄적으로 바뀐다.
@@ -760,9 +823,9 @@ function buildQuiz(s,review){
   if(review)return shuf(S.wrong.filter(w=>w.s===s&&(S.mode!=='exam'||!NAESIN[s]||EXQ.has(w.q)||w.g)&&!banned(s,w.q))).slice(0,5).map(w=>({q:w.q,c:shuf(w.c),ans:w.ans,e:w.e,pid:w.pid||'',rv:1})).sort((a,b)=>(a.pid||'').localeCompare(b.pid||''));
   if(S.mode==='exam'&&NAESIN[s])return buildExam(s);
   const f=(S.focus||{})[s]||'',sets=(PASS[s]||[]).filter(x=>!f||x.u===f);let pass=[];
-  if(sets.length){S.pseen=S.pseen||{};const mn=Math.min(...sets.map(x=>S.pseen[x.id]||0)),st=pick(sets.filter(x=>(S.pseen[x.id]||0)===mn));S.pseen[st.id]=mn+1;
+  if(sets.length&&(S.level!=='hard'||!['kor','eng'].includes(s)||Math.random()<.5)){S.pseen=S.pseen||{};const mn=Math.min(...sets.map(x=>S.pseen[x.id]||0)),st=pick(sets.filter(x=>(S.pseen[x.id]||0)===mn));S.pseen[st.id]=mn+1;
     pass=st.qs.map(r=>({...fromBank(r),h:1,pid:st.id,c:shuf(r[1])}))}
-  return [...pass,...buildRest(s).slice(0,5-pass.length)];
+  return [...pass,...buildRest(s,5-pass.length).slice(0,5-pass.length)];
 }
 const EXQ=new Set([...[NAESIN,NTOP].flatMap(B=>Object.values(B).flatMap(x=>Object.values(x).flat().map(r=>r[0]))),...[NPASS,NPASS_TOP].flatMap(B=>Object.values(B).flat().flatMap(x=>x.qs.map(r=>r[0])))]);
 const banned=(s,q)=>(S.ban||[]).some(b=>b.s===s&&b.q===q);
@@ -782,11 +845,11 @@ function buildExam(s){
   while(items.length<room)items.push(s==='math'?{...genExamMath(),h:1,n:1,g:1}:s==='sci'?{...genSci(top?['mix','mix','pwh','series']:['ohm','series','power','pwh']),h:1,n:1,g:1}:{...fromBank(pick(all)),h:1,n:1});
   return [...pass,...shuf(items).slice(0,room).map(x=>({...x,c:shuf(x.c)}))];
 }
-function buildRest(s){
+function buildRest(s,k=5){
   const custom=shuf(S.custom.filter(x=>x.s===s)).slice(0,2).map(x=>({q:x.q,c:x.c,ans:x.c[x.a],e:x.e||''}));
   const f=(S.focus||{})[s]||'';
   let items=[...custom];
-  if(S.level==='hard'){const hn=(s==='math'||s==='sci')?4:2;items.push(...shuf(hardRows(s,f)).slice(0,Math.max(0,hn-custom.length)).map(fromHard));if(items.length>=5)return shuf(items).slice(0,5).map(x=>({...x,c:shuf(x.c)}))}
+  if(S.level==='hard'){S.qseen=S.qseen||{};const hn=(s==='math'||s==='sci')?Math.max(1,k-1):k,ky=r=>s+'|'+r[0],hr=shuf(hardRows(s,f)).sort((a,b)=>(S.qseen[ky(a)]||0)-(S.qseen[ky(b)]||0)).slice(0,Math.max(0,hn-custom.length));hr.forEach(r=>S.qseen[ky(r)]=(S.qseen[ky(r)]||0)+1);items.push(...hr.map(fromHard));if(items.length>=k)return shuf(items).slice(0,k).map(x=>({...x,c:shuf(x.c)}))}
   if(s==='math'){const k=f&&MATH_KINDS[f];const rows=shuf((f&&BANK.math[f]?BANK.math[f]:allRows('math')).map(fromBank));if(S.level!=='hard')items.push(...rows.slice(0,Math.max(0,2-custom.length)));while(items.length<5)items.push(genMath(S.grade,k))}
   else if(s==='sci'){const gk=f?(SCI_KINDS[f]||[]):Object.values(SCI_KINDS).flat(),rows=shuf((f&&BANK.sci[f]?BANK.sci[f]:allRows('sci')).map(fromBank)),ng=gk.length?2:0;
     if(S.level!=='hard')items.push(...rows.slice(0,Math.max(0,5-ng-items.length)));while(items.length<5)items.push(gk.length?genSci(gk):fromBank(pick(allRows('sci'))))}
@@ -1131,7 +1194,7 @@ function pSet(){
   return `<div class="card stack"><div><label class="f" for="sn">아이 이름</label><input id="sn" type="text" maxlength="12" value="${esc(S.name)}"></div>
    <div><label class="f" for="sg">학년 (수학·영어 난이도)</label><select id="sg">${[1,2,3,4,5,6,7,8,9].map(g=>`<option value="${g}" ${S.grade===g?'selected':''}>${gradeName(g)}</option>`).join('')}</select></div>
    <div><label class="f" for="sm">학습 모드</label><select id="sm"><option value="exam" ${S.mode==='exam'?'selected':''}>내신 대비 · 2학기 2회고사 범위 (역사 포함)</option><option value="gifted" ${S.mode!=='exam'?'selected':''}>영재고 대비 (국영수과)</option></select><select id="sx" style="margin-top:6px"><option value="top" ${S.exLv!=='std'?'selected':''}>내신 최고난도 · 보기 고르기·개수·자료 해석·어법 지문 위주</option><option value="std" ${S.exLv==='std'?'selected':''}>내신 기본 · 개념 확인</option></select><p class="small mute" style="margin:4px 0 0">모드를 바꾸면 집중 단원이 초기화돼요. 아래 난이도는 영재고 대비 모드에만 적용돼요.</p></div>
-   <div><label class="f" for="sl">난이도</label><select id="sl"><option value="hard" ${S.level==='hard'?'selected':''}>실력반 · 영재고 고난이도 (정답 20 XP, 4포인트)</option><option value="base" ${S.level!=='hard'?'selected':''}>기본 · 개념 다지기 (정답 10 XP, 2포인트)</option></select><p class="small mute" style="margin:4px 0 0">실력반: 수학·과학은 경시형 4문제 + 계산 1문제, 국어·영어는 고난이도 2문제 + 기본 3문제</p></div>
+   <div><label class="f" for="sl">난이도</label><select id="sl"><option value="hard" ${S.level==='hard'?'selected':''}>실력반 · 영재고 고난이도 (정답 20 XP, 4포인트)</option><option value="base" ${S.level!=='hard'?'selected':''}>기본 · 개념 다지기 (정답 10 XP, 2포인트)</option></select><p class="small mute" style="margin:4px 0 0">실력반: 수학·과학은 경시형 4문제 + 계산 1문제, 국어·영어는 지문 세트를 포함해 5문제 모두 고난도</p></div>
    <div><label class="f" for="tg">하루 순공 목표 (분, 0이면 없음)</label><input id="tg" type="number" min="0" max="720" step="10" value="${S.tmGoal||0}"></div>
    <div><label class="f">과목별 하루 목표 (문제 수, 한 판 = 5문제)</label><div class="grid2">${SK.map(s=>`<div><label class="small" for="g-${s}">${SUBJ[s].n}</label><input id="g-${s}" type="number" min="0" max="50" step="5" value="${S.goals[s]}"></div>`).join('')}</div></div>
    <div><label class="f">집중 단원 (비우면 전 단원에서 골고루)</label><div class="grid2">${SK.map(s=>`<div><label class="small" for="u-${s}">${SUBJ[s].n}</label><select id="u-${s}"><option value="">전체</option>${units(s).map(u=>`<option ${S.focus[s]===u?'selected':''}>${u}</option>`).join('')}</select></div>`).join('')}</div></div>
