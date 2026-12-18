@@ -808,7 +808,7 @@ const BADGES=[
  {id:'lv10',g:'10',n:'레벨 10',t:S=>lvl(S.xp).L>=10},
 ];
 function lvl(xp){let L=1,need=100;while(xp>=need){xp-=need;L++;need=100+(L-1)*40}return {L,cur:xp,need}}
-function fresh(){return {v:1,name:'우리 아들',grade:8,lv2:true,level:'hard',lv3:true,mode:'exam',lv4:true,lv5:true,exLv:'top',tmGoal:120,pin:'0000',xp:0,earned:0,pseen:{},qseen:{},streak:0,lastDay:'',goals:{kor:10,eng:10,math:10,sci:10,hist:10},log:{},wrong:[],badges:[],sound:true,focus:{kor:'',eng:'',math:'',sci:'',hist:''},
+function fresh(){return {v:1,name:'우리 아들',grade:8,lv2:true,level:'hard',lv3:true,mode:'gifted',lv4:true,lv5:true,lv6:true,exLv:'top',tmGoal:120,pin:'0000',xp:0,earned:0,pseen:{},qseen:{},streak:0,lastDay:'',goals:{kor:10,eng:10,math:10,sci:10,hist:10},log:{},wrong:[],badges:[],sound:true,focus:{kor:'',eng:'',math:'',sci:'',hist:''},
  rewards:[{id:'r1',name:'게임 30분',cost:50},{id:'r2',name:'좋아하는 간식',cost:30},{id:'r3',name:'용돈 1,000원',cost:80},{id:'r4',name:'주말 외식 메뉴 고르기',cost:120}],
  requests:[],custom:[],stats:{answered:0,correct:0,perfect:0,allDays:0},sample:false}}
 function seed(){
@@ -820,9 +820,9 @@ function seed(){
   S.stats={answered:140,correct:112,perfect:2,allDays:0};S.badges=['first','streak3','perfect'];
   return S;
 }
-function migrate(v){const o=Object.assign(fresh(),v);if(o.earned==null||isNaN(o.earned))o.earned=(+v.coins||0)+(o.requests||[]).filter(r=>r.st!=='no').reduce((a,r)=>a+(+r.cost||0),0);delete o.coins;o.focus=Object.assign({kor:'',eng:'',math:'',sci:'',hist:''},o.focus);if(!o.lv2)up2(o);if(!o.lv3){o.level='hard';o.lv3=true}up4(o);return o}
+function migrate(v){const o=Object.assign(fresh(),v);if(!v.lv6)o.lv6=false;if(o.earned==null||isNaN(o.earned))o.earned=(+v.coins||0)+(o.requests||[]).filter(r=>r.st!=='no').reduce((a,r)=>a+(+r.cost||0),0);delete o.coins;o.focus=Object.assign({kor:'',eng:'',math:'',sci:'',hist:''},o.focus);if(!o.lv2)up2(o);if(!o.lv3){o.level='hard';o.lv3=true}up4(o);return o}
 function up2(o){o.grade=Math.max(8,o.grade||8);o.focus={kor:'',eng:'',math:'',sci:'',hist:''};o.lv2=true}
-function up4(o){if(!o.lv5){o.exLv='top';o.lv5=true}o.goals=Object.assign({hist:10},o.goals);o.focus=Object.assign({hist:''},o.focus);if(!o.lv4){o.mode='exam';o.focus={kor:'',eng:'',math:'',sci:'',hist:''};o.lv4=true}}
+function up4(o){if(!o.lv5){o.exLv='top';o.lv5=true}o.goals=Object.assign({hist:10},o.goals);o.focus=Object.assign({hist:''},o.focus);if(!o.lv4){o.mode='exam';o.focus={kor:'',eng:'',math:'',sci:'',hist:''};o.lv4=true}if(!o.lv6){o.mode='gifted';o.level='hard';o.focus={kor:'',eng:'',math:'',sci:'',hist:''};o.lv6=true}}
 function load(d){
   if(d&&d.S)return migrate(d.S);
   try{const r=localStorage.getItem(KEY);if(r){const v=JSON.parse(r);if(v&&v.v===1)return migrate(v)}}catch(e){}
@@ -833,7 +833,7 @@ const save=()=>{markKid();try{localStorage.setItem(KEY,JSON.stringify(S))}catch(
 const coins=()=>Math.max(0,S.earned-S.requests.filter(r=>r.st!=='no').reduce((a,r)=>a+(+r.cost||0),0));
 
 /* ---------- 가족 동기화 (부모·아이 휴대폰이 같은 기록) ---------- */
-const KIDF=['xp','earned','streak','lastDay','log','wrong','badges','stats','pseen','qseen','ban'],CFGF=['name','grade','pin','goals','rewards','custom','sound','focus','lv2','level','lv3','mode','lv4','tmGoal','exLv','lv5'];
+const KIDF=['xp','earned','streak','lastDay','log','wrong','badges','stats','pseen','qseen','ban'],CFGF=['name','grade','pin','goals','rewards','custom','sound','focus','lv2','level','lv3','mode','lv4','tmGoal','exLv','lv5','lv6'];
 const pickF=(o,ks)=>JSON.parse(JSON.stringify(Object.fromEntries(ks.map(k=>[k,o[k]]))));
 let db=null,owner=false,sync='local',kidT=null,kidQ=Promise.resolve(),cfgQ=Promise.resolve(),lastKid='',lastCfg='',sentKid='',sentCfg='',reqInit=false;
 function markKid(){const k=JSON.stringify(pickF(S,KIDF));if(k!==lastKid){lastKid=k;S.kidAt=Date.now()}const c=JSON.stringify(pickF(S,CFGF));if(c!==lastCfg){lastCfg=c;S.cfgAt=Date.now()}}
@@ -859,7 +859,7 @@ async function connect(){
   db.doc('family/config').onSnapshot(sn=>{if(sn.metadata.fromCache&&!sn.exists)return;ok();
     if(!sn.exists){if(owner)pushCfg();return}
     const d=sn.data();if(sn.metadata.hasPendingWrites)return;
-    if((d.at||0)>=(S.cfgAt||0)||!owner){sentCfg=JSON.stringify(pickF(d,CFGF));adopt(d,CFGF,'cfgAt');if(!S.lv2||!S.lv3||!S.lv4||!S.lv5){if(!S.lv4||!S.lv5)up4(S);if(!S.lv2)up2(S);if(!S.lv3){S.level='hard';S.lv3=true}if(owner){S.cfgAt=Date.now();save()}}}else pushCfg()},()=>{});
+    if((d.at||0)>=(S.cfgAt||0)||!owner){sentCfg=JSON.stringify(pickF(d,CFGF));adopt(d,CFGF,'cfgAt');if(!S.lv2||!S.lv3||!S.lv4||!S.lv5||!S.lv6){if(!S.lv4||!S.lv5||!S.lv6)up4(S);if(!S.lv2)up2(S);if(!S.lv3){S.level='hard';S.lv3=true}if(owner){S.cfgAt=Date.now();save()}}}else pushCfg()},()=>{});
   db.collection('requests').orderBy('ts','desc').limit(60).onSnapshot(qs=>{
     if(qs.metadata.fromCache&&qs.empty)return;ok();
     if(qs.empty&&!reqInit){reqInit=true;S.requests.forEach(r=>pushReq({...r,ts:r.ts||Date.now()}));return}
