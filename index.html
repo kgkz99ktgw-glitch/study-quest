@@ -22,7 +22,7 @@
    COLOUR white paper, ink #14171f, prussian #0b4a7d header band, carmine red-pen #c8102e; subject inks
    TYPE Noto Serif KR for passages and stems, IBM Plex Sans KR for the interface
    LAYOUT one column up to 760px; header band, KPI strip, assignment table; sticky bottom tabs */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#111419);--card:light-dark(#ffffff,#181c23);--ink:light-dark(#14171f,#e9ebef);--mute:light-dark(#5b6270,#9aa2b1);--line:light-dark(#d9dde4,#2a303b);--soft:light-dark(#f3f5f8,#1e232c);--edge:var(--line);--brand:light-dark(#0b4a7d,#5ea3e0);--band:light-dark(#0b4a7d,#0c2742);--pen:light-dark(#c8102e,#ff5d6c);--kor:#b4373f;--eng:#1d6fb8;--math:#c26200;--sci:#0f7c7a;--hist:#7a5a2e;--phy:#c0392b;--chem:#a36a00;--bio:#16855f;--earth:#5b46c9;--fus:#b0306a;--ok:light-dark(#1b7f4b,#4cc38a);--bad:var(--pen);--gold:#c99a2e}
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#111419);--card:light-dark(#ffffff,#181c23);--ink:light-dark(#14171f,#e9ebef);--mute:light-dark(#5b6270,#9aa2b1);--line:light-dark(#d9dde4,#2a303b);--soft:light-dark(#f3f5f8,#1e232c);--edge:var(--line);--brand:light-dark(#0b4a7d,#5ea3e0);--band:light-dark(#0b4a7d,#0c2742);--pen:light-dark(#c8102e,#ff5d6c);--kor:#b4373f;--eng:#1d6fb8;--math:#c26200;--alg:#c26200;--geo:#0f7c8c;--comb:#8a5a00;--sci:#0f7c7a;--hist:#7a5a2e;--phy:#c0392b;--chem:#a36a00;--bio:#16855f;--earth:#5b46c9;--fus:#b0306a;--ok:light-dark(#1b7f4b,#4cc38a);--bad:var(--pen);--gold:#c99a2e}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%;margin:0}
@@ -174,10 +174,10 @@ details summary{cursor:pointer;font-size:13px;color:var(--brand);font-weight:600
 <div id="layer"></div>
 <script>
 {
-const SUBJ={kor:{n:'국어',g:'가'},eng:{n:'영어',g:'Ab'},math:{n:'수학',g:'12'},sci:{n:'과학',g:'H₂O'},hist:{n:'역사',g:'史'},phy:{n:'물리',g:'F=ma'},chem:{n:'화학',g:'H₂O'},bio:{n:'생명',g:'DNA'},earth:{n:'지구',g:'⊕'},fus:{n:'융합·서술',g:'✎'}};
-let SK=['math','phy','chem','bio','earth'];
+const SUBJ={alg:{n:'대수',g:'x²'},geo:{n:'기하',g:'△'},comb:{n:'조합',g:'nCr'},kor:{n:'국어',g:'가'},eng:{n:'영어',g:'Ab'},math:{n:'수학',g:'12'},sci:{n:'과학',g:'H₂O'},hist:{n:'역사',g:'史'},phy:{n:'물리',g:'F=ma'},chem:{n:'화학',g:'H₂O'},bio:{n:'생명',g:'DNA'},earth:{n:'지구',g:'⊕'},fus:{n:'융합·서술',g:'✎'}};
+let SK=['alg','geo','comb','phy','chem','bio','earth'];
 const EXAMSK=['hist','math','kor','sci','eng'];
-const GIFTSK=['math','phy','chem','bio','earth','fus'];function setSK(){SK=S&&S.mode==='exam'?EXAMSK:S&&S.lang?[...GIFTSK,'kor','eng']:GIFTSK}
+const GIFTSK=['alg','geo','comb','phy','chem','bio','earth','fus'];function setSK(){SK=S&&S.mode==='exam'?EXAMSK:S&&S.lang?[...GIFTSK,'kor','eng']:GIFTSK}
 const HOSTED=typeof window.claude==='undefined';
 const STANDALONE=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
 const IOS=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
@@ -1540,11 +1540,13 @@ function buildExam(s){
   while(items.length<room)items.push(s==='math'?{...genExamMath(),h:1,n:1,g:1}:s==='sci'?{...genSci(top?['mix','mix','pwh','series']:['ohm','series','power','pwh']),h:1,n:1,g:1}:{...fromBank(pick(all)),h:1,n:1});
   return [...pass,...shuf(items).slice(0,room).map(x=>({...x,c:shuf(x.c)}))];
 }
+const MSPLIT={alg:['대수','정수론'],geo:['기하'],comb:['조합']};
+for(const [k,us] of Object.entries(MSPLIT)){for(const O of [BANK,HARD])O[k]=Object.fromEntries(us.map(u=>[u,O.math[u]||[]]));PASS[k]=PASS.math.filter(x=>us.includes(x.u));SETS[k]=(SETS.math||[]).filter(x=>us.includes(x.u))}
 function buildRest(s,k=5){
   const custom=shuf(S.custom.filter(x=>x.s===s)).slice(0,2).map(x=>({q:x.q,c:x.c,ans:x.c[x.a],e:x.e||''}));
   const f=(S.focus||{})[s]||'';
   let items=[...custom];
-  if(S.level==='hard'){S.qseen=S.qseen||{};const HK=s==='math'?MATH_HK:SCI_HKS[s]||null,hks=HK?hkinds(HK,f):[],hn=hks.length?Math.max(1,k-1):k,ky=r=>s+'|'+r[0],hr=shuf(hardRows(s,f)).sort((a,b)=>(S.qseen[ky(a)]||0)-(S.qseen[ky(b)]||0)).slice(0,Math.max(0,hn-custom.length));hr.forEach(r=>S.qseen[ky(r)]=(S.qseen[ky(r)]||0)+1);items.push(...hr.map(fromHard));while(hks.length&&items.length<k)items.push(s==='math'?genHardMath(hks):genHardSci(hks));if(items.length>=k)return shuf(items).slice(0,k).map(x=>({...x,c:shuf(x.c)}))}
+  if(S.level==='hard'){S.qseen=S.qseen||{};const HK=s==='math'?MATH_HK:MSPLIT[s]?Object.fromEntries(MSPLIT[s].filter(u=>MATH_HK[u]).map(u=>[u,MATH_HK[u]])):SCI_HKS[s]||null,hks=HK?hkinds(HK,f):[],hn=hks.length?Math.max(1,k-1):k,ky=r=>s+'|'+r[0],hr=shuf(hardRows(s,f)).sort((a,b)=>(S.qseen[ky(a)]||0)-(S.qseen[ky(b)]||0)).slice(0,Math.max(0,hn-custom.length));hr.forEach(r=>S.qseen[ky(r)]=(S.qseen[ky(r)]||0)+1);items.push(...hr.map(fromHard));while(hks.length&&items.length<k)items.push(s==='math'||MSPLIT[s]?genHardMath(hks):genHardSci(hks));if(items.length>=k)return shuf(items).slice(0,k).map(x=>({...x,c:shuf(x.c)}))}
   if(s==='math'){const k=f&&MATH_KINDS[f];const rows=shuf((f&&BANK.math[f]?BANK.math[f]:allRows('math')).map(fromBank));if(S.level!=='hard')items.push(...rows.slice(0,Math.max(0,2-custom.length)));while(items.length<5)items.push(genMath(S.grade,k))}
   else if(s==='sci'){const gk=f?(SCI_KINDS[f]||[]):Object.values(SCI_KINDS).flat(),rows=shuf((f&&BANK.sci[f]?BANK.sci[f]:allRows('sci')).map(fromBank)),ng=gk.length?2:0;
     if(S.level!=='hard')items.push(...rows.slice(0,Math.max(0,5-ng-items.length)));while(items.length<5)items.push(gk.length?genSci(gk):fromBank(pick(allRows('sci'))))}
@@ -1566,21 +1568,21 @@ const BADGES=[
  {id:'lv10',g:'10',n:'레벨 10',t:S=>lvl(S.xp).L>=10},
 ];
 function lvl(xp){let L=1,need=100;while(xp>=need){xp-=need;L++;need=100+(L-1)*40}return {L,cur:xp,need}}
-function fresh(){return {v:1,name:'우리 아들',grade:8,lv2:true,level:'hard',lv3:true,mode:'gifted',lv4:true,lv5:true,lv6:true,lv7:true,lv8:true,lang:false,essays:[],exLv:'top',tmGoal:120,pin:'0000',xp:0,earned:0,pseen:{},qseen:{},streak:0,lastDay:'',goals:{kor:10,eng:10,math:10,sci:10,hist:10,phy:5,chem:5,bio:5,earth:5,fus:2},log:{},wrong:[],badges:[],sound:true,focus:{kor:'',eng:'',math:'',sci:'',hist:'',phy:'',chem:'',bio:'',earth:'',fus:''},
+function fresh(){return {v:1,name:'우리 아들',grade:8,lv2:true,level:'hard',lv3:true,mode:'gifted',lv4:true,lv5:true,lv6:true,lv7:true,lv8:true,lv9:true,lang:false,essays:[],exLv:'top',tmGoal:120,pin:'0000',xp:0,earned:0,pseen:{},qseen:{},streak:0,lastDay:'',goals:{alg:5,geo:5,comb:5,kor:10,eng:10,math:10,sci:10,hist:10,phy:5,chem:5,bio:5,earth:5,fus:2},log:{},wrong:[],badges:[],sound:true,focus:{alg:'',geo:'',comb:'',kor:'',eng:'',math:'',sci:'',hist:'',phy:'',chem:'',bio:'',earth:'',fus:''},
  rewards:[{id:'r1',name:'게임 30분',cost:50},{id:'r2',name:'좋아하는 간식',cost:30},{id:'r3',name:'용돈 1,000원',cost:80},{id:'r4',name:'주말 외식 메뉴 고르기',cost:120}],
  requests:[],custom:[],stats:{answered:0,correct:0,perfect:0,allDays:0},sample:false}}
 function seed(){
   const S=fresh();S.sample=true;S.name='도윤';S.grade=8;S.xp=520;S.earned=135;S.streak=4;S.lastDay=dayOff(-1);
   const acc={kor:.85,eng:.75,math:.9,sci:.6},plan=[[10,5,10,0],[5,10,10,5],[0,0,0,0],[10,10,5,5],[10,5,10,10],[5,10,10,5]];
-  plan.forEach((p,i)=>{const d=dayOff(i-6);if(!p.some(Boolean))return;S.log[d]={};SK.forEach((s,j)=>{if(p[j])S.log[d][s]={n:p[j],c:Math.round(p[j]*acc[s]-(i%2))}})});
+  plan.forEach((p,i)=>{const d=dayOff(i-6);if(!p.some(Boolean))return;S.log[d]={};SK.forEach((s,j)=>{if(p[j])S.log[d][s]={n:p[j],c:Math.round(p[j]*(acc[s]||.8)-(i%2))}})});
   S.wrong=[{s:'sci',...fromBank(BANK.sci['물질'][3]),t:dayOff(-1)},{s:'sci',...fromBank(BANK.sci['생명'][0]),t:dayOff(-2)},{s:'eng',...fromBank(BANK.eng['문법'][1]),t:dayOff(-1)}];
   S.requests=[{id:'q1',name:'게임 30분',cost:50,t:dayOff(-1),st:'wait',ts:Date.now()-864e5}];
   S.stats={answered:140,correct:112,perfect:2,allDays:0};S.badges=['first','streak3','perfect'];
   return S;
 }
-function migrate(v){const o=Object.assign(fresh(),v);if(!v.lv6)o.lv6=false;if(!v.lv7)o.lv7=false;if(!v.lv8)o.lv8=false;if(o.earned==null||isNaN(o.earned))o.earned=(+v.coins||0)+(o.requests||[]).filter(r=>r.st!=='no').reduce((a,r)=>a+(+r.cost||0),0);delete o.coins;o.focus=Object.assign({kor:'',eng:'',math:'',sci:'',hist:''},o.focus);if(!o.lv2)up2(o);if(!o.lv3){o.level='hard';o.lv3=true}up4(o);return o}
+function migrate(v){const o=Object.assign(fresh(),v);if(!v.lv6)o.lv6=false;if(!v.lv7)o.lv7=false;if(!v.lv8)o.lv8=false;if(!v.lv9)o.lv9=false;if(o.earned==null||isNaN(o.earned))o.earned=(+v.coins||0)+(o.requests||[]).filter(r=>r.st!=='no').reduce((a,r)=>a+(+r.cost||0),0);delete o.coins;o.focus=Object.assign({kor:'',eng:'',math:'',sci:'',hist:''},o.focus);if(!o.lv2)up2(o);if(!o.lv3){o.level='hard';o.lv3=true}up4(o);return o}
 function up2(o){o.grade=Math.max(8,o.grade||8);o.focus={kor:'',eng:'',math:'',sci:'',hist:''};o.lv2=true}
-function up4(o){if(!o.lv5){o.exLv='top';o.lv5=true}o.goals=Object.assign({hist:10},o.goals);o.focus=Object.assign({hist:''},o.focus);if(!o.lv4){o.mode='exam';o.focus={kor:'',eng:'',math:'',sci:'',hist:''};o.lv4=true}if(!o.lv6){o.mode='gifted';o.level='hard';o.focus={kor:'',eng:'',math:'',sci:'',hist:''};o.lv6=true}if(!o.lv7){o.lv7=true;o.lang=false;o.goals=Object.assign({phy:5,chem:5,bio:5,earth:5,fus:2},o.goals);o.goals.math=Math.max(10,o.goals.math||0);o.focus=Object.assign({},o.focus,{math:'',phy:'',chem:'',bio:'',earth:''});const qm={};for(const O of [BANK,HARD])for(const s of ['phy','chem','bio','earth'])for(const u in O[s])for(const r of O[s][u])qm[r[0]]=s;(o.wrong||[]).forEach(w=>{if(w.s==='sci'&&qm[w.q])w.s=qm[w.q]})}if(!o.lv8){o.lv8=true;o.goals=Object.assign({fus:2},o.goals);o.focus=Object.assign({},o.focus,{fus:''});o.essays=o.essays||[]}}
+function up4(o){if(!o.lv5){o.exLv='top';o.lv5=true}o.goals=Object.assign({hist:10},o.goals);o.focus=Object.assign({hist:''},o.focus);if(!o.lv4){o.mode='exam';o.focus={kor:'',eng:'',math:'',sci:'',hist:''};o.lv4=true}if(!o.lv6){o.mode='gifted';o.level='hard';o.focus={kor:'',eng:'',math:'',sci:'',hist:''};o.lv6=true}if(!o.lv7){o.lv7=true;o.lang=false;o.goals=Object.assign({phy:5,chem:5,bio:5,earth:5,fus:2},o.goals);o.goals.math=Math.max(10,o.goals.math||0);o.focus=Object.assign({},o.focus,{math:'',phy:'',chem:'',bio:'',earth:''});const qm={};for(const O of [BANK,HARD])for(const s of ['phy','chem','bio','earth'])for(const u in O[s])for(const r of O[s][u])qm[r[0]]=s;(o.wrong||[]).forEach(w=>{if(w.s==='sci'&&qm[w.q])w.s=qm[w.q]})}if(!o.lv8){o.lv8=true;o.goals=Object.assign({fus:2},o.goals);o.focus=Object.assign({},o.focus,{fus:''});o.essays=o.essays||[]}if(!o.lv9){o.lv9=true;const mg=(o.goals||{}).math||10,g=Math.max(3,Math.round(mg/2));o.goals=Object.assign({alg:g,geo:g,comb:g},o.goals);o.focus=Object.assign({},o.focus,{alg:'',geo:'',comb:''});const qm={};for(const k in MSPLIT){for(const O of [BANK,HARD])for(const u in O[k])for(const r of O[k][u])qm[r[0]]=k;for(const x of [...PASS[k],...SETS[k]])for(const r of x.qs)qm[r[0]]=k}(o.wrong||[]).forEach(w=>{if(w.s==='math'&&!w.g&&qm[w.q])w.s=qm[w.q]})}}
 function load(d){
   if(d&&d.S)return migrate(d.S);
   try{const r=localStorage.getItem(KEY);if(r){const v=JSON.parse(r);if(v&&v.v===1)return migrate(v)}}catch(e){}
@@ -1591,7 +1593,7 @@ const save=()=>{markKid();try{localStorage.setItem(KEY,JSON.stringify(S))}catch(
 const coins=()=>Math.max(0,S.earned-S.requests.filter(r=>r.st!=='no').reduce((a,r)=>a+(+r.cost||0),0));
 
 /* ---------- 가족 동기화 (부모·아이 휴대폰이 같은 기록) ---------- */
-const KIDF=['xp','earned','streak','lastDay','log','wrong','badges','stats','pseen','qseen','ban','essays'],CFGF=['name','grade','pin','goals','rewards','custom','sound','focus','lv2','level','lv3','mode','lv4','tmGoal','exLv','lv5','lv6','lv7','lv8','lang'];
+const KIDF=['xp','earned','streak','lastDay','log','wrong','badges','stats','pseen','qseen','ban','essays'],CFGF=['name','grade','pin','goals','rewards','custom','sound','focus','lv2','level','lv3','mode','lv4','tmGoal','exLv','lv5','lv6','lv7','lv8','lv9','lang'];
 const pickF=(o,ks)=>JSON.parse(JSON.stringify(Object.fromEntries(ks.map(k=>[k,o[k]]))));
 let db=null,owner=false,sync='local',kidT=null,kidQ=Promise.resolve(),cfgQ=Promise.resolve(),lastKid='',lastCfg='',sentKid='',sentCfg='',reqInit=false;
 function markKid(){const k=JSON.stringify(pickF(S,KIDF));if(k!==lastKid){lastKid=k;S.kidAt=Date.now()}const c=JSON.stringify(pickF(S,CFGF));if(c!==lastCfg){lastCfg=c;S.cfgAt=Date.now()}}
@@ -1617,7 +1619,7 @@ async function connect(){
   db.doc('family/config').onSnapshot(sn=>{if(sn.metadata.fromCache&&!sn.exists)return;ok();
     if(!sn.exists){if(owner)pushCfg();return}
     const d=sn.data();if(sn.metadata.hasPendingWrites)return;
-    if((d.at||0)>=(S.cfgAt||0)||!owner){sentCfg=JSON.stringify(pickF(d,CFGF));adopt(d,CFGF,'cfgAt');if(!S.lv2||!S.lv3||!S.lv4||!S.lv5||!S.lv6||!S.lv7||!S.lv8){if(!S.lv4||!S.lv5||!S.lv6||!S.lv7||!S.lv8)up4(S);if(!S.lv2)up2(S);if(!S.lv3){S.level='hard';S.lv3=true}if(owner){S.cfgAt=Date.now();save()}}}else pushCfg()},()=>{});
+    if((d.at||0)>=(S.cfgAt||0)||!owner){sentCfg=JSON.stringify(pickF(d,CFGF));adopt(d,CFGF,'cfgAt');if(!S.lv2||!S.lv3||!S.lv4||!S.lv5||!S.lv6||!S.lv7||!S.lv8||!S.lv9){if(!S.lv4||!S.lv5||!S.lv6||!S.lv7||!S.lv8||!S.lv9)up4(S);if(!S.lv2)up2(S);if(!S.lv3){S.level='hard';S.lv3=true}if(owner){S.cfgAt=Date.now();save()}}}else pushCfg()},()=>{});
   db.collection('requests').orderBy('ts','desc').limit(60).onSnapshot(qs=>{
     if(qs.metadata.fromCache&&qs.empty)return;ok();
     if(qs.empty&&!reqInit){reqInit=true;S.requests.forEach(r=>pushReq({...r,ts:r.ts||Date.now()}));return}
@@ -1774,7 +1776,7 @@ function vQuiz(){
   const it=Q.items[Q.i],done=Q.pick!==null,ok=done&&(it.sa?!!Q.res[Q.i]:it.c[Q.pick]===it.ans),n=Q.items.length,ai=it.c.indexOf(it.ans);
   let pass='';
   if(it.pid){const P0=passById(it.pid);if(P0){const idx=Q.items.map((x,k)=>x.pid===it.pid?k:-1).filter(k=>k>=0);
-    const what=['sci','phy','chem','bio','earth'].includes(Q.s)?'자료를 보고':Q.s==='math'?'상황을 읽고':P0.u==='문학'?'시를 읽고':'글을 읽고';
+    const what=['sci','phy','chem','bio','earth'].includes(Q.s)?'자료를 보고':['math','alg','geo','comb'].includes(Q.s)?'상황을 읽고':P0.u==='문학'?'시를 읽고':'글을 읽고';
     pass=`<div class="passage"><span class="ttl">${esc(P0.t)}</span><span class="lead">[${idx[0]+1}~${idx[idx.length-1]+1}] 다음 ${what} 물음에 답하시오.</span>${passHtml(P0.p)}${P0.fig?`<div class="fig">${P0.fig}</div>`:''}</div>`}}
   return `<div class="exam">
   <div class="qhead"><button class="btn sm" data-a="quit">그만하기</button><b>${SUBJ[Q.s].n} · ${Q.review?'오답 복습':it.n?(S.exLv!=='std'&&NTOP[Q.s]?'내신 최고난도':'내신 대비'):it.h?'실력반':'기본'}</b><span class="sp"></span><span class="small mute nw">${Q.i+1} / ${n} 문항</span></div>
@@ -1901,7 +1903,7 @@ function pRew(){
 function pSet(){
   return `<div class="card stack"><div><label class="f" for="sn">아이 이름</label><input id="sn" type="text" maxlength="12" value="${esc(S.name)}"></div>
    <div><label class="f" for="sg">학년 (수학·영어 난이도)</label><select id="sg">${[1,2,3,4,5,6,7,8,9].map(g=>`<option value="${g}" ${S.grade===g?'selected':''}>${gradeName(g)}</option>`).join('')}</select></div>
-   <div><label class="f" for="sm">학습 모드</label><select id="sm"><option value="exam" ${S.mode==='exam'?'selected':''}>내신 대비 · 2학기 2회고사 범위 (역사 포함)</option><option value="gifted" ${S.mode!=='exam'?'selected':''}>영재고 대비 · 세과영 커리큘럼 (수학·물리·화학·생명·지구·융합 서술)</option></select><select id="sx" style="margin-top:6px"><option value="top" ${S.exLv!=='std'?'selected':''}>내신 최고난도 · 보기 고르기·개수·자료 해석·어법 지문 위주</option><option value="std" ${S.exLv==='std'?'selected':''}>내신 기본 · 개념 확인</option></select><p class="small mute" style="margin:4px 0 0">모드를 바꾸면 집중 단원이 초기화돼요. 아래 난이도는 영재고 대비 모드에만 적용돼요.</p></div>
+   <div><label class="f" for="sm">학습 모드</label><select id="sm"><option value="exam" ${S.mode==='exam'?'selected':''}>내신 대비 · 2학기 2회고사 범위 (역사 포함)</option><option value="gifted" ${S.mode!=='exam'?'selected':''}>영재고 대비 · 세과영 커리큘럼 (대수·기하·조합·물리·화학·생명·지구·융합 서술)</option></select><select id="sx" style="margin-top:6px"><option value="top" ${S.exLv!=='std'?'selected':''}>내신 최고난도 · 보기 고르기·개수·자료 해석·어법 지문 위주</option><option value="std" ${S.exLv==='std'?'selected':''}>내신 기본 · 개념 확인</option></select><p class="small mute" style="margin:4px 0 0">모드를 바꾸면 집중 단원이 초기화돼요. 아래 난이도는 영재고 대비 모드에만 적용돼요.</p></div>
    <div><label class="f" for="sl">난이도</label><select id="sl"><option value="hard" ${S.level==='hard'?'selected':''}>실력반 · 영재고 고난이도 (정답 20 XP, 4포인트)</option><option value="base" ${S.level!=='hard'?'selected':''}>기본 · 개념 다지기 (정답 10 XP, 2포인트)</option></select><p class="small mute" style="margin:4px 0 0">실력반: 수학·과학은 실전 세트(자료 + 단답형 소문항 3~4개, 정답 30 XP·6포인트) + 고난도 문항, 융합·서술은 답안 작성 후 자기 채점</p><label class="row small" style="gap:8px;margin-top:8px"><input type="checkbox" id="sla" ${S.lang?'checked':''}> 영재고 대비 모드에서 국어·영어도 함께 풀기</label></div>
    <div><label class="f" for="tg">하루 순공 목표 (분, 0이면 없음)</label><input id="tg" type="number" min="0" max="720" step="10" value="${S.tmGoal||0}"></div>
    <div><label class="f">과목별 하루 목표 (문제 수, 한 판 = 5문제)</label><div class="grid2">${SK.map(s=>`<div><label class="small" for="g-${s}">${SUBJ[s].n}</label><input id="g-${s}" type="number" min="0" max="50" step="5" value="${S.goals[s]}"></div>`).join('')}</div></div>
