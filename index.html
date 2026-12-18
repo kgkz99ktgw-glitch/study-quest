@@ -814,6 +814,32 @@ function genSci(kinds){
   else{const m=rnd(1,10)*20,dT=rnd(2,15),cc=pick([1,0.5]);q=`비열이 ${cc} cal/(g·°C)인 물질 ${m} g의 온도를 ${dT} °C 높이는 데 필요한 열량은?`;a=cc*m*dT;u='cal';c=numOpts(a,[a,-a/2,m,dT*10].filter(x=>x&&x!==-a),U(u));e=`Q = cmΔt = ${cc} × ${m} × ${dT}`}
   return {q,c,ans:`${a} ${u}`,e};
 }
+const MATH_HK={'수와 연산':['zeros','incl','units','divsum','gcdl'],'확률·경우의 수':['dice3','lattice']},SCI_HK={'전기와 자기':['mix'],'힘과 운동':['lever','motion','buoy'],'물질':['heat'],'지구와 우주':['star']};
+const hkinds=(M,f)=>f?(M[f]||[]):Object.values(M).flat();
+const C2=(n,r)=>{let v=1;for(let i=1;i<=r;i++)v=v*(n-r+i)/i;return Math.round(v)};
+const opts=(a,cands,fmt)=>{const s=new Set([fmt(a)]);for(const x of shuf(cands))if(s.size<5&&x!==a&&x>=0&&Number.isFinite(x)&&(!Number.isInteger(a)||Number.isInteger(x)))s.add(fmt(x));let k=2;while(s.size<4){const v=a+k;if(v>=0)s.add(fmt(v));k=k>0?-k:-k+1}return [...s]};
+function genHardMath(kinds){
+  const t=pick(kinds),I=String;let q,a,c,e;
+  if(t==='zeros'){const n=rnd(25,130),z5=Math.floor(n/5),z25=Math.floor(n/25),z125=Math.floor(n/125);a=z5+z25+z125;q=`${n}!을 계산했을 때, 일의 자리부터 연속으로 나오는 0의 개수는?`;c=opts(a,[z5,a+1,a-1,z5+2*z25,a+z25],I);e=`곱해지는 5의 개수를 셉니다: 5의 배수 ${z5}개 + 25의 배수 ${z25}개${z125?` + 125의 배수 ${z125}개`:''} = ${a}`}
+  else if(t==='incl'){const [x,y]=pick([[2,3],[3,5],[4,6],[6,10],[3,7],[4,10],[6,9]]),l=x*y/gcd(x,y),N=rnd(100,500),A=Math.floor(N/x),B=Math.floor(N/y),L=Math.floor(N/l);a=A+B-L;q=`1부터 ${N}까지의 자연수 중 ${x}의 배수 또는 ${y}의 배수의 개수는?`;c=opts(a,[A+B,A+B-2*L,a+1,a-1,N-a],I);e=`${A} + ${B} − ${L} (${x}와 ${y}의 공배수 = ${l}의 배수는 두 번 세어졌어요)`}
+  else if(t==='units'){const pw=(b,n)=>{let r=1;for(let i=0;i<n;i++)r=r*b%10;return r};const x=pick([2,3,7,8]),n=rnd(20,99),y=pick([3,7,9,4]),m=rnd(20,99),u1=pw(x,n),u2=pw(y,m);a=(u1+u2)%10;q=`${x}${sup(n)} + ${y}${sup(m)}의 일의 자리 숫자는?`;c=opts(a,[u1,u2,(u1+u2+2)%10,(a+5)%10,(10+a-1)%10],I);e=`${x}의 거듭제곱 일의 자리는 4개씩 반복 → ${u1}, ${y}의 거듭제곱 일의 자리 → ${u2}, ${u1} + ${u2}의 일의 자리`}
+  else if(t==='divsum'){const x=rnd(1,4),y=rnd(0,2),z=rnd(0,1),N=2**x*3**y*5**z,S2=2**(x+1)-1,S3=(3**(y+1)-1)/2,S5=(5**(z+1)-1)/4;a=S2*S3*S5;q=`${N}의 모든 약수의 합은?`;c=opts(a,[a-N,a+N,a-1,(x+1)*(y+1)*(z+1),a+2],I);e=`${N} = 2${sup(x)}${y?' × 3'+sup(y):''}${z?' × 5':''} → (1+2+…+2${sup(x)})${y?'(1+3+…)':''}${z?'(1+5)':''} = ${S2}${y?' × '+S3:''}${z?' × '+S5:''}`}
+  else if(t==='gcdl'){const g=rnd(2,12),[p,r]=pick([[2,3],[3,4],[2,5],[3,5],[4,5],[5,6],[3,7]]),A=g*p,L=g*p*r;a=g*r;q=`두 자연수 A, B의 최대공약수가 ${g}, 최소공배수가 ${L}이다. A = ${A}일 때, B는?`;c=opts(a,[L/g,L/A,a+g,a-g,L],I);e=`A × B = 최대공약수 × 최소공배수 → B = ${g} × ${L} ÷ ${A}`}
+  else if(t==='dice3'){const k=rnd(5,12);let n=0;for(let i=1;i<=6;i++)for(let j=1;j<=6;j++){const r=k-i-j;if(r>=1&&r<=6)n++}a=red(n,216);c=[...new Set([a,red(n+3,216),red(n,36),red(Math.max(1,n-3),216),red(n,108)])].slice(0,5);e=`세 눈의 합이 ${k}인 경우 ${n}가지 / 전체 6³ = 216가지`;q=`서로 다른 주사위 3개를 동시에 던질 때, 세 눈의 수의 합이 ${k}일 확률은?`}
+  else{const x=rnd(3,6),y=rnd(2,5);if(Math.random()<.5){a=C2(x+y,x);q=`바둑판 모양의 길에서 오른쪽으로 ${x}칸, 위쪽으로 ${y}칸 가는 최단 경로의 수는?`;c=opts(a,[x*y,x+y,C2(x+y,x)-1,2**(x+y-2),a+x],I);e=`→ ${x}개, ↑ ${y}개를 한 줄로 나열: ${x+y}! ÷ (${x}! × ${y}!)`}
+    else{const p1=rnd(1,x-1),p2=rnd(1,y-1),w1=C2(p1+p2,p1),w2=C2(x-p1+y-p2,x-p1);a=w1*w2;q=`바둑판 모양의 길에서 오른쪽으로 ${x}칸, 위쪽으로 ${y}칸 가는 최단 경로 중, 출발점에서 오른쪽 ${p1}칸·위쪽 ${p2}칸 떨어진 교차점 P를 반드시 지나는 경로의 수는?`;c=opts(a,[w1+w2,C2(x+y,x),C2(x+y,x)-a,a+w1,a-w2],I);e=`출발 → P: ${w1}가지, P → 도착: ${w2}가지 → ${w1} × ${w2}`}}
+  return {q,c:c.slice(0,5),ans:String(a),e,h:1};
+}
+function genHardSci(kinds){
+  const t=pick(kinds),U=u=>x=>`${x} ${u}`;let q,a,c,e,u;
+  if(t==='mix'){const r=genSci(['mix']);return {...r,h:1}}
+  if(t==='lever'){let w1,d1,d2,w2;do{w1=rnd(2,12)*10;d1=rnd(1,6)*10;d2=rnd(1,8)*10;w2=w1*d1/d2}while(!Number.isInteger(w2)||d1===d2);a=w2;u='N';q=`지레의 받침점으로부터 왼쪽으로 ${d1} cm인 곳에 ${w1} N의 물체를, 오른쪽으로 ${d2} cm인 곳에 다른 물체를 매달았더니 지레가 수평을 이루었다. 오른쪽 물체의 무게는? (지레의 무게는 무시한다.)`;c=opts(a,[w1,w1*d2/d1,a*2,a+10,Math.abs(a-10)],U(u));e=`${w1} × ${d1} = w × ${d2}`}
+  else if(t==='motion'){const v=rnd(2,10),ac=rnd(1,4)*2,tt=rnd(2,6);a=v*tt+ac*tt*tt/2;u='m';q=`${v} m/s의 속력으로 움직이던 물체가 ${ac} m/s²의 가속도로 ${tt}초 동안 일정하게 빨라졌다. 이 동안 이동한 거리는?`;c=opts(a,[v*tt,v*tt+ac*tt*tt,ac*tt*tt/2,(v+ac*tt)*tt,a+v],U(u));e=`s = v₀t + ½at² = ${v}×${tt} + ½×${ac}×${tt}²`}
+  else if(t==='buoy'){const B=rnd(1,5),W=B+rnd(1,8);a=B*100;u='cm³';q=`공기 중에서 용수철저울로 잰 무게가 ${W} N인 물체를 물속에 완전히 잠기게 하였더니 저울의 눈금이 ${W-B} N이 되었다. 이 물체의 부피는? (물의 밀도는 1 g/cm³, 질량 100 g의 무게는 1 N이다.)`;c=opts(a,[W*100,(W-B)*100,B*10,B*1000,a+100],U(u));e=`부력 ${B} N = 물 ${B*100} g의 무게 → 물체가 밀어낸 물의 부피 ${a} cm³`}
+  else if(t==='heat'){let m1,m2,T1,T2,T;do{m1=rnd(1,5)*100;m2=rnd(1,5)*100;T1=rnd(50,90);T2=rnd(10,30);T=(m1*T1+m2*T2)/(m1+m2)}while(!Number.isInteger(T)||m1===m2);a=T;u='°C';q=`${T1} °C의 물 ${m1} g과 ${T2} °C의 물 ${m2} g을 섞었다. 열평형을 이룬 물의 온도는? (열은 두 물 사이에서만 이동한다.)`;c=opts(a,[Math.round((T1+T2)/2),a+5,a-5,T1-T2,Math.round((m2*T1+m1*T2)/(m1+m2))],U(u));e=`${m1}×(${T1} − T) = ${m2}×(T − ${T2})`}
+  else{const k=rnd(1,2),p=['0.1','0.01','0.001'][k],m=rnd(-1,8);a=m-5*k;q=`연주 시차가 ${p}″이고 겉보기 등급이 ${m}등급인 별의 절대 등급은?`;c=[...new Set([a,m+5*k,m,m-5*(k+1),m+5*(k+1)].map(x=>`${x}등급`))].slice(0,5);a=`${a}등급`;e=`거리 ${10**(k+1)} pc = 10 pc의 ${10**k}배 → 밝기 1/${100**k} → 절대 등급은 겉보기보다 ${5*k}등급 작아요`;return {q,c,ans:a,e,h:1}}
+  return {q,c:c.slice(0,5),ans:`${a} ${u}`,e,h:1};
+}
 function genEng(g){
   const list=WORDS.slice(0,Math.min(WORDS.length,14+g*4)),w=pick(list),others=shuf(list.filter(x=>x!==w)).slice(0,3);
   if(Math.random()<.5)return {q:`"${w[0]}"의 뜻은?`,c:[w[1],...others.map(x=>x[1])],ans:w[1],e:`${w[0]} = ${w[1]}`};
@@ -849,7 +875,7 @@ function buildRest(s,k=5){
   const custom=shuf(S.custom.filter(x=>x.s===s)).slice(0,2).map(x=>({q:x.q,c:x.c,ans:x.c[x.a],e:x.e||''}));
   const f=(S.focus||{})[s]||'';
   let items=[...custom];
-  if(S.level==='hard'){S.qseen=S.qseen||{};const hn=(s==='math'||s==='sci')?Math.max(1,k-1):k,ky=r=>s+'|'+r[0],hr=shuf(hardRows(s,f)).sort((a,b)=>(S.qseen[ky(a)]||0)-(S.qseen[ky(b)]||0)).slice(0,Math.max(0,hn-custom.length));hr.forEach(r=>S.qseen[ky(r)]=(S.qseen[ky(r)]||0)+1);items.push(...hr.map(fromHard));if(items.length>=k)return shuf(items).slice(0,k).map(x=>({...x,c:shuf(x.c)}))}
+  if(S.level==='hard'){S.qseen=S.qseen||{};const HK=s==='math'?MATH_HK:s==='sci'?SCI_HK:null,hks=HK?hkinds(HK,f):[],hn=hks.length?Math.max(1,k-1):k,ky=r=>s+'|'+r[0],hr=shuf(hardRows(s,f)).sort((a,b)=>(S.qseen[ky(a)]||0)-(S.qseen[ky(b)]||0)).slice(0,Math.max(0,hn-custom.length));hr.forEach(r=>S.qseen[ky(r)]=(S.qseen[ky(r)]||0)+1);items.push(...hr.map(fromHard));while(hks.length&&items.length<k)items.push(s==='math'?genHardMath(hks):genHardSci(hks));if(items.length>=k)return shuf(items).slice(0,k).map(x=>({...x,c:shuf(x.c)}))}
   if(s==='math'){const k=f&&MATH_KINDS[f];const rows=shuf((f&&BANK.math[f]?BANK.math[f]:allRows('math')).map(fromBank));if(S.level!=='hard')items.push(...rows.slice(0,Math.max(0,2-custom.length)));while(items.length<5)items.push(genMath(S.grade,k))}
   else if(s==='sci'){const gk=f?(SCI_KINDS[f]||[]):Object.values(SCI_KINDS).flat(),rows=shuf((f&&BANK.sci[f]?BANK.sci[f]:allRows('sci')).map(fromBank)),ng=gk.length?2:0;
     if(S.level!=='hard')items.push(...rows.slice(0,Math.max(0,5-ng-items.length)));while(items.length<5)items.push(gk.length?genSci(gk):fromBank(pick(allRows('sci'))))}
@@ -1194,7 +1220,7 @@ function pSet(){
   return `<div class="card stack"><div><label class="f" for="sn">아이 이름</label><input id="sn" type="text" maxlength="12" value="${esc(S.name)}"></div>
    <div><label class="f" for="sg">학년 (수학·영어 난이도)</label><select id="sg">${[1,2,3,4,5,6,7,8,9].map(g=>`<option value="${g}" ${S.grade===g?'selected':''}>${gradeName(g)}</option>`).join('')}</select></div>
    <div><label class="f" for="sm">학습 모드</label><select id="sm"><option value="exam" ${S.mode==='exam'?'selected':''}>내신 대비 · 2학기 2회고사 범위 (역사 포함)</option><option value="gifted" ${S.mode!=='exam'?'selected':''}>영재고 대비 (국영수과)</option></select><select id="sx" style="margin-top:6px"><option value="top" ${S.exLv!=='std'?'selected':''}>내신 최고난도 · 보기 고르기·개수·자료 해석·어법 지문 위주</option><option value="std" ${S.exLv==='std'?'selected':''}>내신 기본 · 개념 확인</option></select><p class="small mute" style="margin:4px 0 0">모드를 바꾸면 집중 단원이 초기화돼요. 아래 난이도는 영재고 대비 모드에만 적용돼요.</p></div>
-   <div><label class="f" for="sl">난이도</label><select id="sl"><option value="hard" ${S.level==='hard'?'selected':''}>실력반 · 영재고 고난이도 (정답 20 XP, 4포인트)</option><option value="base" ${S.level!=='hard'?'selected':''}>기본 · 개념 다지기 (정답 10 XP, 2포인트)</option></select><p class="small mute" style="margin:4px 0 0">실력반: 수학·과학은 경시형 4문제 + 계산 1문제, 국어·영어는 지문 세트를 포함해 5문제 모두 고난도</p></div>
+   <div><label class="f" for="sl">난이도</label><select id="sl"><option value="hard" ${S.level==='hard'?'selected':''}>실력반 · 영재고 고난이도 (정답 20 XP, 4포인트)</option><option value="base" ${S.level!=='hard'?'selected':''}>기본 · 개념 다지기 (정답 10 XP, 2포인트)</option></select><p class="small mute" style="margin:4px 0 0">실력반: 4과목 모두 5문제 고난도 (수학·과학은 고난도 계산 문제 포함, 국어·영어는 지문 세트 포함)</p></div>
    <div><label class="f" for="tg">하루 순공 목표 (분, 0이면 없음)</label><input id="tg" type="number" min="0" max="720" step="10" value="${S.tmGoal||0}"></div>
    <div><label class="f">과목별 하루 목표 (문제 수, 한 판 = 5문제)</label><div class="grid2">${SK.map(s=>`<div><label class="small" for="g-${s}">${SUBJ[s].n}</label><input id="g-${s}" type="number" min="0" max="50" step="5" value="${S.goals[s]}"></div>`).join('')}</div></div>
    <div><label class="f">집중 단원 (비우면 전 단원에서 골고루)</label><div class="grid2">${SK.map(s=>`<div><label class="small" for="u-${s}">${SUBJ[s].n}</label><select id="u-${s}"><option value="">전체</option>${units(s).map(u=>`<option ${S.focus[s]===u?'selected':''}>${u}</option>`).join('')}</select></div>`).join('')}</div></div>
