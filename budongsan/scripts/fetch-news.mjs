@@ -1,12 +1,11 @@
 // 부동산 뉴스 수집 스크립트 (GitHub Actions에서 하루 2번 실행)
-// - 언론사·정부가 공식 제공하는 RSS에서 기사를 모아 주제별로 나눠 data/news.json 으로 저장합니다.
+// - 언론사가 공식 제공하는 RSS에서 기사를 모아 주제별로 나눠 data/news.json 으로 저장합니다.
 //   (원문 주소가 그대로 들어 있어 휴대폰에서 바로 열립니다)
 // - 저장소 Secret에 ANTHROPIC_API_KEY 가 있으면 Claude로 주제별 요약도 만듭니다(선택).
 import { writeFile, readFile, mkdir } from 'node:fs/promises';
 
 // 기사 출처 (주소가 바뀌어 실패하면 Actions 로그에 표시되고 나머지로 계속합니다)
 const FEEDS = [
-  { name: '정책브리핑(국토부)', url: 'https://www.korea.kr/rss/dept_molit.xml', all: true },
   { name: '한국경제',   url: 'https://www.hankyung.com/feed/realestate', all: true },
   { name: '매일경제',   url: 'https://www.mk.co.kr/rss/50300009/', all: true },
   { name: '조선비즈',   url: 'https://biz.chosun.com/arc/outboundfeeds/rss/category/real_estate/?outputType=xml', all: true },
@@ -57,7 +56,7 @@ async function fetchFeed(f) {
     return { title, source: f.name, url: pickLink(x), date: pickDate(x), _d: desc };
   }).filter(a => a.title && /^https?:/.test(a.url) && !SPAM.test(a.title)
     && (!a.date || new Date(a.date) > cutoff)
-    && (f.all || REAL.test(a.title + ' ' + a._d)));
+    && (f.all || REAL.test(a.title)));
 }
 
 async function summarize(topic, items) {
