@@ -4,7 +4,7 @@
 import { writeFile, readFile, mkdir } from 'node:fs/promises';
 
 const TOPICS = [
-  { id: 'core',    name: '오늘의 핵심',   q: '부동산 시장' },
+  { id: 'core',    name: '오늘의 핵심',   q: '집값 OR 아파트값 OR 주택시장 OR 부동산대책' },
   { id: 'seoul',   name: '서울 아파트',   q: '서울 아파트 매매 가격' },
   { id: 'apply',   name: '청약·분양',     q: '아파트 청약 분양' },
   { id: 'loan',    name: '대출·금리',     q: '주택담보대출 금리 DSR' },
@@ -16,6 +16,8 @@ const TOPICS = [
 ];
 const PER_TOPIC = 12;
 const MAX_AGE_DAYS = 4;
+// 홍보·광고성 기사 거르기 (제목에 이런 말이 있으면 뺌)
+const SPAM = /고객만족|신뢰도|브랜드\s*대상|대상\s*수상|수상|시상|어워드|인증\s*획득|컨설팅|공인중개사사무소|부동산중개|솔로몬부동산|홍보관|모델하우스\s*오픈|선착순|특별\s*분양|잔여\s*세대|줍줍\s*안내|\[광고\]|\[AD\]|PR\b/i;
 const MODEL = process.env.CLAUDE_MODEL || 'claude-haiku-5-5';
 
 const decode = s => String(s || '')
@@ -40,7 +42,7 @@ async function fetchTopic(t) {
   const cutoff = Date.now() - MAX_AGE_DAYS * 864e5;
   const seen = new Set();
   return items
-    .filter(a => a.title && a.url && (!a.date || new Date(a.date) > cutoff))
+    .filter(a => a.title && a.url && !SPAM.test(a.title) && (!a.date || new Date(a.date) > cutoff))
     .filter(a => { const k = a.title.replace(/\s|[^\p{L}\p{N}]/gu, '').slice(0, 18); if (seen.has(k)) return false; seen.add(k); return true; })
     .sort((a, b) => (b.date || '').localeCompare(a.date || ''))
     .slice(0, PER_TOPIC);
