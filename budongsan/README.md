@@ -1,7 +1,7 @@
 # 부동산 브리핑
 
 주제별 최신 부동산 뉴스를 모아 보는 홈 화면 설치형 웹앱입니다.
-GitHub Actions가 하루 두 번(한국시간 오전 6:40, 오후 5:40) Google 뉴스에서 기사를 모아 `data/news.json`에 저장하고, 앱은 그 파일을 보여 줍니다.
+GitHub Actions가 하루 두 번(한국시간 오전 6:40, 오후 5:40) 언론사·정책브리핑 공식 RSS에서 기사를 모아 주제별로 나눠 `data/news.json`에 저장하고, 앱은 그 파일을 보여 줍니다.
 
 주제: 오늘의 핵심 · 서울 아파트 · 청약·분양 · 대출·금리 · 정책·규제 · 세금 · 전세·월세 · 재건축·재개발 · 세종·지방
 
@@ -24,5 +24,6 @@ Anthropic API 키가 있으면 주제마다 "전체 흐름 한 줄 + 핵심 3가
 
 ## 바꾸고 싶을 때
 
-- 주제·검색어: `budongsan/scripts/fetch-news.mjs` 맨 위의 `TOPICS`
+- 기사 출처: `budongsan/scripts/fetch-news.mjs` 맨 위의 `FEEDS`
+- 주제 분류 키워드: 같은 파일의 `TOPICS`
 - 수집 시각: 저장소 맨 위 `.github/workflows/budongsan-news.yml`의 `cron` (UTC 기준, 한국시간 −9시간)
