@@ -1,5 +1,636 @@
 {
- "updated": "",
+ "updated": "2026-12-21T09:26:35.290Z",
  "ai": false,
- "topics": []
+ "topics": [
+  {
+   "id": "core",
+   "name": "오늘의 핵심",
+   "headline": "",
+   "takeaways": [],
+   "items": [
+    {
+     "title": "자영업자 대출 연체액 45% 급증…상가 공실 확대에 부동산업 부실 심화",
+     "source": "폴리뉴스 Polinews",
+     "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE9YRVIzS28wUTVyZFFSb3NmZ0V2MVNTRWw2MXpCZHZTaldfOERqYXNzcF9KLTF0VFFJT0luQ2dnTjcxdTJDY05jUVVjOEVZWEhnY0FaSFZmUENwTVEwNTZ5TUM4Y3pHbzNDTDVWQkJR?oc=5",
+     "date": "2026-12-21T09:03:18.000Z"
+    },
+    {
+     "title": "포항 솔로몬부동산, ‘2026 대한민국 고객만족 신뢰도 대상’… 상가 전문 중개와 지역 부동산 컨설팅으로 신뢰 구축",
+     "source": "CCBS뉴스",
+     "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE1GTVRvMkd1VjNnWFEyWDR4RHJEeFBFNi10cDR4WWhFTGdEazIzcFdpaFRqem1BNjNjc19nT1JVc2Y2dlFXeWF4R3c0RGY0Znc?oc=5",
+     "date": "2026-12-21T08:08:21.000Z"
+    },
+    {
+     "title": "\"거래 줄고 운영비는 늘고\"…전남광주 공인중개업계 ‘한숨’",
+     "source": "남도일보",
+     "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE5NRHUyUGRieXVqVVlnRTJUZGhfcEc0VDUtVXFRSlBwLTc5b0dmVWlfYzlIc3JkX1VfNVJlVlpNTTlwWmlPSXN6SWhpRWxfWWdaMWJ1MXpTd0NKME9tdmV0Y21qQV9QWC1JQzRPYtIBcEFVX3lxTE5HQ3QzRjJ0dzJGbGtGOU9lQUJHVWV4MUlTU052X2lrcjdGZ05xSU5qclRFc3JuUHNVUy1VQW81LW1yTnV5N2todldwLWR1dTNOXzJoeFdrLXFCSHYxRmFiVEozS213aGxxSjFCWHJDbTU?oc=5",
+     "date": "2026-12-21T07:56:00.000Z"
+    },
+    {
+     "title": "[기획] 강남은 내려도 외곽은 버틴다…부동산 시장 양극화 심화",
+     "source": "매일일보",
+     "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTFBGWnZ1cHJmQWVXNnFRank5WlZleU9jZ0tlRXNSRC1JSmt5azZjS0dQT3Vxek51eHV2R2pQWHZ2d3hKb09ZT2FBR3g5V2JWMld2VmZlNjN0WmhPanprUmd5OHFZZ20?oc=5",
+     "date": "2026-12-21T07:00:57.000Z"
+    },
+    {
+     "title": "호남권반도체산단, 토지거래허가구역 '94% 축소'…침체 부동산시장 반전 주목",
+     "source": "CWN",
+     "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE1VcjRhdGJRbnhNcGFfYTFvOFlYQTZ2MEtDSXN0UmphN21lVU9RcWRTdlg4ZzNITmxUVTExVmVmQm5KLVZwczZaMnUwMGRmUUlReDN4TS1UbTlIZjN1TFA5enV3?oc=5",
+     "date": "2026-12-21T06:57:54.000Z"
+    },
+    {
+     "title": "토허구역 연장에 부동산 시장 ‘한파’ 세진다",
+     "source": "매일일보",
+     "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTFBZWGJaemlveFBiRGE4MDVIdlJpODBHRHVmUWRETHZOMXZBYmI2T0I2ZEJlWG5WMzhVWnU1OUphRHNDeG94dXVXSmhtdmxyNDR6RTRLUmtXZHd2djJTaWk2NjhMeEY?oc=5",
+     "date": "2026-12-21T06:42:16.000Z"
+    },
+    {
+     "title": "호남권반도체산단 토허제 94% 축소…부동산거래 숨통 트이나",
+     "source": "연합뉴스",
+     "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE90bmZHYmxJTGZCdlVkbUNnYUJSd2dxRkp6UGUtcWE0TUgzX3BnUmhWUUx2RDc4Yk5TemJWb1hiUjdzaGQ0TURIM2ZBRXl1ZDJqZTRzZzdZdEhybFnSAWBBVV95cUxOcElHU1ZQLVFIQUI3b0txdXIzZFFxSnBycFlPUEswX3V2d3AyNTJKT3E4TjVGdXRGNVBsNGlDUmNUMXJoMl9Xd3NDT2dpQ19LT0c0RnZBX1hZS1ZHenE2SV8?oc=5",
+     "date": "2026-12-21T06:35:27.000Z"
+    },
+    {
+     "title": "집값보다 무서운 거래절벽…전문가 “은퇴자 ‘신종 하우스푸어’ 확산”",
+     "source": "문화일보",
+     "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE55LTVrS0d2VGY0dHhZN1JYVldJY2llYktCajFOanBPdFdnTjgzM3oyUDlsbUF0OEIxT0tLeGpzTWZvYVc2V3JBSWFvdGtFMTAz?oc=5",
+     "date": "2026-12-21T05:45:18.000Z"
+    },
+    {
+     "title": "‘6월 30일’ 토허제 해제일에 베팅하지 말라, 내년 상반기 봐야 할 숫자는",
+     "source": "비즈한국",
+     "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTFBuNUNOTnRGUU8zRE1SWmpZTVVza25LYURqZUN2WjdrREpTV0lDOGNPeFpralFtY0YxOGwxQjV1b2NDVDBpY1NRSVg4Z1V0N2FvSkZxZWlybmlwQ092ZjJwaW1fVGdVYk81c0pOWDRVVnZSUVpiQXBfVkNTTHlLUms?oc=5",
+     "date": "2026-12-21T03:24:35.000Z"
+    },
+    {
+     "title": "부동산 시장을 형성하는 세 가지 핵심 요소.",
+     "source": "Vietnam.vn",
+     "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTE1ieHVhVWduRGNaNUlVTHdwMV9ucnJucWlCM08tcm5PNFB6TG5PcENidVZQVlhsZWZlMDFFYWUtY1ZKa3F1c1JDM1M0LVVxa0FOT1UwNVFJVWZNSWdDcGxmT0wydGE3TG92YTVmd3Q2UU5aUXhDTTBiSHpNTQ?oc=5",
+     "date": "2026-12-21T02:18:22.000Z"
+    },
+    {
+     "title": "“대학 이론에 빌딩 실무 입힌다”… 세종대 산업대학원 부동산AI융합학과, 빌딩로드부동산중개㈜와 맞손",
+     "source": "스마트경제",
+     "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE92MUYzemRVVnNLazdkVGxIdjkwanlTUDQ1VmtlZVg0ZC1EV01oakxoNnlHVHN5Vm9QNG5hSVVDbU9jc1ctMVdsYUdlOVowbmloakJpRFBfb2RWazYxdmE0MDhuU2E3LUptR2loZkxtV1k?oc=5",
+     "date": "2026-12-21T02:08:39.000Z"
+    },
+    {
+     "title": "2027년 부동산 시장을 바꿀 3가지 정책",
+     "source": "Vietnam.vn",
+     "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxPWVNoOGtqejdMZTJMOGx0R2dGcDV5cEkwNTZGOHBBRkVWSW1zWk9naHVfNjhabXlEMzJTUzN6elBlLUxqOUNuaXd3Si1hOWdCSk9iRHpuTGhJYm50aGlSSGVTVFNJQkRWenRjemhSNjlmWVJUMEhmeXAyb0U3ZHZBSkcyVjdXQzQ?oc=5",
+     "date": "2026-12-21T02:00:55.000Z"
+    }
+   ]
+  },
+  {
+   "id": "seoul",
+   "name": "서울 아파트",
+   "headline": "",
+   "takeaways": [],
+   "items": [
+    {
+     "title": "GTX-D 강동 정차역 유치전...천호·고덕·둔촌 집값 지형 바뀌나",
+     "source": "www.ppss.kr",
+     "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE9SdGc0ci1fU3FGajZEM2s1ZXBmQVZmVlA3RGVPTExwb0VZa2dlNk9SRkxNYVJLTDd5YzBCNWg3anYzMkFGWWJ3YlY2eGgyWVdBUU9BR19sU1hpM01VanBLTkNPNEY?oc=5",
+     "date": "2026-12-21T08:53:49.000Z"
+    },
+    {
+     "title": "매매보다 더 앞지른 수도권 전월세, 규제 넘어 정교한 임대차 대책 서둘러야",
+     "source": "산경일보",
+     "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE9sVDNPLTJFV2JtdWhJWlA5enFwcGl0bXQxeTNFTWRTUXlweWNpN1k4UGY0bnoxOGxxZlVpTTZCMXhfMHlyVVU2MGhlUFRhSXZpXzNUS1RlRkNLUkd6M2pXU2RMQ3dJQnRZVEhyNFNZQTg?oc=5",
+     "date": "2026-12-21T07:58:40.000Z"
+    },
+    {
+     "title": "[집중취재] 토허제 6개월 연장…시행 1년여, 집값 안정 효과는",
+     "source": "매일경제TV",
+     "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE1sRVFuVDNvZDhobDljVjg2YmU0dVc1S2NtVTV4YUZCbU5xRFBORFlpc0YzODdIYWhyWjlWaUdiMFdRaEdMVWJmeXRqaER5LTlHTDVWc29zS1lrM0pIQml3dldKNlNZa1Bu?oc=5",
+     "date": "2026-12-21T07:48:00.000Z"
+    },
+    {
+     "title": "서울 아파트값, 공공·민간 통계 모두 하락…KB 97주 만에 상승 멈춰",
+     "source": "뉴스토피아",
+     "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE1obURQb29ueHowY21NMFA4ZWRYTDV3bTRaRXBSSjY2Q1ZUU2RfUzhyWHMyTVl5cGhXX1RLNzcxY291WTJBcU9DNUpqV3lDb0dteUp6cWVlSXpZS3c4X081aENyUXV2NVc0bXdCMQ?oc=5",
+     "date": "2026-12-21T07:40:29.000Z"
+    },
+    {
+     "title": "서울 아파트값 97주 만에 하락 전환, 공공·민간 통계 동시에 마이너스 📉",
+     "source": "뉴닉",
+     "url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE1KZ2JRcGI4UUpNSFFpVWprY2VEMldZYlZmb2tnR0daMkFXUWdOZmowcVhkQzhVTlpMQ0hOem12ZjNVUHYxc3oyX0JEaGlJMGJFOE9V?oc=5",
+     "date": "2026-12-21T07:30:49.000Z"
+    },
+    {
+     "title": "[내 집 마련의 대가-上] 같은 날 같은 값에 거래된 아파트···5년 뒤 3억 벌어졌다",
+     "source": "시사저널e",
+     "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE11Y0gyWkFTWkNqUVF2ZVY5eF9TbVhKd0NzMUxsaldvSGlLVllTeHkwZzNMTXNDNlRFN1JWM0Z1UDZqRmdHdTJwVGpCdkI3MUtkcmk5YlVRSEgxZnVrUG9SN3FSTWdxamNocll2Wk1iY2dVd9IBdkFVX3lxTE9DY0dqNWNiWHltaUlwMkx0Q2RoSlZzb2dnbDljWWU2YjkxVGRQVTA5Zjg0YmxWdjNXaWYxbG5JNWtDODVaUmtQaHcxRlZxU1NUWVJsS2VJcjBZcXJOY0FIVGcyM0Y5WHZ2aVFFUzZBTEpqdl9OaXc?oc=5",
+     "date": "2026-12-21T07:14:15.000Z"
+    },
+    {
+     "title": "“전셋집 구하기 힘들어요”...집값은 꺾였는데 전세 97주째 상승",
+     "source": "매일경제",
+     "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTFBWOUIwZUFabXlZT21pZHRvaGJSTjN4bHU5emZhM3JtU3pRTlZMOHFiZENkM2x6c0pYSzNTeDF6aGFPU0doNXAtMElWZXhvaHVCcmd1QThR?oc=5",
+     "date": "2026-12-21T07:03:42.000Z"
+    },
+    {
+     "title": "[기획] 강남은 내려도 외곽은 버틴다…부동산 시장 양극화 심화",
+     "source": "매일일보",
+     "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTFBGWnZ1cHJmQWVXNnFRank5WlZleU9jZ0tlRXNSRC1JSmt5azZjS0dQT3Vxek51eHV2R2pQWHZ2d3hKb09ZT2FBR3g5V2JWMld2VmZlNjN0WmhPanprUmd5OHFZZ20?oc=5",
+     "date": "2026-12-21T07:00:57.000Z"
+    },
+    {
+     "title": "집값 내려도 못 푸는 토허제⋯출구전략은 있나",
+     "source": "이투데이",
+     "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTFBicVRuOXVDck5aT0RkRWFpNndOVnZMU1Utc3VkZFA3YkJsdWFBeVpPZGxZeXRVSnRhemViYkdmSy1Xd1loMWl5eUF3TnZvQjV2TF9IVQ?oc=5",
+     "date": "2026-12-21T06:52:00.000Z"
+    },
+    {
+     "title": "토허구역 연장에 부동산 시장 ‘한파’ 세진다",
+     "source": "매일일보",
+     "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTFBZWGJaemlveFBiRGE4MDVIdlJpODBHRHVmUWRETHZOMXZBYmI2T0I2ZEJlWG5WMzhVWnU1OUphRHNDeG94dXVXSmhtdmxyNDR6RTRLUmtXZHd2djJTaWk2NjhMeEY?oc=5",
+     "date": "2026-12-21T06:42:16.000Z"
+    },
+    {
+     "title": "1월 입주 반토막은 착시…평택은 넘치고 서울은 마른다",
+     "source": "센트럴경제",
+     "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE1HbFE0bl9NOTBWVl9MTi1BY0NvR1dUS3FZNzVwbjY5U29BTFpaRndnQXQxUnM5VkZIc0VfaVpvTTdZNE54T3FkZFN4LTdKVHctenJaUEV3M2d5eDBSTmJPVTFncFkxd9IBakFVX3lxTE1pZFJTS0ZKeUdNNGNjNWtPVkJMRzZWbnpkRF9nLUVVSHBaMERHMXNwUEoxeVBaRXN2UjRXb21aRzkxTFBDUEJ4RXlPbHNOZERxbFBuVTVwaWdRV3VKUHR1VFhLU21KN1hUQ2c?oc=5",
+     "date": "2026-12-21T06:38:59.000Z"
+    },
+    {
+     "title": "경기 동부권으로 이동한 수요…구리·하남·남양주 아파트값 상승",
+     "source": "뷰어스",
+     "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE1Hei1UN2djQzg0T1h5cFVhSXdxX3Nma3RjZWNPVFRobll1Zk5iVElwRVFWX21seFpQeW9GME9NeE1weVBCdGl0SVRzYm9rRHJGR0dCMGxSNXk?oc=5",
+     "date": "2026-12-21T06:13:05.000Z"
+    }
+   ]
+  },
+  {
+   "id": "apply",
+   "name": "청약·분양",
+   "headline": "",
+   "takeaways": [],
+   "items": [
+    {
+     "title": "넥스트그라운드 ‘집품’, 올해 분양 단지 평균 조회수 전년 대비 147.7% 증가",
+     "source": "beSUCCESS",
+     "url": "https://news.google.com/rss/articles/CBMiRkFVX3lxTE9ERGhMNFRpdzlhMmM1LW5td2hNdWpRdGloMVhXQVRpUzd5OU1Ra0szYjNPRF81TlpIbjNsWERIdV9PTEd6ZlE?oc=5",
+     "date": "2026-12-21T09:11:36.000Z"
+    },
+    {
+     "title": "부산 대신동 7년 만에 신규 분양…‘대신 해모로 클래시움’ 21일 청약",
+     "source": "뷰어스",
+     "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE8wWWxjZi1OMUVMRjU2SGJVRmJtbTkwTmoyZEdTV0hNMWJMWVROWnM2ZHhVRC1NY25UaVRLc1c2M0NRSHBjVEYwTDNjZ2w2YUE1bmFoZnRLRDk?oc=5",
+     "date": "2026-12-21T05:22:28.000Z"
+    },
+    {
+     "title": "[위클리오늘] 사천선인지구 한림풀에버 청약 참패",
+     "source": "위클리오늘",
+     "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTFBnXzBtYmlQUlB1aWJpeDRkNmVYemZLTkowN0RzVTVRbnBpVUxlWWZFTG1RM3R5Sndvazdwb0RnUGx2a3owZXRhOEdfWUg3bkZXeU52bmxKZW1XTFgwbzR0LTlPb2ZCdzRscHhTdWhVbw?oc=5",
+     "date": "2026-12-21T05:18:57.000Z"
+    },
+    {
+     "title": "[양호연의 에구머니] “당첨돼도 부담”…청약통장, 미래 위한 저축일까 묶인 돈일까",
+     "source": "www.dt.co.kr",
+     "url": "https://news.google.com/rss/articles/CBMiTkFVX3lxTE9SMzVFX3N1aXJid2R2N1BfOHRWWTRndlVnUFFHTElIZE9KMFBIRlFqclJtbmZUUXZuS2FrZ0ZFeGR3ZG9XYm9GRjJoV3lUdw?oc=5",
+     "date": "2026-12-21T02:16:53.000Z"
+    },
+    {
+     "title": "한신공영, 남한산성입구역 한신더휴 아르크엘 청약 시작",
+     "source": "뉴스락",
+     "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE00ckhZaUtPbTNXU1lwZC16ZXFxYmVkVXJqUERfaDlzczJIVzQxaUJuejV0N2tNTFh4a1cxeld6ZWdNNlhIbWpqQjVBVzI1X1NfdEVEMVBnODRwaVd2UnlMR2V0SDRSYWxqeXpycg?oc=5",
+     "date": "2026-12-21T01:35:25.000Z"
+    },
+    {
+     "title": "초기자금 부담 낮춘 'e편한세상 센텀 리버루체’ 21일 특공 청약",
+     "source": "이데일리",
+     "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxPU1BZREp1MDB6cmN3Tk01OEJzN3RyQkpaQnB4ZDVvV3MtUjlBUWtHa3VEdlU5MmVVOWVmSnc5TG9OcnFyakVyUjVxN1Q5c3lSbFpIbGNfZXRXclIwX1hJT2ZZNVlaTDV1YzVJNnM2bWlLOGJtaWI3eU9fcEhPVlN2dw?oc=5",
+     "date": "2026-12-21T01:26:08.000Z"
+    },
+    {
+     "title": "강남3구 5% vs 강북 54%…내년 서울 아파트 분양 지도 바뀐다",
+     "source": "내외뉴스통신",
+     "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE53WEd4UnJXV0hJTVVRTDBYcGl6ZXVSUWNkRk4zMDRQM3IwX1l1SkdhQ0NFOUdHWnZCdDlSVW5UeWx0cW1jeExhUDlzRjdMOFFjdGh4VUdkeEdHTUo5S3NLZXQwd0pQZUxLUjBzeNIBcEFVX3lxTE1DUk1GWVJKZjRYcUtZRmZCbmY4bTNoMEFuN0w5bDZ5Vk5Jbl9iYmJxTVBDU1FkNmYtYmQ0b0FKWkU2Wk95XzhkOFV6UU93ZENZS0hvRlBrSEtMWExmdTV3SVdUSUlFakRhMVVDaHdZMno?oc=5",
+     "date": "2026-12-21T01:03:28.000Z"
+    },
+    {
+     "title": "‘금수저 당첨’ 논란 공공분양…재산기준 개정 목소리",
+     "source": "JTBC",
+     "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE5RcEtlNlNzX0V4VWllM1M5aS1EenpxLXA2N3V5a09XSmN2VU1id0t5T2xyV0dYNzFWNkJRZ25sSV9kMTZSLWJQTmN5V28zVTFvdlRNSg?oc=5",
+     "date": "2026-12-21T00:38:45.000Z"
+    },
+    {
+     "title": "지역 첫 브랜드 아파트 잇단 공급…지방 주택시장서 시세 주도",
+     "source": "지피코리아",
+     "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTFBRdkg2ZEVCZjVsTE9pU0JsTDF4b3h6R1U5a1pVQjR0ZGtSRTN0RWhIZlBqdUo3NFFNd3g1MXBLRE91cGswZFJ0c1p0MmdTYzFJTnZDYjB6MV94U09XZW9vZmoyMm9JTElCMFHSAW5BVV95cUxPdXA2ZjlwdTJJc0JDWlhDa0VjWURlUno0QnU4Tno5TEZqVE4yQ0dteFQtSGRwRzAtQ09jeDNVRWt0Z3BKZHpUVDE0MHdiSWgzZHRvQlU3ODd6TEYxUmtRNDQ4OVpma01WczEwYVpaQQ?oc=5",
+     "date": "2026-12-21T00:22:58.000Z"
+    },
+    {
+     "title": "내년 노원·동대문 일반분양 강남 3구의 6배",
+     "source": "서울동북신문",
+     "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE1tdmZSaC0yTmFGTXBJN0hCWWZJUjJ0TkFvWFdaSTZQUnBvcU5raXViMTJVZUcxNjZ2djVtLUFxbUhObF9yMDNEb096MlR6N1B0aHlybG5INGVVSWxOVHBpYlRUR0Y4ODFKbTFnZw?oc=5",
+     "date": "2026-12-21T00:11:44.000Z"
+    },
+    {
+     "title": "신축 아파트 특별공급…'e편한세상 센텀 리버루체' 분양가는?",
+     "source": "위키트리",
+     "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE5LbHc1ei10QU9UMURqZl9lalJZc2l4YkpkNnd6WXpFX0FOekxPajMtQVJnNk5NY2ZmUjlUR1NyVU9kTjczZG5fVHJtUzFrUFhVczlfNjVn?oc=5",
+     "date": "2026-12-20T23:52:00.000Z"
+    },
+    {
+     "title": "[오늘의 청약 일정] ‘시흥 은계 에피트’ 1순위 청약 등",
+     "source": "이투데이",
+     "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE1SSUJGS3JPR01LM3NSRjA3WE9nNWhaOGo1QmlBN1Z1dGRZc1V1WjRmQjZaa0VxYjYxR0o0SktCODE5dnY3Q3RzVW9LTlZERFA5R3JYcw?oc=5",
+     "date": "2026-12-20T21:00:00.000Z"
+    }
+   ]
+  },
+  {
+   "id": "loan",
+   "name": "대출·금리",
+   "headline": "",
+   "takeaways": [],
+   "items": [
+    {
+     "title": "내년 고위험 주담대 자본 부담 확대…은행권 대출 공급 기준 세분화",
+     "source": "파이낸셜투데이",
+     "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTFA1SWJTaC1heW5ZZDRnb21aZk11TW9EdkVVUDViMEZZaFlCVmVLeUxyZzZCWGVha18tcE1GQ2dfV3Bzd1VTRGpDQ3htX193Uy1zT2xxTlFoMnVfTVNkZEZDc0xRT1R0UXg3QXfSAW5BVV95cUxOWUJaYjhick5qRF9LNTdhVGp5aHFNUDdraGJBd29LS2hOZGp4RmtwRmhtZWdUdWY4T1ZBV01aYVVuNW5rTWN5YVBoMnlTczlzU2hPZEhucFFhc3ZaemlJSHJPOHZ3aG9nQ3c0RGd5QQ?oc=5",
+     "date": "2026-12-21T06:29:56.000Z"
+    },
+    {
+     "title": "주담대 금리 연 4.98%까지…5년 고정 끝난 가계 이자 부담 커진다",
+     "source": "CCBS뉴스",
+     "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTFBoenVDb0RvTEVaY09kMC1aRGNycDNnM1lsYzZpQkpleUlTM1M1clNSVWlMYkh4TWE4ME01LVFKdi1ZbFpDaUJBZ1BkbG5aY1E?oc=5",
+     "date": "2026-12-21T00:07:13.000Z"
+    },
+    {
+     "title": "금리 인상의 두 얼굴…거래 급감 뒤 공급 우려",
+     "source": "한경매거진",
+     "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE9JNHBYTk9SbDZna25hak5rZUp6dVFBLXp6UVZGWElsczZ2Z2lYUEtKX2Z3MFpZdUtjeUVIdi0zSHlkSmFoTWk4bXBSRWE3OFlSelNrSjB6YWNWWXowVk5vYzhOcTFRSEFh?oc=5",
+     "date": "2026-12-20T21:00:00.000Z"
+    },
+    {
+     "title": "[목멱칼럼]대출을 묶었더니 이자가 뛰었다",
+     "source": "이데일리",
+     "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxNRUtHWUtNYjBxbUFpazdDSkdMXzFDN0tOZWRfXzVIZWpWWVVsR254c1lzdEtka0JKQmxHQ0V6SWhsQW5ZdWNlQlR4cTI3N2gzc3lPWkdsMEZHdUFXMUR6Tmt0djBvdW9oeGRsVkdtaHBmVmRiWUIxWWUtRDU0M2pSZw?oc=5",
+     "date": "2026-12-20T20:00:03.000Z"
+    },
+    {
+     "title": "코픽스 3.6%·주담대 상단 6% 돌파…\"내년 봄 이자 충격 온다\"",
+     "source": "뉴시스",
+     "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE9QS2JnR2dFQnpBQ3N0Sk95ZHVyUW5rRDhTTkZuc2JpTGEyQ1lheWVTa0l5N1dBOEk2MlBpM0xRM3llcnQ4ckVfclRucGJTLWN6V3RyMnRJSHVkcmhiZjRHc9IBeEFVX3lxTE1YNkNLSGs4QUVYWG5uV2hHdnRNU2ljc3dOYXpuenZnV2lQZVlBNGdOQTlDSlhGbDBiTzNuTzNGcVgzbG5oLXpzcUZnaHl2bVI0TnpETnVrZER3bzl0Wkd1MVdpd3R1XzY1R2hxTjlrYkxWTjdxV2ZqbQ?oc=5",
+     "date": "2026-12-20T13:26:00.000Z"
+    },
+    {
+     "title": "연초 가계대출 공급 여유 생기나…은행별 한도•고위험 규제가 변수",
+     "source": "브릿지경제",
+     "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE96RmdOUVpGd3BwYmFYM21XMENBTUFHZUZZczVLaEVoeGw3cWJrZTNOaUFkUUVVTXdnMXR6WWFSY01sV2NwTHJGbGhMVDJKTV8yNko3eEZNRUpTUQ?oc=5",
+     "date": "2026-12-20T01:57:00.000Z"
+    },
+    {
+     "title": "′1월 되면 싸질 줄 알았는데′…새해 대출 창구 열려도 은행이 금리 못 내리는 3가지 이유",
+     "source": "메가경제",
+     "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE1mVVlKeTlqZkV2dzJpQ2dkblZzaDVkNl8zbWc4bE9sejR1RzJSZGsteERzd2diWmt4MjFjbVh4eXNQdlp5SEZSclNWVGxFNjFrYTkyTVBnLVhWVDZTVTJwNjZmVmp4b1NtdjI2eUpWUWs0Z9IBckFVX3lxTE1mVVlKeTlqZkV2dzJpQ2dkblZzaDVkNl8zbWc4bE9sejR1RzJSZGsteERzd2diWmt4MjFjbVh4eXNQdlp5SEZSclNWVGxFNjFrYTkyTVBnLVhWVDZTVTJwNjZmVmp4b1NtdjI2eUpWUWs0Zw?oc=5",
+     "date": "2026-12-19T23:42:49.000Z"
+    }
+   ]
+  },
+  {
+   "id": "policy",
+   "name": "정책·규제",
+   "headline": "",
+   "takeaways": [],
+   "items": [
+    {
+     "title": "열흘 뒤엔 9.3조 전세대출 조인다… 서울 전월세 10% 뛰는데 정책 엇박자",
+     "source": "파이낸셜뉴스",
+     "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE04TWJ1M29sbGF1M2JkdjMtek9uN3pYTmJqTS1yXzU1Xy1Xd3JBcTlxR1NYTjhkdGZoS3JkNVpzMkY5eUp0V3lTRTI0LXhRZTlLSjNmTFZxMXVUUQ?oc=5",
+     "date": "2026-12-21T07:46:33.000Z"
+    },
+    {
+     "title": "집값 내려도 못 푸는 토허제⋯출구전략은 있나",
+     "source": "이투데이",
+     "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTFBicVRuOXVDck5aT0RkRWFpNndOVnZMU1Utc3VkZFA3YkJsdWFBeVpPZGxZeXRVSnRhemViYkdmSy1Xd1loMWl5eUF3TnZvQjV2TF9IVQ?oc=5",
+     "date": "2026-12-21T06:52:00.000Z"
+    },
+    {
+     "title": "토허구역 연장에 부동산 시장 ‘한파’ 세진다",
+     "source": "매일일보",
+     "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTFBZWGJaemlveFBiRGE4MDVIdlJpODBHRHVmUWRETHZOMXZBYmI2T0I2ZEJlWG5WMzhVWnU1OUphRHNDeG94dXVXSmhtdmxyNDR6RTRLUmtXZHd2djJTaWk2NjhMeEY?oc=5",
+     "date": "2026-12-21T06:42:16.000Z"
+    },
+    {
+     "title": "호남권반도체산단 토허제 94% 축소…부동산거래 숨통 트이나",
+     "source": "연합뉴스",
+     "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE90bmZHYmxJTGZCdlVkbUNnYUJSd2dxRkp6UGUtcWE0TUgzX3BnUmhWUUx2RDc4Yk5TemJWb1hiUjdzaGQ0TURIM2ZBRXl1ZDJqZTRzZzdZdEhybFnSAWBBVV95cUxOcElHU1ZQLVFIQUI3b0txdXIzZFFxSnBycFlPUEswX3V2d3AyNTJKT3E4TjVGdXRGNVBsNGlDUmNUMXJoMl9Xd3NDT2dpQ19LT0c0RnZBX1hZS1ZHenE2SV8?oc=5",
+     "date": "2026-12-21T06:35:27.000Z"
+    },
+    {
+     "title": "수도권 토허구역 6개월 연장…'임대차 시장 불안' 요소 지속",
+     "source": "신아일보",
+     "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTFBrV0gtUXRmZ0g3RGRVYl83M3VHdmx2dElvdUE3eGJOSkxLMjhXZ1lzYTBuejVrMDdtUEw3QzhxNDYxdWJCSlVMTHA5X3FIekdoUExwSFFYdk5KZnFmTi1BU1V4NWdXRXY3Yms4bjA1OFA?oc=5",
+     "date": "2026-12-21T04:05:00.000Z"
+    },
+    {
+     "title": "서울·경기 12곳 토지거래허가구역 2027년 6월까지 연장…집값 조정에도 전월세 불안 지속",
+     "source": "CCBS뉴스",
+     "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE5xTV9HMklmdU9FRlVnckdyZ2Rnbzk4LVZUX1k4N0lqRzVFZFZiS1RJVDNGNUdxR01hc0tMRWh4VVRPdWtOd1dsZEdYdElYa2s?oc=5",
+     "date": "2026-12-21T01:22:27.000Z"
+    },
+    {
+     "title": "\"지금이 집값 바닥 신호 줄까봐\" 토허제 재연장 이유",
+     "source": "YTN",
+     "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE5UVEw4TnU1dndXRmF3RHVnNnRlYVZuVVE3ekh0NklpVFNXdTdYblA1NE5LaVNhbHFtUmV6V3ZfUmRhcnE4SjFvQVZ3Y2lGanc2dmNReE5XdE9MeDdGdmc?oc=5",
+     "date": "2026-12-21T00:52:00.000Z"
+    },
+    {
+     "title": "정부, 서울 집값 하락에도 토허제 연장...규제 빗장 6개월 더",
+     "source": "뉴스후플러스",
+     "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE9vMXoxdG9OUEZMdjd6Z04tZVlWemhOaW9sVDBtM1ZDbGVQZU5uclJqcXZQV1MzalZQZGZ5NU80UF8wRDVEdjhNMGUtVzhFNWNtWmoxdlNHeGpZalAxNmJHVnY4SnNTSmJhdUZ0T3Nn?oc=5",
+     "date": "2026-12-20T22:30:00.000Z"
+    },
+    {
+     "title": "[박근종 칼럼] 매매보다 더 앞지른 수도권 전월세, 규제 넘어 정교한 임대차 대책 서둘러야",
+     "source": "한국시민기자협회 뉴스포털1",
+     "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTE9oR3pTU3ZmMDRFV2hoakhlRE1Rb254Q3pyR09zM0s5MnJQSlpPN0d1bWZuZzRFY1hFQjJzOGVzT3BTUGVyQ29WVFBLTW1UYUNhY1BiVnYtSFZtbWFPYV9ULXFZVDFtRG1hYnB3NnZ3eWlkSUFO0gF3QVVfeXFMTTBLcWJGTV8yTC0tbTFISmxwQzVZMVd0WnlOdnV2dlY4QlBQeFE2RTFINlVqM3JqUERoc2NwOE5BbEhxN2ZiQUk0cHZ5Z2NrSENqczF6MDBZWlZ3T1VsLVYzMm55ekE4Q29DYURHcUJ6Q2JUcm90VTQ?oc=5",
+     "date": "2026-12-20T22:26:04.000Z"
+    },
+    {
+     "title": "경기 12곳 토허구역 내년 상반기까지 묶인다…전세시장 부담 커지나",
+     "source": "경기일보",
+     "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE5vYms4bmhIZGRkcEJkM2ttaHlBSkZzT25fZHhIVDJzaWNuWVJWckpQUzBQSnpEM2tPLUtJVEluUmR6WmFGcFh2WlpaZ3puQmNDQmc4VjZnN2VCR3M?oc=5",
+     "date": "2026-12-20T06:28:09.000Z"
+    },
+    {
+     "title": "“월세 170만원인데 입주마저 반토막”…내년 봄 서울 전월세 ‘고비’",
+     "source": "에너지경제신문",
+     "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE9jUksxUFo0YmVXWG1DdlRvZnJDQjBOUE5DTjI1S2pfTDkwaGdBdVpJMERvWHlmVkl4MGczQm1QTDA5NlRzak44Wk1xajhjM1N5OHVteDNhbUNnVXM?oc=5",
+     "date": "2026-12-20T06:06:07.000Z"
+    },
+    {
+     "title": "97주 만에 꺾인 서울 아파트값…李정부 부동산 대책 통했나",
+     "source": "쿠키뉴스",
+     "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE8wZFhmZXhfRnh0V1p3U2M0RDVka0RuZkIydWlPSFVfVlBmQUxrU2U2d1JnZTk1aGVfQTl0Z0hpNHpQa25rcWlXc3FjbWo5NFhhME9KQzNkQTd4M1VmXzJybEpIbw?oc=5",
+     "date": "2026-12-20T05:41:47.000Z"
+    }
+   ]
+  },
+  {
+   "id": "tax",
+   "name": "세금",
+   "headline": "",
+   "takeaways": [],
+   "items": [
+    {
+     "title": "파크로쉬 서울원, 한국에서 '집 세금' 걱정 덜고 사는 법",
+     "source": "미주중앙일보",
+     "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE1lbFpzVHQyMG9WWENFbl9wUzhZX0hYZ29uNVRhOTdONzFIRF9yUlJmR1JKbTFGckVzeFh4TkJfdUhCNlJaSlFMV3pGYmRZUWIyRERuREUwaXZURTJWdFNYQW5R?oc=5",
+     "date": "2026-12-20T19:42:00.000Z"
+    },
+    {
+     "title": "“양도세 유예 끝났다”…2026년 현재, 공시가격 2억 이하 지방주택 투자의 생존 전략",
+     "source": "얼리어답터뉴스",
+     "url": "https://news.google.com/rss/articles/CBMiSEFVX3lxTE1zNG93TmcydWw1UGh0LXBvMU1LU2JTWExPSHpNdFJCbHc2SWlVb3ZuaTlSRHU0ZEw4SlJhMi1wd1BzY3JyQlN0Rg?oc=5",
+     "date": "2026-12-18T23:35:55.000Z"
+    }
+   ]
+  },
+  {
+   "id": "rent",
+   "name": "전세·월세",
+   "headline": "",
+   "takeaways": [],
+   "items": [
+    {
+     "title": "전세 매물 씨 마르는데 갱신 만료까지…서울 봄 이사철 비상",
+     "source": "핀포인트뉴스",
+     "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTE5GbGQ3X2lNOThreGV3X2JzX0hiUmtPRDFKSEZ4ejRsZS1TbElZWFZaYnlsMmJLRmdieGY4bFdtaHRtR3MwX016LTVvSDFUWmJxWlZ4YkhmYVV6dENBRW1kY2luYWdyUW9SZGVWQXkyYnFzeknSAXdBVV95cUxPU3ZCeG9MUFhCRDN2eE5MbDZ4SFhhU09mV3MtUWtfYjkzdjVYOF9fMXpsUDl4eXloSExfYkRkNUJEYUV6dGNpQlBraU90ZVdUbFpkdnlhZkppb2tIMy1CV0lSUXpLZ3RqbW92VjVCeUNLell4WURITQ?oc=5",
+     "date": "2026-12-21T05:48:54.000Z"
+    },
+    {
+     "title": "서울 오피스텔 월세 100만원 육박 ... 전세사기·전세난에 수요 몰려",
+     "source": "Queen 이코노미퀸",
+     "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE1YYVE5elhnSmZQOFNuREJBaGdsOTh2b2xTVlNYeXdud3NuWXlMd3ZkN2RBUnppRGFOcmh4OTlGTUNudlVRY1QyQk9BVlY5LVczRmxkS2lWYWxDV3hCWTZSOGhmT2sxclY3?oc=5",
+     "date": "2026-12-21T05:39:06.000Z"
+    },
+    {
+     "title": "서울 오피스텔 월세 100만원 육박…상승률 전세의 3배",
+     "source": "뉴스1",
+     "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE10Zi1QMWJwV09QMHAyT3JXNnI3Z2MxdXkweFVNRnF5VW0tVUk5NkhoUXo1cVloWFdBeVpxNDRTVUlzekFwbXZ6cGxfSmhEcHZyd2hSTjd0b0oybVU?oc=5",
+     "date": "2026-12-21T04:58:44.000Z"
+    },
+    {
+     "title": "경기도 전셋값 5주째 서울 앞서…매물은 33% 감소",
+     "source": "재경일보",
+     "url": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE5kczBSZG85dW5iRk01SWYwYjlVQV9mcnN1X2JXU0ZxdGFod3pQVDFzSHIwbEVZVmtrM0dMbDJxa05xemt6WXZOc0k3VQ?oc=5",
+     "date": "2026-12-21T04:06:43.000Z"
+    },
+    {
+     "title": "“서울 전세 비상? 경기도는 전쟁”…매물 67% 증발하고 전셋값 2배 폭등",
+     "source": "매일경제",
+     "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE5JZkNrT0s3dVN0ZWZDdXRRX2xMT3BBc3hYSjR5ZGFEaXRwblFPMXVVdGdZMVNuWXdYVkdhMVdtdzZjMzJGbkt6M2Y1UlNGY25QTlB3VXl0Z18?oc=5",
+     "date": "2026-12-21T01:56:40.000Z"
+    },
+    {
+     "title": "전세난에 오피스텔도 품귀 심화 … 서울 월세 평균 100만원 시대",
+     "source": "뉴데일리 경제",
+     "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTE1aZkRpMFNmQjdsempZX0lKbHRId2FaemZpNk9ydDJHaEdoVWVrVmRNdHhVRENEMVgwWUcta1JvQTg2UExFUUVxUGJYLTN2TTdXT0M5eGlfZVBNa0JoY0RJNThyRmlFbkpXN09JV202c1BRRndRMjh1WXEwTdIBgAFBVV95cUxPLTFnVnRxQmNDX0Y5OTFxRFBsbjlfeHFhMFFONnA2RmxKa2hCeklGRDdQMmJBOGdxb0FhdWw0cEUwREFCT2otT3RnTU1kQjh6R1luSWw1c2xGRkZSNGN2VnZCVG9HSzJZVkhyeHA2RnlqNXpBZUF5ZzI5ZjZjQkRCSQ?oc=5",
+     "date": "2026-12-21T01:36:51.000Z"
+    },
+    {
+     "title": "혁신도시 4곳 전월세 매물 208건뿐 …임대주택 확보 등 정주대책 필요",
+     "source": "Queen 이코노미퀸",
+     "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE9BNW9wRXVuaHFTbjZLV2pVdC1XU3VfNEhRdGlyN2JrUmFuZEFSWUtOMndaRk5zSi1na0FGNGl0S0hGV3hFYlVvRmR6a2VXYWZnc2JSTmlyM0pmVkxaV2h0MHhISm9USGt6c2c?oc=5",
+     "date": "2026-12-20T23:02:00.000Z"
+    },
+    {
+     "title": "[박근종 칼럼] 매매보다 더 앞지른 수도권 전월세, 규제 넘어 정교한 임대차 대책 서둘러야",
+     "source": "한국시민기자협회 뉴스포털1",
+     "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTE9oR3pTU3ZmMDRFV2hoakhlRE1Rb254Q3pyR09zM0s5MnJQSlpPN0d1bWZuZzRFY1hFQjJzOGVzT3BTUGVyQ29WVFBLTW1UYUNhY1BiVnYtSFZtbWFPYV9ULXFZVDFtRG1hYnB3NnZ3eWlkSUFO0gF3QVVfeXFMTTBLcWJGTV8yTC0tbTFISmxwQzVZMVd0WnlOdnV2dlY4QlBQeFE2RTFINlVqM3JqUERoc2NwOE5BbEhxN2ZiQUk0cHZ5Z2NrSENqczF6MDBZWlZ3T1VsLVYzMm55ekE4Q29DYURHcUJ6Q2JUcm90VTQ?oc=5",
+     "date": "2026-12-20T22:26:04.000Z"
+    },
+    {
+     "title": "수도권 토허제 반년 연장…\"월세화 흐름 이어질 것\"",
+     "source": "sidae.com",
+     "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTFBRa1BTYWpsakRLWm5XTzR3ZnpNTHVYYkw1ZWZ3LV8tREVLT25Qb2hFSWk3dkp0NU4yNzQtSlZkbzVBQ1FhRzVwRmR3b2NHYzVFcjB4NmRwcDRVYTBOTFE?oc=5",
+     "date": "2026-12-20T21:00:00.000Z"
+    },
+    {
+     "title": "'집값 잡기' 토허제 연장… 전세난 키우나",
+     "source": "머니투데이",
+     "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE5OVzlHUWJnSXlqWmtXZEYxdTljZHp5U01XOXFqSFZ0angxYkp0SjJtTzNPQzE1VDh0MWRvTl9Sb0dBM2lnd1RCcWNPMWJNdHYwZVpYSktUVjJ5emJ1QmppeGVkYk4tOGxiRXfSAW9BVV95cUxORmxBdkNsR3NHOUxON1ZKRnJCV3daOXByakV3aVB2eW4xSm1TNGl3dDZHMi1DQXI1V1FtbHE3WHVpOHhWZ2NVOWtXSkx5bDJBSHIxTDlCRVV1OFdaZmRldlVoVUoxbmNWbFZoQ2pyOEU?oc=5",
+     "date": "2026-12-20T19:03:00.000Z"
+    },
+    {
+     "title": "서울·경기 토허구역 6개월 연장… 전세 더 줄고 월세 부담 커지나",
+     "source": "서울신문",
+     "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTE1nSzNFV2djdDhQRWtMNHlZalJLZXBPei0tTUN0M3VzcTUyMExvUGpkRThkbUtLakZTM2E5eTFIamFOLUJBc2RIWm5kNl9aRmF2VmlKVEJiOTF6eGhnSFQ2ZFc2bE5Hc0tWYnJ6eEVMbjhxSGpRNHZjWg?oc=5",
+     "date": "2026-12-20T16:17:25.000Z"
+    },
+    {
+     "title": "토허제 연장에… 전월세난 가중 우려",
+     "source": "세계일보",
+     "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE83bWlqRGt1b2RaTE5XUzFiM0xIUUFjUVRxaWRvQXdvelFWSmp6bzVmM1k5ZF9JZjMtRzE5YVV2RjlLUUxqdTVqai11VldZZ1JXNGpVc25GVUc?oc=5",
+     "date": "2026-12-20T11:48:17.000Z"
+    }
+   ]
+  },
+  {
+   "id": "rebuild",
+   "name": "재건축·재개발",
+   "headline": "",
+   "takeaways": [],
+   "items": [
+    {
+     "title": "대우건설, GTX 금정역 역세권1구역 재개발 수주…도시정비 8조원 돌파",
+     "source": "데일리팝",
+     "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE9wbTdISzFMUVRxZDFsYmxGRmtoSFR2eWlWWjlKWUVXWGVHYzIzeko4Ymh2OTluVEpRRUVvdDVaYm5obFdIZkUzTEZfbGlxUC1MZmNQWERFMDc2Z1FqZFFnT3hRSDl0ZnEw?oc=5",
+     "date": "2026-12-21T09:03:27.000Z"
+    },
+    {
+     "title": "[도시정비 신기록]대우건설, 도시정비 수주 8조 돌파…창사 이래 최대 기록",
+     "source": "전국뉴스",
+     "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE02REtLaF9kV0QybDMxZ0FXVmFCejhTZFk1QmtPaDVOaGp3czNCTzlVb2lIeUJyYlo3dllSVllFQ0ZkUmFxY2VwaTVEYWpURmlndEtlRFduU1BaSUgyX19QcWpKbkNwTEo4aGhVUHlWMWQ?oc=5",
+     "date": "2026-12-21T08:48:26.000Z"
+    },
+    {
+     "title": "대우건설 재건축 수주 8조 돌파",
+     "source": "한국경제",
+     "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE0xR0JVc01sSF9NMldWVHNndzFjV0FsQ0c3dWhqczVvNGgtTldiWDAtSzNWUy05V3JGazFPRWJvY2dDeXRvbXd1N29BZ1c4c1QxeXRackR0bXhhZw?oc=5",
+     "date": "2026-12-21T08:14:27.000Z"
+    },
+    {
+     "title": "GS건설, 하루 2.2조원 수주… 도시정비 11조 돌파 ‘역대 최대’",
+     "source": "기후에너지데이터뱅크",
+     "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE4wVHRFeXlQRkozM1k5MURlakRNVWp3eVRYNF9iRG1rSlo5VUZjdk9kWDYwS1NzWU5PS00teVZfc3R4Ym4zT3BHOHVEYl9GWENrUS0ydmVZX2ltYzVPVHc?oc=5",
+     "date": "2026-12-21T08:10:03.000Z"
+    },
+    {
+     "title": "대우건설, 도시정비사업 수주액 8조 원 돌파…창사 이래 최대 실적 달성",
+     "source": "파이낸스투데이",
+     "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE11UjBJZjVDWUo0S0d1MlRtM09wbllpb1h0bWN5NjFadmtpLUNvbzJIdzdtaFJsTmFPVVl1Q21yTE9SaXNvcW9yZ0NTd2dNaHV4ZHB0bVVqVEtLT0VKNjJwN0dfOVQ1MENCVFBTYw?oc=5",
+     "date": "2026-12-21T07:55:30.000Z"
+    },
+    {
+     "title": "대우건설, 군포 금정역 일대 995세대 재개발 수주…도시정비사업 8조 원 돌파",
+     "source": "이코노미사이언스",
+     "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE1DQThKa09NcFQ5V3lWMUx5dG5UaDdKZzZuQXBySEIzbGVtaTd2aTZCRGFxRHVVRldwaTdwWGE0ZmpZT1VhM2hYS1JNZTlSTzlSZkJWTVpPZGljaFh0b0c4VlhzTmFNN1paa00yN2hlNA?oc=5",
+     "date": "2026-12-21T07:39:30.000Z"
+    },
+    {
+     "title": "GS건설 11조·대우건설 8조 수주…목동·분당 재건축 경쟁",
+     "source": "sidae.com",
+     "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE9XMW5LY19pSENSaGtqcVNZdnhZTnZ4Z2xXY0xHLWlKOUgwN3V0dWVlMHhMeWtNb3dQOXJWd2IxM000aERLWmpsRGxfR1hXd3RJUVR0OEtJOHhxU0dmcHc?oc=5",
+     "date": "2026-12-21T07:27:07.000Z"
+    },
+    {
+     "title": "[2026 건설업계 동향]㊤ 정비사업 ‘건당 1조’…AI 데이터센터 전력망까지 짓는 대형사",
+     "source": "스마트투데이",
+     "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTFBhWHZ5M082Ujg1b0cwTjBWN1VpVTlBWWpiRUlWUk5lZXQtWVJoMmI3bENLOWoxc05YSHVkcXlzVXAwUDhuUUFiNzlQNjhmd2FsZ1JrczdWNnI2Q1c4NlJj?oc=5",
+     "date": "2026-12-21T06:26:00.000Z"
+    },
+    {
+     "title": "대우건설, 도시정비 수주 8조원 시대 열었다…창사 이래 최대 실적",
+     "source": "www.thedailyeconomy.kr",
+     "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE9DZXgzWTE3T2hXd2pDU0dnQ0t5YUtZRTgwZm9KdjFRWlo4TllWQ2xaeHpEdUNWSWhOR2hZb2l3Sk91N0FTbmMzNmlkTmVrc1hDNEpkeGVwZHhvT3JyQ3RYNzZ3MUR0OUZWeDJjTXFYZnk?oc=5",
+     "date": "2026-12-21T06:15:31.000Z"
+    },
+    {
+     "title": "[재건축ㆍ재개발 속도가 답이다]④ 도봉구, GTX-Cㆍ창동민자 품고 동북권 주거 중심지로",
+     "source": "대한경제",
+     "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTFBKaFE2MWRXOENSUnBVQjd4QVE3enBlQ3BvNXdUcW5TYlh5STVOcE5ZYUpuSVRVNTE4bmtpOXh6OS1wM3VpVy1fQWRqejhyREg1Y2t2T0dTblN3V3VHYmdFQnRaTkFVRW1yeFFEbmctRzIzSm5N?oc=5",
+     "date": "2026-12-21T06:13:26.000Z"
+    },
+    {
+     "title": "도시정비사업 빅4 독식 심화…47조원 수주 신기록",
+     "source": "포쓰저널",
+     "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE9ZN1FYVXowZlhrOHhZTUtxa1ZjMWR4WWZaNldrV192MFdVN1hnZGw1UVRoMENhS1hZaFhPalI0dnFWdXNhbG9tYXcyWHJmMFFvLU9kTmVNY2tCVmljQVBNS2ZhREQ?oc=5",
+     "date": "2026-12-21T06:10:56.000Z"
+    },
+    {
+     "title": "대우건설, 도시정비 수주 8조원 돌파…창사 이래 최대 실적",
+     "source": "기후에너지데이터뱅크",
+     "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE5IRWpCYkpRLWg0alV3cDluSzRDZ3k4aEdDc0ZJdmJHQmpnTEVrR0JGNFBfQUJSSzFFU0ttV2YxZnhyclRveDZjRmRZc3hmcWxvYVhOVlBJZUlicVhDTUE?oc=5",
+     "date": "2026-12-21T06:10:02.000Z"
+    }
+   ]
+  },
+  {
+   "id": "local",
+   "name": "세종·지방",
+   "headline": "",
+   "takeaways": [],
+   "items": [
+    {
+     "title": "충청 아파트 공급 불균형…대전·충북 급증 vs 세종 공백",
+     "source": "금강일보",
+     "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTFBpQ3Y3MzdMbEtsTkpTZm16NDRrX3ZNRnFVZmxmTlR4NVRaWmR5UDZ2RmNZRkNIYTNOX2dIN1UzTGRyM1NIYkNzVVFEWlE1N0k1NWxicXZGeThwYTlhVlZ1MTQ1VmFnSktS?oc=5",
+     "date": "2026-12-21T07:51:08.000Z"
+    },
+    {
+     "title": "李 대통령 “청와대, 임기 내 세종 이전 목표…전라도 퍼주기 아냐”",
+     "source": "디지털데일리",
+     "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE0xQmNybUlHa1JGWmpkUTE5bTZ0bzhyeFNFaDliTUV2bEVBT1NKWkhOd000bnoxaDhtcjdKUXh2NmpqQkp6OUZWMmo2cURLcVJqYmxuVVFacnVFUEdSVXhKUWVB?oc=5",
+     "date": "2026-12-21T07:46:48.000Z"
+    },
+    {
+     "title": "익산도 ‘국평 5억’ 시대… 4억원대 ‘두산위브 트레지움 익산’ 주목",
+     "source": "헤럴드경제",
+     "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE5LV0VWc1NUUHF2VXdNQ25kUURmaFc3aXc0dzBHWTYxSUI3VG9RcFVHUS1scUgzM3hBeVhsbllndmdvMnpoUWE5Y2VLUVRURVRlR25TN0tR?oc=5",
+     "date": "2026-12-21T06:34:00.000Z"
+    },
+    {
+     "title": "세종부동산포털 전국 1위…3억5000만 원 투입·이용 2만2500여 건",
+     "source": "대전인터넷신문",
+     "url": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE9VVnJzMkV4cTJMOG1kUXJfYnB1RTMwSGxSa1BUWVE2Y3hGMXB5ZUl0aGVNWjNtdTYyMHBLTmppQVNnX1Q2aW4wR0xfekk?oc=5",
+     "date": "2026-12-21T05:41:23.000Z"
+    },
+    {
+     "title": "매매·전세 다 오른 세종…기관 이전에 주거비 더 뛰나",
+     "source": "메트로신문",
+     "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTFBZTUVlS2lnYUVnd2NNd0ExYnVHRlR3QjFTQ1pyeTJUckVqTEJERkcxejFoSFh6aE0yUC0tdzR4cnJMQ1c3RHl2YmIwd0taeGtlRTVaRkpXdkJCM3FsbE9ZXw?oc=5",
+     "date": "2026-12-21T05:30:13.000Z"
+    },
+    {
+     "title": "세종시 제작 `세종부동산포털`, 국토부 조관 전국 경진대회 1위",
+     "source": "뉴스파고",
+     "url": "https://news.google.com/rss/articles/CBMiREFVX3lxTE96c3llTXFSZVJpaUQ3TUlTU2x6RDdHeTNuOTJGZ3NvZ2JuYW50dEs1Z0ZBeHBRTXVvNkF1cnF0R0drZUlF?oc=5",
+     "date": "2026-12-21T05:24:00.000Z"
+    },
+    {
+     "title": "새해 첫 달 아파트 입주 대전 224세대",
+     "source": "로컬투데이",
+     "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTFBoazdUY1gxSG9uanNmUmRWdHFHOGtsaXZsTEl0Y1RrWnhHaUdUendQd2VhcWxqRnliRlBFQ3ZSYy1jWWF0RTBHeEtjSENDSXJtRlptOE4ybjJrT0NzbjFhejh4Wmdjb0FYd3NIUTRGVk8?oc=5",
+     "date": "2026-12-21T05:07:46.000Z"
+    },
+    {
+     "title": "지방 인구 5년 새 69만명 감소…산업단지 주변 '이곳'은 달랐다",
+     "source": "파이낸셜뉴스",
+     "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE5TbjBIenY5Q3EyZ1czcnR2VGJpdWsyUkpCOUZXbnB4eW01dm8xMEVMTERNaVJtQUgtVXVndFhQXzlzOXhLVE02RFVDMWp1SkxBaExWT1djc2thQQ?oc=5",
+     "date": "2026-12-21T05:07:30.000Z"
+    },
+    {
+     "title": "세종부동산포털, 전국 지적·공간정보 경진대회 1위",
+     "source": "디트NEWS24",
+     "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE1Qel8zUlFwdXdkdXVuSUc5aXB0TDVMZmI5WU9fc1hPdlZYQVFQTkNwbDBIdEZjR2ZKR0xiNkhkZmVJYnZjdXdud2NuMVplOXdjaFhtYndUXzRrRWk0MjF2dFdCNG1qNkJmeEpz?oc=5",
+     "date": "2026-12-21T03:54:04.000Z"
+    },
+    {
+     "title": "지방 인구 감소 속 충청권은 ‘나홀로 성장’ … 일자리 따라 주거 수요도 이동",
+     "source": "워크투데이",
+     "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTFBfbDNQMHMtbWZxREl3R1BnS2lTc2o1RWN3M1JiWllTNzU0OFlRb0Fia1k1dnkydVpoMVVuUUtfbDZaNFVfa25LUXA2YVhUNTcwNk5KajNsZndMaEU1M0w0N0dadjhKNzFDSXJSTg?oc=5",
+     "date": "2026-12-21T03:12:36.000Z"
+    },
+    {
+     "title": "세종시, 세종부동산포털 321점으로 국토부 장관상 수상",
+     "source": "뉴스워커",
+     "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE42RlNpSHhOS3FMejZIb0xFQXV3V1JQc3h0bXBVdkFjWm1wbmlfeG5SdHJRcWZITFQxX1B3clRFZ21DNENNeDdpTWFRWHhKVDZhVXlsd3diSVJiTTM3aUdTV3Q1NmVtdVNFNVVkVndqN3HSAXRBVV95cUxNb0Z6OEtqWmVoeGJHd0xGZGc1UjhSUWRNbVN5U3otOXJhbkNzLXhLZ2tYWExacjlPanhqRlBLUWhiSkJTb1R3TzYxenljb3pCb2c1cVo1bWxkdnloZUptMkFYeG5LX0t3Z1Q5cHFYdS16N3M0ZA?oc=5",
+     "date": "2026-12-21T02:57:00.000Z"
+    },
+    {
+     "title": "‘예외 불가’ 못 박은 李, 공공기관 이전 정면돌파",
+     "source": "공공뉴스",
+     "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTFBQUnJKNXFZSHJTZ2JHNUMtWGJOSV9PN0JpdDVsS3VTMzJCZlJCd0tHMmVQMFc4WndJbjIwWl82VkJodWNqRHhkSG5DbTBidTZ5bW0yTmY4SzF4VkFHT0FIYUZ4VnFsb1dDbXfSAW5BVV95cUxPVkNsR1czcWRnazJBTF95ZUo2VEdPR05VaTFKMXozRjJYbmRyU1A4T2JXV1JnYkgtQW94UEhSMHdrcjFWZ1hIVklFaXhDanJfZm56UmJOWl9qb3kyQVp1S3ZaWlJ2SGZWWW9OUjBBZw?oc=5",
+     "date": "2026-12-21T02:35:12.000Z"
+    }
+   ]
+  }
+ ]
 }
