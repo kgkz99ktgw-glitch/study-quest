@@ -1,0 +1,36 @@
+name: 부동산 뉴스 업데이트
+
+on:
+  schedule:
+    - cron: '40 21 * * *'   # 한국시간 오전 6:40
+    - cron: '40 8 * * *'    # 한국시간 오후 5:40
+  workflow_dispatch:         # Actions 탭에서 'Run workflow'로 바로 실행
+
+permissions:
+  contents: write
+
+concurrency:
+  group: budongsan-news
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: budongsan
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: 뉴스 수집
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: node scripts/fetch-news.mjs
+      - name: 변경 저장
+        run: |
+          git config user.name "news-bot"
+          git config user.email "news-bot@users.noreply.github.com"
+          git add data/news.json
+          git diff --cached --quiet || (git commit -m "부동산 뉴스 업데이트 $(date -u +%F_%H%M)" && git pull --rebase && git push)
