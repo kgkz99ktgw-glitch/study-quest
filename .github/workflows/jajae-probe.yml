@@ -16,11 +16,10 @@ jobs:
           for(const [i,re] of [['15129415',/FcltyCmmnMtril/],['15129471',/getMASCntrctPrdctInfoList/]]){
             const h=fs.readFileSync(i+'.html','utf8');const m=h.match(/const swaggerJson = `([\s\S]*?)`;/);
             const d=JSON.parse(m[1].replace(/\\\\/g,'\\'));
-            console.log('####',i,d.host,d.basePath,JSON.stringify(d.schemes));console.log('PATHS',Object.keys(d.paths).join(' '));
-            const seen=new Set();const walk=(o,n)=>{if(!o||typeof o!=='object')return;if(o.$ref){return walk(o.$ref.split('/').slice(1).reduce((a,k)=>a?.[k],d),n)}
-              for(const [k,v] of Object.entries(o.properties||{})){console.log('   R',k,'|',String(v.description||'').replace(/\s+/g,' ').slice(0,110));walk(v,n)} if(o.items)walk(o.items,n);if(o.schema)walk(o.schema,n)};
-            for(const [p,v] of Object.entries(d.paths))if(re.test(p)){const g=v.get;console.log('== ',p,g.summary);
-              for(let q of g.parameters||[])console.log('   P',q.name,q.required?'*':'','|',String(q.description||'').replace(/\s+/g,' ').slice(0,220));walk((g.responses||{})['200'],p)}
+            console.log('####',i,(d.info.description||'').slice(0,1500));
+            for(const [p,v] of Object.entries(d.paths))if(re.test(p)||/MrktCnstrct/.test(p)){console.log('==',p);
+              for(let q of [...(v.parameters||[]),...(v.get.parameters||[])]){if(q.$ref)q=q.$ref.split('/').slice(1).reduce((a,k)=>a[k],d);console.log('  P',q.name,q.required?'*':'','|',String(q.description||'').replace(/\s+/g,' ').slice(0,260))}}
           }
           JS
           node x.cjs
+          for k in "조달청 가격정보" "조달청 시설공통자재" "조달청 단가" "나라장터 종합쇼핑몰"; do echo "#### FILE $k"; curl -sSL -m 30 -G --data-urlencode "keyword=$k" --data-urlencode "dType=FILE" --data-urlencode "perPage=20" https://www.data.go.kr/tcs/dss/selectDataSetList.do | tr '\n' ' ' | grep -o -P 'href="/data/\d+/fileData.do[^"]*".{0,900}' | sed -E 's/<[^>]*>/ /g; s/[[:space:]]+/ /g' | cut -c1-260 | head -20; done
