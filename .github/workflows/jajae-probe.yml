@@ -7,10 +7,10 @@ permissions:
 jobs:
   probe:
     runs-on: ubuntu-latest
-    timeout-minutes: 3
+    timeout-minutes: 5
     steps:
       - run: |
-          for i in 15129415 15129471; do curl -sSL -m 40 -o $i.html https://www.data.go.kr/data/$i/openapi.do & done; wait
+          for i in 15129415 15129471; do curl -sSL --connect-timeout 8 -m 25 --retry 4 --retry-all-errors -o $i.html https://www.data.go.kr/data/$i/openapi.do & done; wait
           cat > x.cjs <<'JS'
           const fs=require('fs');
           for(const [i,re] of [['15129415',/FcltyCmmnMtril/],['15129471',/getMASCntrctPrdctInfoList/]]){
@@ -22,4 +22,4 @@ jobs:
           }
           JS
           node x.cjs
-          for k in "조달청 가격정보" "조달청 시설공통자재" "조달청 단가" "나라장터 종합쇼핑몰"; do echo "#### FILE $k"; curl -sSL -m 30 -G --data-urlencode "keyword=$k" --data-urlencode "dType=FILE" --data-urlencode "perPage=20" https://www.data.go.kr/tcs/dss/selectDataSetList.do | tr '\n' ' ' | grep -o -P 'href="/data/\d+/fileData.do[^"]*".{0,900}' | sed -E 's/<[^>]*>/ /g; s/[[:space:]]+/ /g' | cut -c1-260 | head -20; done
+          for k in "조달청 가격정보" "조달청 시설공통자재" "조달청 단가" "나라장터 종합쇼핑몰"; do echo "#### FILE $k"; curl -sSL --connect-timeout 8 -m 20 --retry 2 --retry-all-errors -G --data-urlencode "keyword=$k" --data-urlencode "dType=FILE" --data-urlencode "perPage=20" https://www.data.go.kr/tcs/dss/selectDataSetList.do | tr '\n' ' ' | grep -o -P 'href="/data/\d+/fileData.do[^"]*".{0,900}' | sed -E 's/<[^>]*>/ /g; s/[[:space:]]+/ /g' | cut -c1-260 | head -20; done
