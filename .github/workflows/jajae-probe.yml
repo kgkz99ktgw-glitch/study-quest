@@ -10,9 +10,14 @@ jobs:
     timeout-minutes: 6
     steps:
       - run: |
-          for i in 15083244 15151386 15142663; do (curl -sSL --connect-timeout 8 -m 25 --retry 4 --retry-all-errors -o $i.html https://www.data.go.kr/data/$i/fileData.do) & done; wait
-          for i in 15083244 15151386 15142663; do echo "#### $i $(wc -c < $i.html)"
-            grep -o -P '<script type="application/ld\+json">.*?</script>' $i.html | cut -c1-2500
-            grep -n -i -E 'atchFileId|fileDownload|fn_file|contentUrl|publicDataDetailPk' $i.html | sed -E 's/[[:space:]]+/ /g' | cut -c1-300 | sort -u -t: -k2 | head -25
-            sed -E 's/<[^>]*>/ /g' $i.html | tr -s '[:space:]' ' ' | grep -o -E '(이용허락범위|업데이트 주기|차기 등록|전체 행|확장자|로그인).{0,90}' | head -12
-          done
+          mkdir out; C="curl -sSL --connect-timeout 8 --retry 4 --retry-all-errors -b jar -c jar"; B=https://www.data.go.kr
+          $C -m 25 -o p.html $B/data/15151386/fileData.do
+          grep -o -E 'src="[^"]*(file|File)[^"]*\.js[^"]*"' p.html || true
+          $C -m 25 -o info.json "$B/tcs/dss/selectFileDataDownload.do?recommendDataYn=Y&publicDataPk=15151386&publicDataDetailPk=uddi:747e2dc2-abeb-4759-8129-d854c3abbe09"
+          head -c 1500 info.json; echo
+          f=$(grep -o -E '"atchFileId" *: *"[^"]+"' info.json | head -1 | cut -d'"' -f4); n=$(grep -o -E '"fileDetailSn" *: *"?[0-9]+' info.json | head -1 | grep -o -E '[0-9]+$')
+          echo "FILE $f $n"
+          $C -m 90 -D h -o out/prices.csv "$B/cmm/cmm/fileDownload.do?atchFileId=$f&fileDetailSn=${n:-1}"; cat h; ls -l out; file out/*
+          grep -n -A25 'fn_fileDataDown *[:=(]' p.html | cut -c1-200 | head -60
+      - uses: actions/upload-artifact@v4
+        with: {name: files, path: out, retention-days: 1}
