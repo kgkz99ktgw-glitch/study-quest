@@ -7,19 +7,15 @@ permissions:
 jobs:
   probe:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 6
     steps:
       - run: |
-          for i in 15129415 15129471; do curl -sSL --connect-timeout 8 -m 25 --retry 4 --retry-all-errors -o $i.html https://www.data.go.kr/data/$i/openapi.do & done; wait
-          cat > x.cjs <<'JS'
-          const fs=require('fs');
-          for(const [i,re] of [['15129415',/FcltyCmmnMtril/],['15129471',/getMASCntrctPrdctInfoList/]]){
-            const h=fs.readFileSync(i+'.html','utf8');const m=h.match(/const swaggerJson = `([\s\S]*?)`;/);
-            const d=JSON.parse(m[1].replace(/\\\\/g,'\\'));
-            console.log('####',i,(d.info.description||'').slice(0,1500));
-            for(const [p,v] of Object.entries(d.paths))if(re.test(p)||/MrktCnstrct/.test(p)){console.log('==',p);
-              for(let q of [...(v.parameters||[]),...(v.get.parameters||[])]){if(q.$ref)q=q.$ref.split('/').slice(1).reduce((a,k)=>a[k],d);console.log('  P',q.name,q.required?'*':'','|',String(q.description||'').replace(/\s+/g,' ').slice(0,260))}}
-          }
-          JS
-          node x.cjs
-          for k in "조달청 가격정보" "조달청 시설공통자재" "조달청 단가" "나라장터 종합쇼핑몰"; do echo "#### FILE $k"; curl -sSL --connect-timeout 8 -m 20 --retry 2 --retry-all-errors -G --data-urlencode "keyword=$k" --data-urlencode "dType=FILE" --data-urlencode "perPage=20" https://www.data.go.kr/tcs/dss/selectDataSetList.do | tr '\n' ' ' | grep -o -P 'href="/data/\d+/fileData.do[^"]*".{0,900}' | sed -E 's/<[^>]*>/ /g; s/[[:space:]]+/ /g' | cut -c1-260 | head -20; done
+          mkdir out; C="curl -sSL --connect-timeout 8 --retry 4 --retry-all-errors"
+          for i in 15083244 15151386 15142663; do (
+            $C -m 25 -o $i.html https://www.data.go.kr/data/$i/fileData.do
+            u=$(grep -o -E 'https://www.data.go.kr/cmm/cmm/fileDownload.do[^"]*' $i.html | head -1 | sed 's/&amp;/\&/g')
+            [ -n "$u" ] && $C -m 150 -D out/$i.hdr -o out/$i.bin "$u"
+            { echo "#### $i $u"; tr '\n' ' ' < $i.html | sed -E 's/<script.*<\/script>//g' | grep -o -P '<th[^>]*>.*?</td>' | sed -E 's/<[^>]*>/ /g; s/[[:space:]]+/ /g' | cut -c1-300 | head -30; grep -i -E 'disposition|content-type' out/$i.hdr; ls -l out/$i.bin; file out/$i.bin; } > $i.log 2>&1 ) & done; wait; cat *.log
+          rm -f out/*.hdr
+      - uses: actions/upload-artifact@v4
+        with: {name: files, path: out, retention-days: 1}
