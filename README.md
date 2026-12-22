@@ -62,4 +62,5 @@
 | `icon-*.png`, `icon.svg` | 앱 아이콘 |
 | `planner/` | 세과영 학습 플래너 (따로 설치하는 앱) |
 | `budongsan/` | 부동산 브리핑 (따로 설치하는 앱, 설명은 `budongsan/README.md`) |
+| `jajae/` | 조달자재 단가 조회 (따로 설치하는 앱, 설명은 `jajae/README.md`) |
 | `.nojekyll` | GitHub Pages가 파일을 그대로 올리게 함 |

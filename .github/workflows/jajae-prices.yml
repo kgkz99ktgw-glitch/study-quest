@@ -1,0 +1,38 @@
+name: 조달자재 단가 업데이트
+
+on:
+  schedule:
+    - cron: '20 20 * * *'   # 한국시간 오전 5:20
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: jajae-prices
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    env:
+      DATA_GO_KR_KEY: ${{ secrets.DATA_GO_KR_KEY }}
+    defaults:
+      run:
+        working-directory: jajae
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: 단가 수집
+        # 예약 실행은 인증키를 등록하기 전까지 건너뜁니다. 직접 실행하면 안내 메시지가 나옵니다.
+        if: env.DATA_GO_KR_KEY != '' || github.event_name == 'workflow_dispatch'
+        run: node scripts/fetch-prices.mjs
+      - name: 변경 저장
+        if: always()   # 일부만 실패해도 받은 자료는 저장
+        run: |
+          git config user.name "price-bot"
+          git config user.email "price-bot@users.noreply.github.com"
+          git add data/prices.json
+          git diff --cached --quiet || (git commit -m "조달자재 단가 업데이트 $(date -u +%F_%H%M)" && git pull --rebase && git push)
