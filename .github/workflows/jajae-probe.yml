@@ -1,0 +1,17 @@
+name: 임시 연결 점검
+on:
+  push:
+    branches: [claude/hopeful-keller-cf76gt]
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - run: |
+          for p in ao/PriceInfoService/getPriceInfoListFcltyCmmnMtril{Engrk,Bildng,MchnEqp,ElctyIrmc} at/ShoppingMallPrdctInfoService/getMASCntrctPrdctInfoList ao/PriceInfoService/getNoSuchOp zz/NoSuchService/getX; do
+            (curl -sS -m 30 -w '\n[%{http_code}]' "https://apis.data.go.kr/1230000/$p?serviceKey=TEST&type=json&numOfRows=1&pageNo=1" > o_$(basename $p) 2>&1; echo "== $p $(head -c 300 o_$(basename $p) | tr '\n' ' ')") &
+          done
+          for i in 15129415 15129471; do (curl -sSL -m 40 -o $i.html -w "PAGE $i %{http_code} %{size_download}\n" https://www.data.go.kr/data/$i/openapi.do 2>&1) & done; wait
+          for i in 15129415 15129471; do echo "#### $i"; [ -f $i.html ] && { grep -o '<title>[^<]*' $i.html; grep -n -i -E 'swagger|oprtin|PriceInfoService|PrdctInfoService' $i.html | cut -c1-600 | head -60; }; done; true
