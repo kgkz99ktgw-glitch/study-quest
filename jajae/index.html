@@ -39,6 +39,7 @@ input,select{min-height:48px;border:1px solid var(--line);border-radius:10px;bac
 .acts{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
 nav{position:fixed;inset:auto 0 0;background:var(--card);border-top:1px solid var(--line);display:flex;justify-content:center;padding-bottom:env(safe-area-inset-bottom);z-index:4}
 nav button{flex:1;max-width:215px;min-height:60px;border:0;border-top:3px solid transparent;background:none;color:var(--mute)}
+.cmp{display:flex;gap:8px;align-items:center;border-bottom:1px solid var(--line);padding:8px 0}.cmp .a{flex:1}.cmp .btn{padding:0 12px}.pf{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}.pf label{font-size:14px;color:var(--mute)}.pf input,.pf select{color:var(--ink);font-size:16px}summary{min-height:44px;display:flex;align-items:center;color:var(--pri);font-weight:600;cursor:pointer}
 textarea{width:100%;min-height:120px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:inherit;font:15px/1.5 inherit;font-family:inherit;padding:10px 12px}
 .tag{display:inline-block;border-radius:6px;padding:1px 8px;font-size:13px;font-weight:600;border:1px solid var(--line)}.tag.ok{background:var(--pri);border-color:var(--pri);color:var(--on)}.tag.check{background:var(--warn)}
 .cand{border-top:1px solid var(--line);padding:12px 0}.cand .btn{margin-top:8px}
@@ -81,7 +82,7 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const won=n=>Math.round(n*100)/100;const fmt=n=>won(n).toLocaleString('ko-KR');
 const ls={get(k,d){try{return JSON.parse(localStorage.getItem('jj_'+k))??d}catch{return d}},set(k,v){try{localStorage.setItem('jj_'+k,JSON.stringify(v));return true}catch{toast('기기 저장 공간이 부족해 저장하지 못했습니다');return false}}};
 const flat=s=>s.toLowerCase().replace(/\s+/g,'');
-let base=[],book=null,updated=null,failed=false,mine=ls.get('mine',[]),kep=ls.get('kep',[]),kst='전체',kq='',klimit=50,linkNo=new Map(),favs=ls.get('favs',[]),est=ls.get('est',[]),view='find',cat='전체',limit=50,all=[],byId=new Map();
+let base=[],book=null,updated=null,failed=false,mine=ls.get('mine',[]),refs=ls.get('refs',{}),kep=ls.get('kep',[]),kst='전체',kq='',klimit=50,linkNo=new Map(),favs=ls.get('favs',[]),est=ls.get('est',[]),view='find',cat='전체',limit=50,all=[],byId=new Map();
 // 공개 파일에는 공종 구분이 없어 물품분류번호 앞 두 자리로 나눕니다.
 const GROUP={26:'전기·통신',39:'전기·통신',32:'전기·통신',43:'전기·통신',52:'전기·통신',30:'건축·구조',11:'건축·구조',12:'건축·구조',13:'건축·구조',56:'건축·구조',31:'철물·부속',23:'철물·부속',40:'배관·설비',24:'배관·설비',41:'배관·설비',46:'소방·안전'};
 // 현장에서 쓰는 말 → 조달청 품명
@@ -89,14 +90,28 @@ const ALIAS={철근:['철근','콘크리트용봉강'],레미콘:['레미콘','�
 const useAlias=k=>ALIAS[k]||[k];
 const NEED=['철근','레미콘','아스콘','시멘트','모래','골재','맨홀'];
 let tt;function toast(m){$('toast').textContent=m;$('toast').hidden=false;clearTimeout(tt);tt=setTimeout(()=>$('toast').hidden=true,3000)}
-function rebuild(){all=[...base,...mine];for(const x of all)x._s??=flat([x.name,x.spec,x.corp,x.code].join(' '));byId=new Map(all.map(x=>[x.id,x]));relink();
+function rebuild(){for(const x of mine)if(x.refOnly){const v=Object.values(refs[x.id]||{});if(v.length)x.price=Math.min(...v.map(p=>p.price))}all=[...base,...mine];for(const x of all)x._s??=flat([x.name,x.spec,x.corp,x.code].join(' '));byId=new Map(all.map(x=>[x.id,x]));relink();
  const rs=[...new Set(all.map(x=>x.region).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'ko')),keep=$('region').value;
  $('region').innerHTML='<option value="">모든 지역</option>'+rs.map(r=>`<option>${esc(r)}</option>`).join('');$('region').value=rs.includes(keep)?keep:'';
  const cs=['전체',...[...new Set(all.map(x=>x.cat))].sort((a,b)=>(a==='기타')-(b==='기타'))];if(!cs.includes(cat))cat='전체';
  $('cats').innerHTML=cs.map(c=>`<button class="chip" data-c="${esc(c)}" aria-pressed="${c===cat}">${esc(c)}</button>`).join('')}
 function diff(x){const h=x.hist||[];if(h.length<2)return'';const p=h.at(-2)[1],d=x.price-p;if(!d)return'<span class="mute">변동 없음</span>';
  return`<span class="${d>0?'up':'down'}">${d>0?'▲':'▼'} ${fmt(Math.abs(d))} (${Math.abs(d/p*100).toFixed(1)}%)</span>`}
-const row=x=>`<button class="row" data-id="${esc(x.id)}"><span class="a"><span class="n">${esc(x.name)}</span><br>${x.spec?esc(x.spec)+'<br>':''}<span class="mute">${esc([x.cat,x.region,x.corp,x.date,linkNo.has(x.id)&&'한전 '+linkNo.get(x.id).join(', ')].filter(Boolean).join(' · '))}</span></span><span class="pr"><b>${fmt(x.price)}</b>원<br><span class="mute">${x.unit?'/ '+esc(x.unit):''}</span> <small>${diff(x)}</small></span></button>`;
+// ── 물가지 단가 ── 저작권이 있는 자료라 앱에 넣어 두지 않습니다. 사용자가 구독분을 보고 넣은 값만 이 기기에 저장합니다.
+const SRC={물가정보:'한국물가정보',물가자료:'한국물가협회',거래가격:'대한건설협회',유통물가:'유통물가',직접견적:'업체 견적'};
+const rkey=x=>x.src!=='업체 단가표'&&x.code?'c'+x.code:x.id;
+const ownName=x=>x.own||(x.src==='업체 단가표'?x.corp||'업체 단가':'조달청');
+function prices(x){const a=x.refOnly?[]:[{src:ownName(x),price:x.price,vol:x.date,own:true}];const m=refs[rkey(x)]||{};for(const k in SRC)if(m[k])a.push({src:k,...m[k]});return a}
+const lowest=x=>Math.min(...prices(x).map(p=>p.price));
+function setRef(x,k,v){const id=rkey(x),m={...refs[id]};if(v)m[k]=v;else delete m[k];const next={...refs};if(Object.keys(m).length)next[id]=m;else delete next[id];if(!ls.set('refs',next))return false;refs=next;if(x.refOnly)rebuild();return true}
+const refTag=x=>{const n=prices(x).filter(p=>!p.own).length;return n?`<br><span class="tag">물가지·견적 ${n}건</span> <small>최저 ${fmt(lowest(x))}원</small>`:''};
+function cmpHTML(x){const a=prices(x),lo=lowest(x),fixed=x.refOnly&&a.length<2;
+ return`<h2 style="margin-top:8px">단가 비교 <span class="mute">${x.unit?'/ '+esc(x.unit):''}</span></h2>${a.map((p,i)=>`<div class="cmp"><span class="a"><b>${esc(p.src)}</b>${a.length>1&&p.price===lo?' <span class="tag ok">최저</span>':''}<br><span class="mute">${esc([p.vol,p.page&&p.page+'쪽'].filter(Boolean).join(' · ')||'발행월 없음')}</span></span><span class="pr"><b>${fmt(p.price)}</b>원</span><button class="btn" data-padd="${i}" aria-label="${esc(p.src)} 단가로 견적함에 담기">담기</button>${p.own||fixed?'':`<button class="btn" data-pdel="${esc(p.src)}" aria-label="${esc(p.src)} 단가 지우기">✕</button>`}</div>`).join('')}
+ <details style="margin:12px 0"${a.length<2?'':' open'}><summary>물가지·견적 단가 넣기</summary><div class="pf"><label>출처<select id="ps">${Object.entries(SRC).map(([k,v])=>`<option value="${k}">${k===v?k:`${k} (${v})`}</option>`).join('')}</select></label><label>단가(원)${x.unit?', '+esc(x.unit)+' 기준':''}<input id="pp" inputmode="decimal" autocomplete="off"></label><label>발행월<input id="pv" type="month" value="${esc(ls.get('vol',''))}"></label><label>쪽수<input id="pg" inputmode="numeric" autocomplete="off"></label></div><button class="btn p" data-act="psave">단가 저장</button></details>${a.length>1?'<p class="mute">부가세 포함 여부, 지역, 인도 조건이 같은 단가끼리 비교하세요.</p>':''}`}
+const WIDE=['물품식별번호','품명','규격','단위','조달청 단가','업체 단가',...Object.keys(SRC).flatMap(k=>[k+' 단가',k+' 발행월',k+' 페이지']),'최저단가','최저 출처'];
+function wide(x){const m=refs[rkey(x)]||{},mineP=x.src==='업체 단가표'&&!x.own&&!x.refOnly,lo=lowest(x);
+ return[x.code?"'"+x.code:'',x.name,x.spec,x.unit,x.refOnly||mineP?'':x.price,mineP?x.price:'',...Object.keys(SRC).flatMap(k=>m[k]?[m[k].price,m[k].vol||'',m[k].page||'']:['','','']),lo,prices(x).filter(p=>p.price===lo).map(p=>p.src).join('/')]}
+const row=x=>`<button class="row" data-id="${esc(x.id)}"><span class="a"><span class="n">${esc(x.name)}</span><br>${x.spec?esc(x.spec)+'<br>':''}<span class="mute">${esc([x.cat,x.region,x.corp,x.date,linkNo.has(x.id)&&'한전 '+linkNo.get(x.id).join(', ')].filter(Boolean).join(' · '))}</span>${refTag(x)}</span><span class="pr"><b>${fmt(x.price)}</b>원<br><span class="mute">${x.unit?'/ '+esc(x.unit):''}</span> <small>${diff(x)}</small></span></button>`;
 const empty=(m,b='')=>`<div class="empty">${m}${b?'<br>'+b:''}</div>`;
 function results(){const t=$('q').value.toLowerCase().split(/\s+/).filter(Boolean).map(useAlias),r=$('region').value,s=$('sort').value;
  const a=(view==='fav'?favs.map(f=>byId.get(f)).filter(Boolean):all).filter(x=>(cat==='전체'||x.cat===cat)&&(!r||x.region===r)&&t.every(k=>k.some(w=>x._s.includes(w)||(linkNo.get(x.id)||[]).some(n=>n.toLowerCase().includes(w)))));
@@ -115,29 +130,46 @@ function render(){
  else if(view==='kep')renderKep();
  else $('out').innerHTML=`<h2>업체 단가표</h2><p>거래처 단가나 내려받은 조달청 자료를 CSV로 넣으면 함께 검색됩니다. 이 기기에만 저장됩니다.</p><p class="mute">첫 줄에 품명·단가 열이 있어야 합니다. 규격, 단위, 분류, 지역, 업체, 부가세, 날짜는 선택입니다. 엑셀에서는 ‘다른 이름으로 저장 → CSV’를 고르세요.</p>
   <div class="acts"><button class="btn p" data-act="import">CSV 넣기</button><button class="btn" data-act="tpl">CSV 양식 받기</button>${mine.length?`<button class="btn" data-act="clear">업체 단가 ${mine.length.toLocaleString()}개 지우기</button>`:''}</div>
+  <h2>물가지 단가</h2><p>물가정보, 물가자료, 거래가격, 유통물가와 업체 견적을 품목별로 넣어 조달청 단가와 비교합니다. 구독 중인 책자나 사이트를 보고 넣으세요. 물가지는 저작권이 있어 앱에 미리 넣어 두지 않으며, 넣은 값은 이 기기에만 저장됩니다.</p><p class="mute">하나씩 넣을 때는 품목을 눌러 ‘물가지·견적 단가 넣기’를, 여러 개는 아래 양식을 쓰세요. 물품식별번호가 같거나 품명·규격·단위가 모두 같으면 조달청 품목에 붙고, 아니면 새 품목으로 들어갑니다.</p>
+  <div class="acts"><button class="btn p" data-act="import">대비표 CSV 넣기</button><button class="btn" data-act="reftpl">대비표 양식 받기</button>${Object.keys(refs).length?`<button class="btn" data-act="refx">물가지 단가 내보내기</button><button class="btn" data-act="refclear">물가지 단가 지우기</button>`:''}</div>
   <h2>들어 있는 자료</h2><p>${book?`<a href="${esc(book.url)}" target="_blank" rel="noopener">${esc(book.source)}</a> ${book.n.toLocaleString()}개, ${esc(book.date)} 기준입니다. 철근·레미콘·아스콘·시멘트·골재는 들어 있지 않습니다.`:updated?'조달청 API에서 모은 시설공통자재, 시장시공가격, 종합쇼핑몰 단가입니다.':'불러온 자료가 없습니다.'}</p>
   <h2>단가를 쓸 때</h2><p>조달청 단가는 공사 원가계산용 참고 가격입니다. 조사·계약 시점, 지역, 수량, 인도 조건, 부가세 포함 여부에 따라 실제 구매가와 다를 수 있으니 입찰·계약 전에는 나라장터 원문을 확인하세요.</p>`}
 const sum=()=>est.reduce((s,e)=>s+Math.round(e.price*e.qty),0);
 function renderEst(){const vats=new Set(est.map(e=>e.vat||'부가세 표시 없음'));
  $('out').innerHTML=!est.length?empty('품목을 눌러 견적함에 담으면 수량별 금액과 합계를 계산합니다.')
- :`${vats.size>1?'<div class="warn">부가세 기준이 다른 품목이 섞여 있습니다. 합계를 쓰기 전에 품목별 기준을 확인하세요.</div>':''}<div class="list">${est.map((e,i)=>`<div class="est"><div class="n">${esc(e.name)}</div><div>${esc(e.spec)}</div><div class="mute">${fmt(e.price)}원${e.unit?' / '+esc(e.unit):''} · ${esc(e.vat||'부가세 표시 없음')}${e.date?' · '+esc(e.date):''}</div><div class="ql"><input type="number" inputmode="decimal" min="0" step="any" value="${e.qty}" data-q="${i}" aria-label="${esc(e.name)} 수량"><span>${esc(e.unit)}</span><span class="pr"><b data-s="${i}">${fmt(Math.round(e.price*e.qty))}</b>원</span><button class="btn" data-del="${i}" aria-label="${esc(e.name)} 빼기">빼기</button></div></div>`).join('')}</div>
- <div class="total"><span>합계<br><small>${vats.size===1?esc([...vats][0]):'부가세 기준 혼합'}</small></span><span><b id="sum">${fmt(sum())}</b>원</span></div><div class="acts"><button class="btn p" data-act="export">CSV로 내보내기</button><button class="btn" data-act="empty">견적함 비우기</button></div><p class="mute">담을 때의 단가로 계산합니다. 품목별 금액은 원 단위로 반올림합니다.</p>`}
+ :`${vats.size>1?'<div class="warn">부가세 기준이 다른 품목이 섞여 있습니다. 합계를 쓰기 전에 품목별 기준을 확인하세요.</div>':''}<div class="list">${est.map((e,i)=>`<div class="est"><div class="n">${esc(e.name)}</div><div>${esc(e.spec)}</div><div class="mute">${fmt(e.price)}원${e.unit?' / '+esc(e.unit):''} · ${esc(e.vat||'부가세 표시 없음')}${e.from?' · '+esc(e.from):''}${e.date?' · '+esc(e.date):''}${e.page?' · '+esc(e.page)+'쪽':''}</div><div class="ql"><input type="number" inputmode="decimal" min="0" step="any" value="${e.qty}" data-q="${i}" aria-label="${esc(e.name)} 수량"><span>${esc(e.unit)}</span><span class="pr"><b data-s="${i}">${fmt(Math.round(e.price*e.qty))}</b>원</span><button class="btn" data-del="${i}" aria-label="${esc(e.name)} 빼기">빼기</button></div></div>`).join('')}</div>
+ <div class="total"><span>합계<br><small>${vats.size===1?esc([...vats][0]):'부가세 기준 혼합'}</small></span><span><b id="sum">${fmt(sum())}</b>원</span></div><div class="acts"><button class="btn p" data-act="export">CSV로 내보내기</button><button class="btn" data-act="cmpx">단가 대비표</button><button class="btn" data-act="empty">견적함 비우기</button></div><p class="mute">담을 때의 단가로 계산합니다. 품목별 금액은 원 단위로 반올림합니다.</p>`}
 let cur;function detail(id){const x=byId.get(id);if(!x)return;cur=x;const f=favs.includes(id),h=[...(x.hist||[])].reverse();
  const info=[['규격',x.spec],['분류',x.cat],['지역',x.region],['인도 조건',x.terms],['부가세',x.vat||'표시 없음'],['업체',x.corp],['품목번호',x.code],['비고',x.note],['한전 번호',(linkNo.get(id)||[]).join(', ')],['기준일',x.date||'표시 없음'],['출처',x.src]];
- $('dlg').innerHTML=`<h2 id="dt">${esc(x.name)}</h2><div style="font-size:28px;font-weight:700">${fmt(x.price)}원 <span class="mute">${x.unit?'/ '+esc(x.unit):''}</span></div><div>${diff(x)}</div><dl>${info.filter(r=>r[1]).map(r=>`<dt>${r[0]}</dt><dd>${esc(r[1])}</dd>`).join('')}</dl>${h.length>1?`<table><tr><th>날짜</th><th>단가 이력</th></tr>${h.map(r=>`<tr><td>${esc(r[0])}</td><td>${fmt(r[1])}원</td></tr>`).join('')}</table>`:''}<div class="acts"><button class="btn p" data-act="add">견적함에 담기</button><button class="btn" data-act="fav">${f?'관심 해제':'관심 추가'}</button><button class="btn" data-act="close">닫기</button></div>`;
+ $('dlg').innerHTML=`<h2 id="dt">${esc(x.name)}</h2><div style="font-size:28px;font-weight:700">${fmt(x.price)}원 <span class="mute">${x.unit?'/ '+esc(x.unit):''}</span></div><div>${diff(x)}</div><dl>${info.filter(r=>r[1]).map(r=>`<dt>${r[0]}</dt><dd>${esc(r[1])}</dd>`).join('')}</dl>${cmpHTML(x)}${h.length>1?`<table><tr><th>날짜</th><th>단가 이력</th></tr>${h.map(r=>`<tr><td>${esc(r[0])}</td><td>${fmt(r[1])}원</td></tr>`).join('')}</table>`:''}<div class="acts"><button class="btn" data-act="fav">${f?'관심 해제':'관심 추가'}</button><button class="btn" data-act="close">닫기</button></div>`;
  if(!$('dlg').open)$('dlg').showModal()}
 function parseCSV(t,sep=','){const out=[];let r=[],c='',q=false;t=t.replace(/^\uFEFF/,'');for(let i=0;i<t.length;i++){const k=t[i];if(q){if(k==='"'){if(t[i+1]==='"'){c+='"';i++}else q=false}else c+=k}else if(k==='"'&&(sep===','||!c))q=true;else if(k===sep){r.push(c);c=''}else if(k==='\n'){r.push(c);out.push(r);r=[];c=''}else if(k!=='\r')c+=k}
  if(c||r.length){r.push(c);out.push(r)}return out.filter(r=>r.some(x=>x.trim()))}
 const COL={name:['품명','품목명','세부품명','자재명'],spec:['규격','규격명','품목규격'],unit:['단위'],price:['단가','가격','계약단가','금액'],cat:['분류','공종'],region:['지역','공급지역'],corp:['업체','업체명','거래처'],vat:['부가세'],date:['날짜','기준일','공고일'],code:['물품식별번호','품목번호']};
 async function readText(file){const buf=await file.arrayBuffer();try{return new TextDecoder('utf-8',{fatal:true}).decode(buf)}catch{return new TextDecoder('euc-kr').decode(buf)}}
 async function importCSV(file){const t=await readText(file);
- const rows=parseCSV(t),head=(rows.shift()||[]).map(flat),ix={};for(const k in COL)ix[k]=head.findIndex(h=>COL[k].includes(h));
- if(ix.name<0||ix.price<0)return toast('첫 줄에서 품명과 단가 열을 찾지 못했습니다');
- const m=new Map(mine.map(x=>[x.id,x]));let ok=0,bad=0;
- for(const r of rows){const g=k=>ix[k]<0?'':(r[ix[k]]||'').trim(),p=Number(g('price').replace(/[,원₩\s]/g,''));if(!g('name')||!(p>0)){bad++;continue}
-  const x={src:'업체 단가표',cat:g('cat')||'업체 단가',name:g('name'),spec:g('spec'),unit:g('unit'),price:p,region:g('region'),terms:'',vat:g('vat'),corp:g('corp'),code:g('code'),date:g('date')};x.id=['업체',x.cat,x.code,x.name,x.spec,x.unit,x.region,x.corp].join('|');m.set(x.id,x);ok++}
+ const rows=parseCSV(t),hi=rows.slice(0,20).findIndex(r=>{const h=r.map(flat);return h.some(c=>COL.name.includes(c))&&h.length>1}),head=hi<0?[]:rows[hi].map(flat),ix={},rx={};
+ for(const k in COL)ix[k]=head.findIndex(h=>COL[k].includes(h));
+ // 물가지 열: '물가정보 단가', '물가정보 페이지'처럼 쓰거나, 단가 바로 뒤의 '페이지'도 알아봅니다.
+ let last='';head.forEach((h,i)=>{const k=Object.keys(SRC).find(k=>h.includes(k)),kind=/페이지|쪽|page/.test(h)?'page':/월|호$/.test(h)?'vol':'price';if(k){last=k;(rx[k]??={})[kind]??=i}else if(last&&kind==='page')rx[last].page??=i;else last=''});
+ const wideOn=Object.values(rx).some(v=>v.price>=0),proc=head.findIndex(h=>['조달청단가','조달청'].includes(h)),corpP=head.indexOf('업체단가');
+ if(wideOn&&ix.price>=0&&head[ix.price]==='금액')ix.price=-1;
+ if(ix.name<0||(ix.price<0&&!wideOn))return toast('품명과 단가 열을 찾지 못했습니다. 양식의 열 이름을 확인해 주세요');
+ const m=new Map(mine.map(x=>[x.id,x])),nref={...refs},sig=x=>flat([x.name,x.spec,x.unit].join('|')),byCode=new Map(),bySig=new Map();
+ if(wideOn)for(const x of base){if(x.code)byCode.set(x.code,x);bySig.set(sig(x),x)}
+ let ok=0,bad=0,att=0;
+ for(const r of rows.slice(hi+1)){const at=i=>i>=0?(r[i]||'').trim():'',g=k=>at(ix[k]),num=v=>{const p=Number(v.replace(/[,원₩\s]/g,''));return p>0?p:0};if(!g('name')){bad++;continue}
+  const rf={};for(const k in rx){const p=num(at(rx[k].price??-1));if(p)rf[k]={price:p,vol:at(rx[k].vol??-1),page:at(rx[k].page??-1)}}
+  const code=g('code').replace(/^'/,''),n=Object.keys(rf).length;let p=num(g('price')),own='',refOnly=false;
+  const hit=wideOn&&n?byCode.get(code)||bySig.get(flat([g('name'),g('spec'),g('unit')].join('|'))):null;
+  if(hit){nref[rkey(hit)]={...nref[rkey(hit)],...rf};ok++;att++;continue}
+  if(!p)p=num(at(corpP));if(!p&&(p=num(at(proc))))own='조달청(직접 입력)';if(!p&&n){p=Math.min(...Object.values(rf).map(v=>v.price));refOnly=true}
+  if(!p){bad++;continue}
+  const x={src:'업체 단가표',cat:g('cat')||(wideOn?'물가지·직접 입력':'업체 단가'),name:g('name'),spec:g('spec'),unit:g('unit'),price:p,region:g('region'),terms:'',vat:g('vat'),corp:g('corp'),code,date:g('date')};if(own)x.own=own;if(refOnly)x.refOnly=true;
+  x.id=['업체',x.cat,x.code,x.name,x.spec,x.unit,x.region,x.corp].join('|');m.set(x.id,x);if(n)nref[x.id]={...nref[x.id],...rf};ok++}
  if(!ok)return toast('넣을 수 있는 줄이 없습니다. 단가가 숫자인지 확인해 주세요');
- const next=[...m.values()];if(!ls.set('mine',next.map(({_s,...x})=>x)))return;mine=next;rebuild();render();toast(`${ok}개를 넣었습니다${bad?`. 품명이나 단가가 없는 ${bad}줄은 뺐습니다`:''}`)}
+ const next=[...m.values()];if(!ls.set('mine',next.map(({_s,_f,...x})=>x)))return;mine=next;if(!ls.set('refs',nref))return;refs=nref;
+ rebuild();render();toast(`${ok}개를 넣었습니다${att?`. ${att}개는 조달청 품목에 붙였습니다`:''}${bad?`. 품명이나 단가가 없는 ${bad}줄은 뺐습니다`:''}`)}
 // ── 한전 자재 매칭 ── 목록과 연결은 이 기기에만 저장합니다.
 const saveKep=()=>ls.set('kep',kep.map(({_c,...k})=>k));
 const kstate=k=>k.link?'연결됨':k.none?'해당 없음':'확인 전';
@@ -164,7 +196,7 @@ const candHTML=(c,i)=>`<div class="cand"><span class="tag ${c.grade||''}">${GN[c
 let shownC=[];
 function kepDetail(no){const k=kep.find(k=>k.no===no);if(!k)return;kcur=k;const x=linked(k);shownC=x?[]:cands(k);
  $('dlg').innerHTML=`<div class="mute">한전 자재번호 ${esc(k.no)}</div><h2 id="dt">${esc(k.name)}</h2><div>${esc(k.spec)}</div><div class="mute">${k.price?`한전 단가 ${fmt(k.price)}원`:'한전 단가 없음'}${k.unit?' / '+esc(k.unit):''}</div>`
- +(x?`<div class="cand" style="margin-top:12px"><span class="tag ok">연결됨</span> <b>${esc(x.name)}</b><br>${esc(x.spec)}<br><b>${fmt(x.price)}원</b> / ${esc(x.unit)} <small>${gapText(k,x)}</small><div class="mute">조달청 물품번호 ${esc(x.code)} · ${esc(x.date)} 기준${x.live?'':'<br>현재 자료에서 찾지 못해 연결할 때의 단가를 보여 줍니다.'}${k.link.notes?'<br>'+esc(k.link.notes):''}</div></div><p class="mute">참고 단가입니다. 한전 규격품과 사양이 같은지, 부가세 기준이 같은지 확인하세요.</p><div class="acts"><button class="btn p" data-act="kest">견적함에 담기</button><button class="btn" data-act="kunlink">연결 해제</button><button class="btn" data-act="close">닫기</button></div>`
+ +(x?`<div class="cand" style="margin-top:12px"><span class="tag ok">연결됨</span> <b>${esc(x.name)}</b><br>${esc(x.spec)}<br><b>${fmt(x.price)}원</b> / ${esc(x.unit)} <small>${gapText(k,x)}</small><div class="mute">조달청 물품번호 ${esc(x.code)} · ${esc(x.date)} 기준${x.live?'':'<br>현재 자료에서 찾지 못해 연결할 때의 단가를 보여 줍니다.'}${k.link.notes?'<br>'+esc(k.link.notes):''}</div></div><p class="mute">참고 단가입니다. 한전 규격품과 사양이 같은지, 부가세 기준이 같은지 확인하세요.</p><div class="acts"><button class="btn p" data-act="kest">견적함에 담기</button>${x.live?'<button class="btn" data-act="kcmp">단가 비교</button>':''}<button class="btn" data-act="kunlink">연결 해제</button><button class="btn" data-act="close">닫기</button></div>`
  :`<h2 style="margin-top:18px">조달청 후보</h2>${shownC.length?(shownC[0].grade==='near'?'<div class="warn" style="margin-top:8px">같은 규격이 없습니다. 아래는 같은 종류의 가까운 규격입니다.</div>':'')+shownC.map(candHTML).join(''):'<p>비슷한 품목을 찾지 못했습니다. 전주, 애자, 변압기 같은 배전 전용 자재는 현재 조달청 자료에 없습니다.</p>'}
  <h2>직접 찾기</h2><input id="kfind" type="search" placeholder="조달청 품명·규격" aria-label="조달청 품목 직접 찾기" autocomplete="off"><div id="kfound"></div><div class="acts"><button class="btn" data-act="knone">${k.none?'해당 없음 취소':'해당 없음으로 표시'}</button><button class="btn" data-act="close">닫기</button></div>`);
  if(!$('dlg').open)$('dlg').showModal();$('dlg').scrollTop=0}
@@ -199,11 +231,17 @@ const act={
  clear(){if(confirm('이 기기에 넣은 업체 단가를 모두 지울까요?')){mine=[];ls.set('mine',mine);rebuild();render()}},
  empty(){if(confirm('견적함을 비울까요?')){est=[];ls.set('est',est);render()}},
  fav(){favs=favs.includes(cur.id)?favs.filter(f=>f!==cur.id):[cur.id,...favs];ls.set('favs',favs);render();detail(cur.id)},
- add(){if(est.some(e=>e.id===cur.id&&e.price===cur.price))toast('이미 견적함에 있습니다');else{const{id,name,spec,unit,price,vat,date,src}=cur;est.push({id,name,spec,unit,price,vat,date,src,kno:cur.kno||(linkNo.get(id)||[]).join(' '),qty:1});ls.set('est',est);toast('견적함에 담았습니다')}$('dlg').close();render()},
+ add(p){const q=p||{src:ownName(cur),price:cur.price,vol:cur.date};if(est.some(e=>e.id===cur.id&&e.price===q.price&&e.from===q.src))toast('이미 견적함에 있습니다');else{const{id,name,spec,unit,vat}=cur;est.push({id,name,spec,unit,price:q.price,from:q.src,vat:q.own||!p?vat:'',date:q.vol||'',page:q.page||'',src:q.src,kno:cur.kno||(linkNo.get(id)||[]).join(' '),qty:1});ls.set('est',est);toast(`${q.src} 단가로 담았습니다`)}$('dlg').close();render()},
+ psave(){const k=$('ps').value,v=Number($('pp').value.replace(/[,원\s]/g,''));if(!(v>0))return toast('단가를 숫자로 넣어 주세요');const vol=$('pv').value;if(vol)ls.set('vol',vol);if(setRef(cur,k,{price:v,vol,page:$('pg').value.trim()})){render();detail(cur.id);toast(`${k} 단가를 저장했습니다`)}},
+ cmpx(){const seen=new Set(),rows=[];for(const e of est){if(seen.has(e.id))continue;seen.add(e.id);const x=byId.get(e.id);if(x)rows.push([...wide(x),e.price,e.from||e.src,e.qty])}if(!rows.length)return toast('현재 자료에서 견적 품목을 찾지 못했습니다');save(`단가대비표_${new Date().toLocaleDateString('sv')}.csv`,[[...WIDE,'적용단가','적용 출처','수량'],...rows])},
+ refx(){save(`물가지단가_${new Date().toLocaleDateString('sv')}.csv`,[WIDE,...all.filter(x=>refs[rkey(x)]).map(wide)])},
+ reftpl(){save('단가대비표_양식.csv',[WIDE.slice(0,-2)])},
+ refclear(){if(confirm('이 기기에 넣은 물가지·견적 단가를 모두 지울까요?')){refs={};ls.set('refs',refs);mine=mine.filter(x=>!x.refOnly);ls.set('mine',mine);rebuild();render()}},
+ kcmp(){const x=linked(kcur);if(x&&x.live)detail(x.id)},
  export(){save(`자재견적_${new Date().toLocaleDateString('sv')}.csv`,[['품명','규격','단위','단가','수량','금액','부가세','기준일','출처','한전 자재번호'],...est.map(e=>[e.name,e.spec,e.unit,e.price,e.qty,Math.round(e.price*e.qty),e.vat||'표시 없음',e.date,e.src,e.kno||'']),['합계','','','','',sum()]])}
 };
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b){if(e.target===$('dlg'))$('dlg').close();return}const d=b.dataset;
- if(d.act)act[d.act]();else if(d.v){view=d.v;limit=50;render();scrollTo(0,0)}else if(d.id)detail(d.id);else if(d.k)kepDetail(d.k);else if(d.ks){kst=d.ks;klimit=50;renderKep()}else if(d.link)setLink(d.link[0]==='f'?foundC[+d.link.slice(1)]:shownC[+d.link]);else if(d.c){cat=d.c;limit=50;rebuild();render()}
+ if(d.act)act[d.act]();else if(d.v){view=d.v;limit=50;render();scrollTo(0,0)}else if(d.id)detail(d.id);else if(d.padd)act.add(prices(cur)[+d.padd]);else if(d.pdel){if(setRef(cur,d.pdel)){render();detail(cur.id)}}else if(d.k)kepDetail(d.k);else if(d.ks){kst=d.ks;klimit=50;renderKep()}else if(d.link)setLink(d.link[0]==='f'?foundC[+d.link.slice(1)]:shownC[+d.link]);else if(d.c){cat=d.c;limit=50;rebuild();render()}
  else if(d.del){est.splice(+d.del,1);ls.set('est',est);render()}});
 document.addEventListener('input',e=>{const i=e.target.dataset.q;if(i!==undefined){const n=Number(e.target.value);est[i].qty=n>0?n:0;ls.set('est',est);document.querySelector(`[data-s="${i}"]`).textContent=fmt(Math.round(est[i].price*est[i].qty));$('sum').textContent=fmt(sum())}
  else if(e.target.id==='kq'){kq=e.target.value;klimit=50;kepList()}else if(e.target.id==='kfind')kepFind(e.target.value)
