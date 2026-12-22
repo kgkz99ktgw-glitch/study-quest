@@ -10,21 +10,25 @@ export const SOURCES = [
   { cat: '건축',     src: '시설공통자재', path: 'ao/PriceInfoService/getPriceInfoListFcltyCmmnMtrilBildng' },
   { cat: '기계설비', src: '시설공통자재', path: 'ao/PriceInfoService/getPriceInfoListFcltyCmmnMtrilMchnEqp' },
   { cat: '전기·통신', src: '시설공통자재', path: 'ao/PriceInfoService/getPriceInfoListFcltyCmmnMtrilElctyIrmc' },
+  { cat: '시공(토목)', src: '시장시공가격', path: 'ao/PriceInfoService/getPriceInfoListMrktCnstrctPcEngrk' },
+  { cat: '시공(건축)', src: '시장시공가격', path: 'ao/PriceInfoService/getPriceInfoListMrktCnstrctPcBildng' },
+  { cat: '시공(기계)', src: '시장시공가격', path: 'ao/PriceInfoService/getPriceInfoListMrktCnstrctPcMchnEqp' },
 ];
 export const MALL = { cat: '쇼핑몰', src: '종합쇼핑몰', path: 'at/ShoppingMallPrdctInfoService/getMASCntrctPrdctInfoList' };
 
-// 응답 항목 이름. 서비스 개정으로 이름이 바뀌면 여기에 추가합니다.
+// 응답 항목 이름 (공공데이터포털 공식 명세 기준, 2026-12 확인)
 const F = {
   code: ['prdctIdntNo', 'prdctClsfcNo'],
-  name: ['prdctClsfcNoNm', 'dtilPrdctClsfcNoNm', 'krnPrdctNm'],
-  spec: ['prdctSpecNm', 'krnPrdctNm', 'prdctIdntNoNm'],
+  name: ['prdctClsfcNoNm', 'krnPrdctNm'],
+  spec: ['prdctSpecNm', 'krnPrdctNm'],
   unit: ['unit', 'prdctUnit'],
   price: ['prce', 'cntrctPrceAmt'],
-  region: ['splyJrsdctnRgnNm', 'prdctSplyRgnNm'],
+  region: ['splyJrsdctRgnNm', 'prdctSplyRgnNm'],
   terms: ['dlvryCndtnNm', 'prdctDlvryCndtnNm'],
-  vat: ['vatYnNm', 'vatYn'],
-  corp: ['cntrctCorpNm', 'corpNm'],
-  date: ['prceNticeDt', 'nticeDt', 'cntrctBgnDate', 'rgstDt'],
+  vat: ['vatYnNm', 'vatAplDivNm'],
+  corp: ['cntrctCorpNm'],
+  date: ['nticeDt', 'cntrctBgnDate', 'rgstDt'],
+  end: ['cntrctEndDate'],
 };
 const pick = (r, ks) => { for (const k of ks) { const v = String(r[k] ?? '').trim(); if (v) return v; } return ''; };
 const day = s => { const d = s.replace(/\D/g, '').slice(0, 8); return d.length === 8 ? `${d.slice(0, 4)}-${d.slice(4, 6)}-${d.slice(6)}` : ''; };
@@ -34,6 +38,8 @@ export function normalize(r, s) {
   for (const k in F) o[k] = pick(r, F[k]);
   o.price = Number(o.price.replace(/,/g, ''));
   o.date = day(o.date);
+  o.end = day(o.end);
+  if (!o.end) delete o.end;
   if (!o.name || !(o.price > 0)) return null;
   if (o.spec === o.name) o.spec = '';
   o.vat = ({ Y: '부가세 포함', N: '부가세 별도' })[o.vat] ?? o.vat;
@@ -42,7 +48,7 @@ export function normalize(r, s) {
 }
 
 // 같은 품목·규격·지역은 하나로 합치고 최근 단가 이력(날짜 오름차순, 최대 12개)을 남깁니다.
-export function merge(old, fresh, cutoff) {
+export function merge(old, fresh, cutoff, today = '') {
   const m = new Map();
   for (const it of [...old, ...fresh]) {
     const prev = m.get(it.id);
@@ -51,7 +57,7 @@ export function merge(old, fresh, cutoff) {
     const [date, price] = hist.at(-1);
     m.set(it.id, { ...prev, ...it, date, price, hist });
   }
-  return [...m.values()].filter(x => !x.date || x.date >= cutoff)
+  return [...m.values()].filter(x => (x.end ? x.end >= today : !x.date || x.date >= cutoff))
     .sort((a, b) => a.name.localeCompare(b.name, 'ko') || a.spec.localeCompare(b.spec, 'ko'));
 }
 
@@ -72,6 +78,8 @@ export function parse(text) {
     const m = text.match(/<(?:returnAuthMsg|resultMsg|errMsg)>([^<]+)/);
     throw new Error(m ? m[1] : `JSON이 아닌 응답: ${text.slice(0, 80)}`);
   }
+  const gw = j.OpenAPI_ServiceResponse?.cmmMsgHeader;
+  if (gw) throw new Error(`${gw.returnReasonCode} ${gw.returnAuthMsg ?? gw.errMsg}`);
   const res = j.response ?? Object.values(j)[0] ?? {};
   const code = String(res.header?.resultCode ?? '');
   if (code === '03') return { rows: [], total: 0 }; // 자료 없음
@@ -80,7 +88,7 @@ export function parse(text) {
   return { rows: Array.isArray(it) ? it : it ? [it] : [], total: Number(res.body?.totalCount ?? 0) };
 }
 
-async function fetchAll(s, key, params, fetcher) {
+async function fetchAll(s, key, params, fetcher, wait) {
   const rows = [];
   for (let page = 1; ; page++) {
     if (page > 40) throw new Error('자료가 너무 많아 40쪽에서 멈췄습니다. 기간을 줄여 주세요');
@@ -90,9 +98,13 @@ async function fetchAll(s, key, params, fetcher) {
       try {
         const r = await fetcher(`${HOST}/${s.path}?${q}`, { signal: AbortSignal.timeout(30000) });
         text = await r.text();
-        if (!r.ok) throw Object.assign(new Error(`HTTP ${r.status} ${text.slice(0, 80)}`), { stop: r.status < 500 });
+        if (!r.ok) {
+          let why = text.slice(0, 80);
+          try { parse(text); } catch (e) { why = e.message; }
+          throw Object.assign(new Error(`HTTP ${r.status} ${why}`), { stop: r.status < 500 });
+        }
         break;
-      } catch (e) { if (e.stop || t === 3) throw e; await new Promise(z => setTimeout(z, t * 2000)); }
+      } catch (e) { if (e.stop || t === 4) throw e; await new Promise(z => setTimeout(z, t * wait)); }
     }
     const got = parse(text);
     rows.push(...got.rows);
@@ -100,12 +112,13 @@ async function fetchAll(s, key, params, fetcher) {
   }
 }
 
-export async function collect({ key, old, config, now = new Date(), fetcher = fetch, log = console.log }) {
+export async function collect({ key, old, config, now = new Date(), fetcher = fetch, log = console.log, wait = 4000 }) {
   const fresh = [], errors = [];
-  let succeeded = 0;
+  let succeeded = 0, dead = '';
   const run = async (s, label, params) => {
+    if (dead) return;
     try {
-      const raw = await fetchAll(s, key, params, fetcher);
+      const raw = await fetchAll(s, key, params, fetcher, wait);
       const items = raw.map(r => normalize(r, s)).filter(Boolean);
       if (raw.length && !items.length) throw new Error(`응답 항목 이름이 다릅니다. 받은 항목: ${Object.keys(raw[0]).join(', ')}`);
       fresh.push(...items); succeeded++;
@@ -113,17 +126,17 @@ export async function collect({ key, old, config, now = new Date(), fetcher = fe
     } catch (e) {
       const msg = `${label}: ${e.message}`.replaceAll(key, '***').replaceAll(encodeURIComponent(key), '***');
       errors.push(msg); log(`실패 - ${msg}`);
+      // 서버에 아예 닿지 않으면 나머지도 같으므로 바로 멈춥니다.
+      if (!succeeded && /fetch failed|timeout|aborted/i.test(e.message)) { dead = msg; log('조달청 서버에 연결되지 않아 중단합니다. 잠시 뒤 다시 실행해 주세요.'); }
     }
   };
-  const has = src => old.items.some(x => x.src === src);
-  for (const s of SOURCES)
-    for (const [a, b] of windows(has(s.src) ? 2 : config.firstMonths, now))
-      await run(s, `${s.cat} ${a}~${b}`, { inqryBgnDate: a, inqryEndDate: b });
-  const mall = windows(has(MALL.src) ? 2 : config.firstMonths, now);
+  for (const s of SOURCES) await run(s, `${s.src} ${s.cat}`, {});
+  const mall = windows(old.items.some(x => x.src === MALL.src) ? 2 : config.firstMonths, now);
+  // 조회구분 1 = 등록일시 기준
   for (const kw of config.mallKeywords)
-    await run(MALL, `쇼핑몰 ${kw}`, { prdctClsfcNoNm: kw, rgstDtBgnDt: mall.at(-1)[0] + '0000', rgstDtEndDt: mall[0][1] + '2359' });
+    await run(MALL, `쇼핑몰 ${kw}`, { inqryDiv: 1, prdctClsfcNoNm: kw, rgstDtBgnDt: mall.at(-1)[0] + '0000', rgstDtEndDt: mall[0][1] + '2359' });
   const cutoff = day(windows(config.keepMonths, now).at(-1)[0]);
-  return { succeeded, errors, items: merge(old.items, fresh, cutoff), received: fresh.length };
+  return { succeeded, errors, items: merge(old.items, fresh, cutoff, day(mall[0][1])), received: fresh.length };
 }
 
 if (import.meta.url === pathToFileURL(process.argv[1] ?? '').href) {

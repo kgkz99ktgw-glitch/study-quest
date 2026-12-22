@@ -25,7 +25,10 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - name: 단가 수집
+      - name: 공개 파일 확인 (인증키 필요 없음)
+        continue-on-error: true   # 포털이 가끔 연결을 받지 않으며, 그때는 기존 자료를 씁니다
+        run: node scripts/fetch-base.mjs
+      - name: API 단가 수집
         # 예약 실행은 인증키를 등록하기 전까지 건너뜁니다. 직접 실행하면 안내 메시지가 나옵니다.
         if: env.DATA_GO_KR_KEY != '' || github.event_name == 'workflow_dispatch'
         run: node scripts/fetch-prices.mjs
@@ -34,5 +37,5 @@ jobs:
         run: |
           git config user.name "price-bot"
           git config user.email "price-bot@users.noreply.github.com"
-          git add data/prices.json
+          git add data/prices.json data/base.json
           git diff --cached --quiet || (git commit -m "조달자재 단가 업데이트 $(date -u +%F_%H%M)" && git pull --rebase && git push)
