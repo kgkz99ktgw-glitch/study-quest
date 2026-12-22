@@ -10,8 +10,17 @@ jobs:
     timeout-minutes: 3
     steps:
       - run: |
-          for p in ao/PriceInfoService/getPriceInfoListFcltyCmmnMtril{Engrk,Bildng,MchnEqp,ElctyIrmc} at/ShoppingMallPrdctInfoService/getMASCntrctPrdctInfoList ao/PriceInfoService/getNoSuchOp zz/NoSuchService/getX; do
-            (curl -sS -m 30 -w '\n[%{http_code}]' "https://apis.data.go.kr/1230000/$p?serviceKey=TEST&type=json&numOfRows=1&pageNo=1" > o_$(basename $p) 2>&1; echo "== $p $(head -c 300 o_$(basename $p) | tr '\n' ' ')") &
-          done
-          for i in 15129415 15129471; do (curl -sSL -m 40 -o $i.html -w "PAGE $i %{http_code} %{size_download}\n" https://www.data.go.kr/data/$i/openapi.do 2>&1) & done; wait
-          for i in 15129415 15129471; do echo "#### $i"; [ -f $i.html ] && { grep -o '<title>[^<]*' $i.html; grep -n -i -E 'swagger|oprtin|PriceInfoService|PrdctInfoService' $i.html | cut -c1-600 | head -60; }; done; true
+          for i in 15129415 15129471; do curl -sSL -m 40 -o $i.html https://www.data.go.kr/data/$i/openapi.do & done; wait
+          cat > x.cjs <<'JS'
+          const fs=require('fs');
+          for(const [i,re] of [['15129415',/FcltyCmmnMtril/],['15129471',/getMASCntrctPrdctInfoList/]]){
+            const h=fs.readFileSync(i+'.html','utf8');const m=h.match(/const swaggerJson = `([\s\S]*?)`;/);
+            const d=JSON.parse(m[1].replace(/\\\\/g,'\\'));
+            console.log('####',i,d.host,d.basePath,JSON.stringify(d.schemes));console.log('PATHS',Object.keys(d.paths).join(' '));
+            const seen=new Set();const walk=(o,n)=>{if(!o||typeof o!=='object')return;if(o.$ref){return walk(o.$ref.split('/').slice(1).reduce((a,k)=>a?.[k],d),n)}
+              for(const [k,v] of Object.entries(o.properties||{})){console.log('   R',k,'|',String(v.description||'').replace(/\s+/g,' ').slice(0,110));walk(v,n)} if(o.items)walk(o.items,n);if(o.schema)walk(o.schema,n)};
+            for(const [p,v] of Object.entries(d.paths))if(re.test(p)){const g=v.get;console.log('== ',p,g.summary);
+              for(let q of g.parameters||[])console.log('   P',q.name,q.required?'*':'','|',String(q.description||'').replace(/\s+/g,' ').slice(0,220));walk((g.responses||{})['200'],p)}
+          }
+          JS
+          node x.cjs
