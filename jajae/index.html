@@ -17,7 +17,7 @@
 a{color:var(--pri)}
 [hidden]{display:none!important}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 -apple-system,"Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif;padding:env(safe-area-inset-top) 0 calc(76px + env(safe-area-inset-bottom));word-break:keep-all;overflow-wrap:anywhere}
-.w{max-width:860px;margin:0 auto;padding:0 16px}
+.w{max-width:1000px;margin:0 auto;padding:0 16px}
 button,input,select{font:inherit;color:inherit}button{cursor:pointer}
 :focus-visible{outline:2px solid var(--pri);outline-offset:2px}
 header.w{position:sticky;top:0;z-index:3;background:var(--bg);padding-top:14px;padding-bottom:8px}
@@ -80,7 +80,16 @@ table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}td,t
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const won=n=>Math.round(n*100)/100;const fmt=n=>won(n).toLocaleString('ko-KR');
-const ls={get(k,d){try{return JSON.parse(localStorage.getItem('jj_'+k))??d}catch{return d}},set(k,v){try{localStorage.setItem('jj_'+k,JSON.stringify(v));return true}catch{toast('기기 저장 공간이 부족해 저장하지 못했습니다');return false}}};
+const ls={get(k,d){try{return JSON.parse(localStorage.getItem('jj_'+k))??d}catch{return d}},set(k,v){try{localStorage.setItem('jj_'+k,JSON.stringify(v));changed();return true}catch{toast('기기 저장 공간이 부족해 저장하지 못했습니다');return false}}};
+// ── 보관 ── 자료는 브라우저에 저장되므로, 파일로 백업하거나 지정한 파일에 자동 저장합니다.
+const KEYS=['mine','favs','est','refs','kep','vol'];
+const idb=(mode,f)=>new Promise((ok,no)=>{const o=indexedDB.open('jajae',1);o.onupgradeneeded=()=>o.result.createObjectStore('kv');o.onerror=()=>no(o.error);o.onsuccess=()=>{const t=o.result.transaction('kv',mode),q=f(t.objectStore('kv'));t.oncomplete=()=>{o.result.close();ok(q.result)};t.onerror=t.onabort=()=>{o.result.close();no(t.error)}}});
+const kvGet=k=>idb('readonly',s=>s.get(k)).catch(()=>undefined),kvSet=(k,v)=>idb('readwrite',s=>v===undefined?s.delete(k):s.put(v,k));
+let dirty=Number(localStorage.getItem('jj_dirty'))||0,saved=localStorage.getItem('jj_saved')||'',auto=null,autoOK=false,saveT,newBase=null;
+const mark=n=>{dirty=n;try{localStorage.setItem('jj_dirty',n);if(!n){saved=new Date().toISOString();localStorage.setItem('jj_saved',saved)}}catch{}};
+function changed(){mark(dirty+1);if(autoOK){clearTimeout(saveT);saveT=setTimeout(autoSave,1200)}}
+const snapshot=()=>JSON.stringify({app:'jajae',version:1,saved:new Date().toISOString(),data:Object.fromEntries(KEYS.map(k=>[k,ls.get(k,null)])),base:newBase});
+async function autoSave(){const n=dirty;try{const w=await auto.createWritable();await w.write(snapshot());await w.close();mark(dirty-n)}catch{autoOK=false;toast('자동 저장 파일에 쓰지 못했습니다. 자료 화면에서 다시 지정해 주세요')}if(view==='data')render()}
 const flat=s=>s.toLowerCase().replace(/\s+/g,'');
 let base=[],book=null,updated=null,failed=false,mine=ls.get('mine',[]),refs=ls.get('refs',{}),kep=ls.get('kep',[]),kst='전체',kq='',klimit=50,linkNo=new Map(),favs=ls.get('favs',[]),est=ls.get('est',[]),view='find',cat='전체',limit=50,all=[],byId=new Map();
 // 공개 파일에는 공종 구분이 없어 물품분류번호 앞 두 자리로 나눕니다.
@@ -103,10 +112,13 @@ const rkey=x=>x.src!=='업체 단가표'&&x.code?'c'+x.code:x.id;
 const ownName=x=>x.own||(x.src==='업체 단가표'?x.corp||'업체 단가':'조달청');
 function prices(x){const a=x.refOnly?[]:[{src:ownName(x),price:x.price,vol:x.date,own:true}];const m=refs[rkey(x)]||{};for(const k in SRC)if(m[k])a.push({src:k,...m[k]});return a}
 const lowest=x=>Math.min(...prices(x).map(p=>p.price));
-function setRef(x,k,v){const id=rkey(x),m={...refs[id]};if(v)m[k]=v;else delete m[k];const next={...refs};if(Object.keys(m).length)next[id]=m;else delete next[id];if(!ls.set('refs',next))return false;refs=next;if(x.refOnly)rebuild();return true}
+// 발행월이나 단가가 바뀌면 이전 값을 이력으로 남깁니다(최대 24개).
+function withHist(o,v){const{h=[],...prev}=o||{};if(!o)return v;const same=prev.price===v.price&&(prev.vol||'')===(v.vol||'');const list=same||(prev.vol&&prev.vol===v.vol)?h:[prev,...h];return list.length?{...v,h:list.slice(0,24)}:v}
+const mergeRef=(o={},rf)=>{const m={...o};for(const k in rf)m[k]=withHist(m[k],rf[k]);return m};
+function setRef(x,k,v){const id=rkey(x),m={...refs[id]};if(v)m[k]=withHist(m[k],v);else delete m[k];const next={...refs};if(Object.keys(m).length)next[id]=m;else delete next[id];if(!ls.set('refs',next))return false;refs=next;if(x.refOnly)rebuild();return true}
 const refTag=x=>{const n=prices(x).filter(p=>!p.own).length;return n?`<br><span class="tag">물가지·견적 ${n}건</span> <small>최저 ${fmt(lowest(x))}원</small>`:''};
 function cmpHTML(x){const a=prices(x),lo=lowest(x),fixed=x.refOnly&&a.length<2;
- return`<h2 style="margin-top:8px">단가 비교 <span class="mute">${x.unit?'/ '+esc(x.unit):''}</span></h2>${a.map((p,i)=>`<div class="cmp"><span class="a"><b>${esc(p.src)}</b>${a.length>1&&p.price===lo?' <span class="tag ok">최저</span>':''}<br><span class="mute">${esc([p.vol,p.page&&p.page+'쪽'].filter(Boolean).join(' · ')||'발행월 없음')}</span></span><span class="pr"><b>${fmt(p.price)}</b>원</span><button class="btn" data-padd="${i}" aria-label="${esc(p.src)} 단가로 견적함에 담기">담기</button>${p.own||fixed?'':`<button class="btn" data-pdel="${esc(p.src)}" aria-label="${esc(p.src)} 단가 지우기">✕</button>`}</div>`).join('')}
+ return`<h2 style="margin-top:8px">단가 비교 <span class="mute">${x.unit?'/ '+esc(x.unit):''}</span></h2>${a.map((p,i)=>`<div class="cmp"><span class="a"><b>${esc(p.src)}</b>${a.length>1&&p.price===lo?' <span class="tag ok">최저</span>':''}<br><span class="mute">${esc([p.vol,p.page&&p.page+'쪽'].filter(Boolean).join(' · ')||'발행월 없음')}${p.h?.length?`<br>${p.h.slice(0,3).map(q=>`${esc(q.vol||'이전')} ${fmt(q.price)}원`).join(' ← ')}`:''}</span></span><span class="pr"><b>${fmt(p.price)}</b>원</span><button class="btn" data-padd="${i}" aria-label="${esc(p.src)} 단가로 견적함에 담기">담기</button>${p.own||fixed?'':`<button class="btn" data-pdel="${esc(p.src)}" aria-label="${esc(p.src)} 단가 지우기">✕</button>`}</div>`).join('')}
  <details style="margin:12px 0"${a.length<2?'':' open'}><summary>물가지·견적 단가 넣기</summary><div class="pf"><label>출처<select id="ps">${Object.entries(SRC).map(([k,v])=>`<option value="${k}">${k===v?k:`${k} (${v})`}</option>`).join('')}</select></label><label>단가(원)${x.unit?', '+esc(x.unit)+' 기준':''}<input id="pp" inputmode="decimal" autocomplete="off"></label><label>발행월<input id="pv" type="month" value="${esc(ls.get('vol',''))}"></label><label>쪽수<input id="pg" inputmode="numeric" autocomplete="off"></label></div><button class="btn p" data-act="psave">단가 저장</button></details>${a.length>1?'<p class="mute">부가세 포함 여부, 지역, 인도 조건이 같은 단가끼리 비교하세요.</p>':''}`}
 const WIDE=['물품식별번호','품명','규격','단위','조달청 단가','업체 단가',...Object.keys(SRC).flatMap(k=>[k+' 단가',k+' 발행월',k+' 페이지']),'최저단가','최저 출처'];
 function wide(x){const m=refs[rkey(x)]||{},mineP=x.src==='업체 단가표'&&!x.own&&!x.refOnly,lo=lowest(x);
@@ -128,11 +140,13 @@ function render(){
    :`<p class="mute" style="margin:0 0 6px">${a.length.toLocaleString()}개 품목</p><div class="list">${a.slice(0,limit).map(row).join('')}</div>${a.length>limit?'<div class="acts"><button class="btn" data-act="more">50개 더 보기</button></div>':''}`}
  else if(view==='est')renderEst();
  else if(view==='kep')renderKep();
- else $('out').innerHTML=`<h2>업체 단가표</h2><p>거래처 단가나 내려받은 조달청 자료를 CSV로 넣으면 함께 검색됩니다. 이 기기에만 저장됩니다.</p><p class="mute">첫 줄에 품명·단가 열이 있어야 합니다. 규격, 단위, 분류, 지역, 업체, 부가세, 날짜는 선택입니다. 엑셀에서는 ‘다른 이름으로 저장 → CSV’를 고르세요.</p>
+ else $('out').innerHTML=`<h2>백업</h2><p>${autoOK?`<b>${esc(auto.name)}</b> 파일에 자동 저장 중입니다.${dirty?' 저장하지 않은 변경이 있습니다.':''}`:auto?'자동 저장 파일의 사용 허용을 기다리고 있습니다. 화면을 누르면 브라우저가 묻습니다.':`넣은 자료는 이 브라우저에만 있어, 방문 기록을 지우거나 PC를 바꾸면 사라집니다. ${saved?`마지막 백업 ${new Date(saved).toLocaleString('ko-KR')}, 이후 변경 ${dirty}번.`:'아직 백업한 적이 없습니다.'}`}</p><div class="acts"><button class="btn p" data-act="backup">전체 백업 저장</button><button class="btn" data-act="restore">백업 불러오기</button>${window.showSaveFilePicker?`<button class="btn" data-act="autoset">${auto?'자동 저장 파일 바꾸기':'자동 저장 파일 지정'}</button>`:''}${auto?'<button class="btn" data-act="autooff">자동 저장 끄기</button>':''}</div>
+  <h2>업체 단가표</h2><p>거래처 단가나 내려받은 조달청 자료를 CSV로 넣으면 함께 검색됩니다. 이 기기에만 저장됩니다.</p><p class="mute">첫 줄에 품명·단가 열이 있어야 합니다. 규격, 단위, 분류, 지역, 업체, 부가세, 날짜는 선택입니다. 엑셀에서는 ‘다른 이름으로 저장 → CSV’를 고르세요.</p>
   <div class="acts"><button class="btn p" data-act="import">CSV 넣기</button><button class="btn" data-act="tpl">CSV 양식 받기</button>${mine.length?`<button class="btn" data-act="clear">업체 단가 ${mine.length.toLocaleString()}개 지우기</button>`:''}</div>
   <h2>물가지 단가</h2><p>물가정보, 물가자료, 거래가격, 유통물가와 업체 견적을 품목별로 넣어 조달청 단가와 비교합니다. 구독 중인 책자나 사이트를 보고 넣으세요. 물가지는 저작권이 있어 앱에 미리 넣어 두지 않으며, 넣은 값은 이 기기에만 저장됩니다.</p><p class="mute">하나씩 넣을 때는 품목을 눌러 ‘물가지·견적 단가 넣기’를, 여러 개는 아래 양식을 쓰세요. 물품식별번호가 같거나 품명·규격·단위가 모두 같으면 조달청 품목에 붙고, 아니면 새 품목으로 들어갑니다.</p>
   <div class="acts"><button class="btn p" data-act="import">대비표 CSV 넣기</button><button class="btn" data-act="reftpl">대비표 양식 받기</button>${Object.keys(refs).length?`<button class="btn" data-act="refx">물가지 단가 내보내기</button><button class="btn" data-act="refclear">물가지 단가 지우기</button>`:''}</div>
   <h2>들어 있는 자료</h2><p>${book?`<a href="${esc(book.url)}" target="_blank" rel="noopener">${esc(book.source)}</a> ${book.n.toLocaleString()}개, ${esc(book.date)} 기준입니다. 철근·레미콘·아스콘·시멘트·골재는 들어 있지 않습니다.`:updated?'조달청 API에서 모은 시설공통자재, 시장시공가격, 종합쇼핑몰 단가입니다.':'불러온 자료가 없습니다.'}</p>
+  <div class="acts"><button class="btn" data-act="basein">조달청 새 자료 넣기</button>${newBase?'<button class="btn" data-act="baseout">처음 자료로 되돌리기</button>':''}</div><p class="mute">공공데이터포털의 ‘조달청_공사원가_정기자재단가’ CSV를 받아 넣으면 단가가 바뀌고 이전 단가는 이력으로 남습니다.</p>
   <h2>단가를 쓸 때</h2><p>조달청 단가는 공사 원가계산용 참고 가격입니다. 조사·계약 시점, 지역, 수량, 인도 조건, 부가세 포함 여부에 따라 실제 구매가와 다를 수 있으니 입찰·계약 전에는 나라장터 원문을 확인하세요.</p>`}
 const sum=()=>est.reduce((s,e)=>s+Math.round(e.price*e.qty),0);
 function renderEst(){const vats=new Set(est.map(e=>e.vat||'부가세 표시 없음'));
@@ -162,11 +176,11 @@ async function importCSV(file){const t=await readText(file);
   const rf={};for(const k in rx){const p=num(at(rx[k].price??-1));if(p)rf[k]={price:p,vol:at(rx[k].vol??-1),page:at(rx[k].page??-1)}}
   const code=g('code').replace(/^'/,''),n=Object.keys(rf).length;let p=num(g('price')),own='',refOnly=false;
   const hit=wideOn&&n?byCode.get(code)||bySig.get(flat([g('name'),g('spec'),g('unit')].join('|'))):null;
-  if(hit){nref[rkey(hit)]={...nref[rkey(hit)],...rf};ok++;att++;continue}
+  if(hit){nref[rkey(hit)]=mergeRef(nref[rkey(hit)],rf);ok++;att++;continue}
   if(!p)p=num(at(corpP));if(!p&&(p=num(at(proc))))own='조달청(직접 입력)';if(!p&&n){p=Math.min(...Object.values(rf).map(v=>v.price));refOnly=true}
   if(!p){bad++;continue}
   const x={src:'업체 단가표',cat:g('cat')||(wideOn?'물가지·직접 입력':'업체 단가'),name:g('name'),spec:g('spec'),unit:g('unit'),price:p,region:g('region'),terms:'',vat:g('vat'),corp:g('corp'),code,date:g('date')};if(own)x.own=own;if(refOnly)x.refOnly=true;
-  x.id=['업체',x.cat,x.code,x.name,x.spec,x.unit,x.region,x.corp].join('|');m.set(x.id,x);if(n)nref[x.id]={...nref[x.id],...rf};ok++}
+  x.id=['업체',x.cat,x.code,x.name,x.spec,x.unit,x.region,x.corp].join('|');m.set(x.id,x);if(n)nref[x.id]=mergeRef(nref[x.id],rf);ok++}
  if(!ok)return toast('넣을 수 있는 줄이 없습니다. 단가가 숫자인지 확인해 주세요');
  const next=[...m.values()];if(!ls.set('mine',next.map(({_s,_f,...x})=>x)))return;mine=next;if(!ls.set('refs',nref))return;refs=nref;
  rebuild();render();toast(`${ok}개를 넣었습니다${att?`. ${att}개는 조달청 품목에 붙였습니다`:''}${bad?`. 품명이나 단가가 없는 ${bad}줄은 뺐습니다`:''}`)}
@@ -217,7 +231,8 @@ function importKep(t){const first=t.replace(/^\uFEFF/,'').split('\n').slice(0,20
  const prev=kep;kep=[...next.values()];if(!saveKep()){kep=prev;return}
  rebuild();render();toast(`${r.items.length.toLocaleString()}개를 넣었습니다${back?`. ${back}개는 물품번호로 연결했습니다`:''}${r.broken?`. 번호가 깨진 ${r.broken}줄은 뺐습니다`:''}${r.bad?`. 번호나 품명이 없는 ${r.bad}줄은 뺐습니다`:''}`)}
 async function save(name,rows){const cell=v=>{v=String(v??'');if(/^[=+\-@\t]/.test(v)&&isNaN(v))v="'"+v;return/[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v};
- const f=new File(['\uFEFF'+rows.map(r=>r.map(cell).join(',')).join('\r\n')],name,{type:'text/csv'});
+ await saveFile(name,'\uFEFF'+rows.map(r=>r.map(cell).join(',')).join('\r\n'),'text/csv')}
+async function saveFile(name,text,type){const f=new File([text],name,{type});
  if(/iPhone|iPad|Android/.test(navigator.userAgent)&&navigator.canShare?.({files:[f]})){try{await navigator.share({files:[f]})}catch(e){if(e.name!=='AbortError')toast('파일을 내보내지 못했습니다')}return}
  const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1e4)}
 const act={
@@ -237,6 +252,13 @@ const act={
  refx(){save(`물가지단가_${new Date().toLocaleDateString('sv')}.csv`,[WIDE,...all.filter(x=>refs[rkey(x)]).map(wide)])},
  reftpl(){save('단가대비표_양식.csv',[WIDE.slice(0,-2)])},
  refclear(){if(confirm('이 기기에 넣은 물가지·견적 단가를 모두 지울까요?')){refs={};ls.set('refs',refs);mine=mine.filter(x=>!x.refOnly);ls.set('mine',mine);rebuild();render()}},
+ async backup(){const t=snapshot(),d=new Date();await saveFile(`자재단가_백업_${d.toLocaleDateString('sv')}.json`,t,'application/json');mark(0);render()},
+ restore(){pick('.json,application/json',async f=>restore(await f.text()))},
+ async autoset(){let h;try{h=await showSaveFilePicker({suggestedName:'자재단가_자동저장.json',types:[{description:'자재단가 백업',accept:{'application/json':['.json']}}]})}catch{return}
+  auto=h;autoOK=true;try{await kvSet('auto',h)}catch{toast('파일 위치를 기억하지 못해, 다시 열면 새로 지정해야 합니다')}await autoSave();if(autoOK)toast('자동 저장을 켰습니다')},
+ async autooff(){auto=null;autoOK=false;await kvSet('auto',undefined);render()},
+ basein(){pick('.csv,text/csv',importBase)},
+ async baseout(){if(!confirm('넣은 조달청 자료와 그 이력을 지우고 처음 자료로 되돌릴까요?'))return;await kvSet('base',undefined);changed();await load()},
  kcmp(){const x=linked(kcur);if(x&&x.live)detail(x.id)},
  export(){save(`자재견적_${new Date().toLocaleDateString('sv')}.csv`,[['품명','규격','단위','단가','수량','금액','부가세','기준일','출처','한전 자재번호'],...est.map(e=>[e.name,e.spec,e.unit,e.price,e.qty,Math.round(e.price*e.qty),e.vat||'표시 없음',e.date,e.src,e.kno||'']),['합계','','','','',sum()]])}
 };
@@ -250,16 +272,42 @@ $('file').addEventListener('change',async e=>{const f=e.target.files[0];e.target
 // 큰 목록을 입력칸에 그리면 화면이 오래 멈춰서 바로 읽습니다.
 document.addEventListener('paste',e=>{if(e.target.id!=='kpaste')return;const t=e.clipboardData?.getData('text/plain')||'';if(t.length>5000){e.preventDefault();importKep(t)}});
 $('kfile').addEventListener('change',async e=>{const f=e.target.files[0];e.target.value='';if(f)try{importKep(await readText(f))}catch{toast('파일을 읽지 못했습니다')}});
+async function restore(t){let j;try{j=JSON.parse(t)}catch{}if(j?.app!=='jajae'||!j.data)return toast('이 앱의 백업 파일이 아닙니다');
+ if(!confirm(`${new Date(j.saved).toLocaleString('ko-KR')} 백업으로 바꿀까요? 지금 넣은 자료는 모두 백업 내용으로 대체됩니다.`))return;
+ const prev=KEYS.map(k=>[k,localStorage.getItem('jj_'+k)]);
+ for(const k of KEYS){const v=j.data[k];if(v==null)localStorage.removeItem('jj_'+k);else if(!ls.set(k,v)){for(const[a,b]of prev)b===null?localStorage.removeItem('jj_'+a):localStorage.setItem('jj_'+a,b);return}}
+ try{await kvSet('base',j.base||undefined)}catch{return toast('조달청 자료를 복원하지 못했습니다')}
+ mark(0);if(autoOK)await autoSave();location.reload()}
+// 조달청 '공사원가 정기자재단가' CSV를 직접 반입해 기본 자료를 바꿉니다. 품목별 단가 이력은 이어집니다.
+async function importBase(file){const rows=parseCSV(await readText(file)),h=(rows.shift()||[]).map(c=>c.trim()),at=n=>h.indexOf(n),ix=[at('자재코드'),at('자원명'),at('자원규격명'),at('단위'),at('재료비단가'),at('비고내용')];
+ if(ix.slice(0,5).some(i=>i<0))return toast('정기자재단가 파일이 아닙니다. 자재코드, 자원명, 자원규격명, 단위, 재료비단가 열이 있어야 합니다');
+ const m=file.name.match(/(20\d\d)[-_.]?(\d\d)[-_.]?(\d\d)/),date=m?m.slice(1).join('-'):prompt('이 자료의 기준일을 넣어 주세요 (예: 2026-03-31)','');if(!/^20\d\d-\d\d-\d\d$/.test(date||''))return toast('기준일이 없어 넣지 않았습니다');
+ if(book&&date<book.date&&!confirm(`지금 자료(${book.date})보다 오래된 자료입니다. 그래도 바꿀까요?`))return;
+ const old=new Map(base.filter(x=>x.id.startsWith('정기|')).map(x=>[x.code,x])),items=new Map();let up=0,down=0,add=0;
+ for(const r of rows){const[code,name,spec,unit,p,note]=ix.map(i=>(r[i]||'').replace(/\s+/g,' ').trim()),price=Number(p.replace(/,/g,''));if(!code||!name||!(price>0))continue;
+  const o=old.get(code),x={code,name,spec,unit,price};if(note)x.note=note;if(o){if(price>o.price)up++;else if(price<o.price)down++;x.hist=[...(o.hist?.length?o.hist:[[o.date,o.price]]).filter(q=>q[0]!==date),[date,price]].sort((a,b)=>a[0]<b[0]?-1:1).slice(-12)}else add++;items.set(code,x)}
+ if(items.size<1000)return toast(`품목이 ${items.size}개뿐이라 바꾸지 않았습니다`);
+ const gone=[...old.keys()].filter(k=>!items.has(k)).length;
+ if(!confirm(`${date} 기준 ${items.size.toLocaleString()}개로 바꿉니다.\n오른 품목 ${up.toLocaleString()}개, 내린 품목 ${down.toLocaleString()}개, 새 품목 ${add.toLocaleString()}개, 빠진 품목 ${gone.toLocaleString()}개`))return;
+ const b={source:'조달청 공사원가 정기자재단가',url:'https://www.data.go.kr/data/15151386/fileData.do',date,items:[...items.values()]};
+ try{await kvSet('base',b)}catch{return toast('저장 공간이 부족해 넣지 못했습니다')}newBase=b;changed();await load();toast('조달청 자료를 바꿨습니다')}
+const pick=(accept,f)=>{const i=document.createElement('input');i.type='file';i.accept=accept;i.onchange=()=>i.files[0]&&Promise.resolve(f(i.files[0])).catch(()=>toast('파일을 읽지 못했습니다'));i.click()};
+async function autoInit(){auto=await kvGet('auto')||null;if(!auto)return;const q={mode:'readwrite'};
+ autoOK=await auto.queryPermission(q).catch(()=>'')==='granted';
+ // 브라우저를 다시 열면 권한을 한 번 확인받아야 합니다. 첫 클릭 때 묻습니다.
+ if(!autoOK)addEventListener('click',async()=>{autoOK=await auto.requestPermission(q).catch(()=>'')==='granted';if(autoOK&&dirty)autoSave();if(view==='data')render()},{once:true});
+ if(view==='data')render()}
+addEventListener('storage',e=>{if(document.hidden&&KEYS.some(k=>'jj_'+k===e.key))location.reload()});
 async function load(){
- const get=async f=>{const r=await fetch(f,{cache:'no-cache'});if(!r.ok)throw 0;return r.json()};
+ const get=async f=>{const d=globalThis.JAJAE_DATA?.[f];if(d)return d;const r=await fetch(f,{cache:'no-cache'});if(!r.ok)throw 0;return r.json()};
  const [api,file]=await Promise.allSettled([get('data/prices.json'),get('data/base.json')]);
- const a=api.value||{items:[]},b=file.value;updated=a.updated;base=a.items;book=null;
+ const a=api.value||{items:[]};newBase=await kvGet('base')||null;const b=newBase&&(!file.value||newBase.date>=file.value.date)?newBase:file.value;updated=a.updated;base=a.items;book=null;
  // API의 시설공통자재가 들어오면 더 오래된 공개 파일은 쓰지 않습니다.
  if(b&&!a.items.some(x=>x.src==='시설공통자재')){book={...b,n:b.items.length,items:null};
-  base=base.concat(b.items.map(x=>({...x,id:'정기|'+x.code,src:b.source,cat:GROUP[x.code.slice(0,2)]||'기타',spec:x.spec.startsWith(x.name+',')?x.spec.slice(x.name.length+1).trim():x.spec===x.name?'':x.spec,region:'',terms:'',vat:'',corp:'',date:b.date,hist:[]})))}
+  base=base.concat(b.items.map(x=>({...x,id:'정기|'+x.code,src:b.source,cat:GROUP[x.code.slice(0,2)]||'기타',spec:x.spec.startsWith(x.name+',')?x.spec.slice(x.name.length+1).trim():x.spec===x.name?'':x.spec,region:'',terms:'',vat:'',corp:'',date:b.date,hist:x.hist||[]})))}
  failed=!base.length;rebuild();render()}
-if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
-load();
+if('serviceWorker'in navigator&&location.protocol!=='file:')navigator.serviceWorker.register('sw.js').catch(()=>{});
+load();autoInit();
 }
 </script>
 </body>
