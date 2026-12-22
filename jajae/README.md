@@ -18,6 +18,8 @@
 
 > API 주소와 항목 이름은 공식 명세나 실제 응답으로 아직 확인하지 못했습니다. 첫 수집이 실패하면 Actions 로그의 ‘실패’ 줄을 보고 `scripts/fetch-prices.mjs` 위쪽의 `SOURCES`, `MALL`, `F`와 `collect`의 조회 조건을 맞추세요.
 
+> 로그에 `fetch failed`나 시간 초과만 나오면 GitHub 서버에서 조달청 API로 연결되지 않는 것입니다(개발 환경에서도 연결이 끊겼습니다). 그때는 국내 PC에 Node.js 22를 설치하고 `jajae` 폴더에서 환경 변수 `DATA_GO_KR_KEY`를 설정한 뒤 `node scripts/fetch-prices.mjs`를 실행하고, 바뀐 `data/prices.json`을 올리면 됩니다.
+
 ## 바꾸고 싶을 때
 
 - 쇼핑몰에서 모을 품목: `config.json`의 `mallKeywords` (세부품명)
