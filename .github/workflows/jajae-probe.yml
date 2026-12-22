@@ -3,21 +3,16 @@ on:
   push:
     branches: [claude/hopeful-keller-cf76gt]
 permissions:
-  contents: read
+  contents: write
 jobs:
   probe:
     runs-on: ubuntu-latest
     timeout-minutes: 6
     steps:
+      - uses: actions/checkout@v4
+      - run: node jajae/scripts/fetch-base.mjs
       - run: |
-          mkdir out; C="curl -sSL --connect-timeout 8 --retry 4 --retry-all-errors -b jar -c jar"; B=https://www.data.go.kr
-          $C -m 25 -o p.html $B/data/15151386/fileData.do
-          grep -o -E 'src="[^"]*(file|File)[^"]*\.js[^"]*"' p.html || true
-          $C -m 25 -o info.json "$B/tcs/dss/selectFileDataDownload.do?recommendDataYn=Y&publicDataPk=15151386&publicDataDetailPk=uddi:747e2dc2-abeb-4759-8129-d854c3abbe09"
-          head -c 1500 info.json; echo
-          f=$(grep -o -E '"atchFileId" *: *"[^"]+"' info.json | head -1 | cut -d'"' -f4); n=$(grep -o -E '"fileDetailSn" *: *"?[0-9]+' info.json | head -1 | grep -o -E '[0-9]+$')
-          echo "FILE $f $n"
-          $C -m 90 -D h -o out/prices.csv "$B/cmm/cmm/fileDownload.do?atchFileId=$f&fileDetailSn=${n:-1}"; cat h; ls -l out; file out/*
-          grep -n -A25 'fn_fileDataDown *[:=(]' p.html | cut -c1-200 | head -60
-      - uses: actions/upload-artifact@v4
-        with: {name: files, path: out, retention-days: 1}
+          git config user.name "price-bot"
+          git config user.email "price-bot@users.noreply.github.com"
+          git add jajae/data/base.json
+          git commit -m "조달청 정기자재단가 기본 자료 저장" && git push
