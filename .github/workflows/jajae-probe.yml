@@ -10,12 +10,9 @@ jobs:
     timeout-minutes: 6
     steps:
       - run: |
-          mkdir out; C="curl -sSL --connect-timeout 8 --retry 4 --retry-all-errors"
-          for i in 15083244 15151386 15142663; do (
-            $C -m 25 -o $i.html https://www.data.go.kr/data/$i/fileData.do
-            u=$(grep -o -E 'https://www.data.go.kr/cmm/cmm/fileDownload.do[^"]*' $i.html | head -1 | sed 's/&amp;/\&/g')
-            [ -n "$u" ] && $C -m 150 -D out/$i.hdr -o out/$i.bin "$u"
-            { echo "#### $i $u"; tr '\n' ' ' < $i.html | sed -E 's/<script.*<\/script>//g' | grep -o -P '<th[^>]*>.*?</td>' | sed -E 's/<[^>]*>/ /g; s/[[:space:]]+/ /g' | cut -c1-300 | head -30; grep -i -E 'disposition|content-type' out/$i.hdr; ls -l out/$i.bin; file out/$i.bin; } > $i.log 2>&1 ) & done; wait; cat *.log
-          rm -f out/*.hdr
-      - uses: actions/upload-artifact@v4
-        with: {name: files, path: out, retention-days: 1}
+          for i in 15083244 15151386 15142663; do (curl -sSL --connect-timeout 8 -m 25 --retry 4 --retry-all-errors -o $i.html https://www.data.go.kr/data/$i/fileData.do) & done; wait
+          for i in 15083244 15151386 15142663; do echo "#### $i $(wc -c < $i.html)"
+            grep -o -P '<script type="application/ld\+json">.*?</script>' $i.html | cut -c1-2500
+            grep -n -i -E 'atchFileId|fileDownload|fn_file|contentUrl|publicDataDetailPk' $i.html | sed -E 's/[[:space:]]+/ /g' | cut -c1-300 | sort -u -t: -k2 | head -25
+            sed -E 's/<[^>]*>/ /g' $i.html | tr -s '[:space:]' ' ' | grep -o -E '(이용허락범위|업데이트 주기|차기 등록|전체 행|확장자|로그인).{0,90}' | head -12
+          done
