@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>조달자재 단가 조회</title>
+<meta name="theme-color" content="#12403a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="자재단가">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="icon" href="icons/icon-192.png">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#eef1f0,#121615);--card:light-dark(#fff,#1c2220);--ink:light-dark(#14201d,#e8eeec);--mute:light-dark(#55635f,#9caaa6);--line:light-dark(#cdd6d3,#323b38);--pri:light-dark(#12403a,#8fd3c4);--on:light-dark(#fff,#0d2420);--up:light-dark(#b3261e,#ff9a90);--down:light-dark(#1f5fae,#8fbcff);--warn:light-dark(#fff2cf,#3a2f10)}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 -apple-system,"Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif;padding:env(safe-area-inset-top) 0 calc(76px + env(safe-area-inset-bottom));word-break:keep-all;overflow-wrap:anywhere}
+.w{max-width:860px;margin:0 auto;padding:0 16px}
+button,input,select{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:2px solid var(--pri);outline-offset:2px}
+header.w{position:sticky;top:0;z-index:3;background:var(--bg);padding-top:14px;padding-bottom:8px}
+h1{font-size:22px;margin:0;letter-spacing:-.02em}h2{font-size:18px;margin:20px 0 8px}
+.mute{color:var(--mute);font-size:14px}
+input,select{min-height:48px;border:1px solid var(--line);border-radius:10px;background:var(--card);padding:0 12px;width:100%}
+#q{margin:10px 0 8px;font-size:17px}
+.chips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:2px}
+.chip,.btn{min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:10px;background:var(--card);white-space:nowrap;flex:none}
+.chip[aria-pressed=true],.btn.p{background:var(--pri);border-color:var(--pri);color:var(--on);font-weight:600}
+.filters{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:4px 0 10px}
+.list{background:var(--card);border-radius:14px;overflow:hidden}
+.row{display:flex;gap:12px;align-items:center;width:100%;border:0;border-bottom:1px solid var(--line);background:none;text-align:left;padding:12px 14px}
+.row:last-child{border-bottom:0}.row>.a{flex:1}
+.n{font-weight:650}.pr{text-align:right;flex:none;font-variant-numeric:tabular-nums}
+.pr b{font-size:18px}.up{color:var(--up)}.down{color:var(--down)}
+.empty{padding:36px 20px;text-align:center;background:var(--card);border-radius:14px}.empty .btn{margin-top:14px}
+.warn{background:var(--warn);border-radius:10px;padding:10px 14px;margin:0 0 10px;font-size:14px}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+nav{position:fixed;inset:auto 0 0;background:var(--card);border-top:1px solid var(--line);display:flex;justify-content:center;padding-bottom:env(safe-area-inset-bottom);z-index:4}
+nav button{flex:1;max-width:215px;min-height:60px;border:0;border-top:3px solid transparent;background:none;color:var(--mute)}
+nav button[aria-current=page]{color:var(--pri);border-color:var(--pri);font-weight:700}
+.est{padding:12px 14px;border-bottom:1px solid var(--line)}.est:last-child{border:0}
+.ql{display:flex;gap:8px;align-items:center;margin-top:8px}.ql input{width:110px;text-align:right}.ql .pr{flex:1}
+.total{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:16px 14px;background:var(--pri);color:var(--on);border-radius:14px;margin-top:10px}.total b{font-size:24px;font-variant-numeric:tabular-nums}
+dialog{border:0;border-radius:16px;background:var(--card);color:var(--ink);width:min(560px,calc(100% - 24px));max-height:88dvh;padding:20px}dialog::backdrop{background:#0008}
+dialog h2{margin:0;font-size:20px}dl{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;margin:14px 0}dt{color:var(--mute)}dd{margin:0}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}td,th{padding:7px 0;border-bottom:1px solid var(--line);text-align:left;font-weight:400}td:last-child,th:last-child{text-align:right}th{color:var(--mute);font-size:14px}
+#toast{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;z-index:9;width:max-content;max-width:90%}
+</style>
+</head>
+<body>
+<header class="w">
+  <h1 id="title">조달자재 단가 조회</h1>
+  <div class="mute" id="upd">불러오는 중…</div>
+  <div id="tools">
+    <input id="q" type="search" placeholder="품명·규격 (예: 철근 D13)" aria-label="품명·규격 검색" autocomplete="off">
+    <div class="chips" id="cats" role="group" aria-label="분류"></div>
+  </div>
+</header>
+<main class="w">
+  <div class="warn" id="sample" hidden>지금 보이는 품목과 금액은 <b>화면 확인용 예시</b>입니다. 실제 단가가 아닙니다.</div>
+  <div class="filters" id="filters">
+    <select id="region" aria-label="공급 지역"></select>
+    <select id="sort" aria-label="정렬"><option value="name">품명순</option><option value="low">낮은 단가순</option><option value="high">높은 단가순</option><option value="new">최근 날짜순</option></select>
+  </div>
+  <div id="out"></div>
+</main>
+<nav aria-label="화면"><button data-v="find">단가 조회</button><button data-v="fav">관심</button><button data-v="est">견적함</button><button data-v="data">자료</button></nav>
+<dialog id="dlg" aria-labelledby="dt"></dialog>
+<input type="file" id="file" accept=".csv,text/csv" hidden>
+<div id="toast" role="status" hidden></div>
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const won=n=>Math.round(n*100)/100;const fmt=n=>won(n).toLocaleString('ko-KR');
+const ls={get(k,d){try{return JSON.parse(localStorage.getItem('jj_'+k))??d}catch{return d}},set(k,v){try{localStorage.setItem('jj_'+k,JSON.stringify(v));return true}catch{toast('기기 저장 공간이 부족해 저장하지 못했습니다');return false}}};
+const flat=s=>s.toLowerCase().replace(/\s+/g,'');
+let base=[],updated=null,failed=false,mine=ls.get('mine',[]),favs=ls.get('favs',[]),est=ls.get('est',[]),sample=false,view='find',cat='전체',limit=50,all=[],byId=new Map();
+// 예시 자료: 실제 단가로 오해하지 않도록 이름에 '예시'를 붙이고 둥근 금액만 씁니다.
+const SAMPLE=[['토목','철근','SD400, D13','톤',1000,'전국',[900,950,1000]],['토목','레미콘','25-24-150','㎥',200,'서울',[200,200]],['토목','레미콘','25-24-150','㎥',300,'부산',[310,300]],['건축','석고보드','9.5×900×1800mm','장',10,'전국',[10]],['기계설비','배관용 강관','50A','m',30,'전국',[28,30]],['전기·통신','전선','2.5㎟','m',5,'전국',[5]]]
+ .map((r,i)=>({id:'예시|'+i,src:'예시',cat:r[0],name:'[예시] '+r[1],spec:r[2],unit:r[3],price:r[4],region:r[5],terms:'',vat:'부가세 별도',corp:'',date:`2000-0${r[6].length}-01`,hist:r[6].map((p,j)=>[`2000-0${j+1}-01`,p])}));
+
+let tt;function toast(m){$('toast').textContent=m;$('toast').hidden=false;clearTimeout(tt);tt=setTimeout(()=>$('toast').hidden=true,3000)}
+function rebuild(){all=[...base,...mine,...(sample?SAMPLE:[])];for(const x of all)x._s??=flat([x.name,x.spec,x.corp,x.code].join(' '));byId=new Map(all.map(x=>[x.id,x]));
+ const rs=[...new Set(all.map(x=>x.region).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'ko')),keep=$('region').value;
+ $('region').innerHTML='<option value="">모든 지역</option>'+rs.map(r=>`<option>${esc(r)}</option>`).join('');$('region').value=rs.includes(keep)?keep:'';
+ const cs=['전체',...new Set(all.map(x=>x.cat))];if(!cs.includes(cat))cat='전체';
+ $('cats').innerHTML=cs.map(c=>`<button class="chip" data-c="${esc(c)}" aria-pressed="${c===cat}">${esc(c)}</button>`).join('')}
+function diff(x){const h=x.hist||[];if(h.length<2)return'';const p=h.at(-2)[1],d=x.price-p;if(!d)return'<span class="mute">변동 없음</span>';
+ return`<span class="${d>0?'up':'down'}">${d>0?'▲':'▼'} ${fmt(Math.abs(d))} (${Math.abs(d/p*100).toFixed(1)}%)</span>`}
+const row=x=>`<button class="row" data-id="${esc(x.id)}"><span class="a"><span class="n">${esc(x.name)}</span><br>${x.spec?esc(x.spec)+'<br>':''}<span class="mute">${esc([x.cat,x.region,x.corp,x.date].filter(Boolean).join(' · '))}</span></span><span class="pr"><b>${fmt(x.price)}</b>원<br><span class="mute">${x.unit?'/ '+esc(x.unit):''}</span> <small>${diff(x)}</small></span></button>`;
+const empty=(m,b='')=>`<div class="empty">${m}${b?'<br>'+b:''}</div>`;
+function results(){const t=$('q').value.toLowerCase().split(/\s+/).filter(Boolean),r=$('region').value,s=$('sort').value;
+ const a=(view==='fav'?favs.map(f=>byId.get(f)).filter(Boolean):all).filter(x=>(cat==='전체'||x.cat===cat)&&(!r||x.region===r)&&t.every(k=>x._s.includes(k)));
+ const c={name:(a,b)=>a.name.localeCompare(b.name,'ko')||a.spec.localeCompare(b.spec,'ko',{numeric:true}),low:(a,b)=>a.price-b.price,high:(a,b)=>b.price-a.price,new:(a,b)=>b.date.localeCompare(a.date)}[s];return a.sort(c)}
+function render(){
+ const list=view==='find'||view==='fav';
+ $('title').textContent={find:'조달자재 단가 조회',fav:'관심 품목',est:'견적함',data:'자료 관리'}[view];
+ $('tools').hidden=$('filters').hidden=!list||!all.length;$('sample').hidden=!sample;
+ $('upd').textContent=failed?'조달청 단가를 불러오지 못했습니다. 인터넷 연결을 확인해 주세요.':updated?`조달청 단가 ${new Date(updated).toLocaleDateString('ko-KR')} 수집`:'조달청 단가를 아직 수집하지 않았습니다';
+ document.querySelectorAll('nav button').forEach(b=>{b.dataset.v===view?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current');if(b.dataset.v==='est')b.textContent='견적함'+(est.length?` ${est.length}`:'')});
+ if(list){const a=results();
+  $('out').innerHTML=!all.length?empty('아직 단가 자료가 없습니다.<br>자료 화면에서 업체 단가표(CSV)를 넣을 수 있습니다.','<button class="btn p" data-v="data">자료 화면 열기</button> <button class="btn" data-act="sample">예시로 둘러보기</button>')
+   :!a.length?empty(view==='fav'&&!favs.length?'품목을 눌러 관심에 추가하면 여기에 모입니다.':'조건에 맞는 품목이 없습니다. 검색어를 줄이거나 분류·지역을 바꿔 보세요.')
+   :`<p class="mute" style="margin:0 0 6px">${a.length.toLocaleString()}개 품목</p><div class="list">${a.slice(0,limit).map(row).join('')}</div>${a.length>limit?'<div class="acts"><button class="btn" data-act="more">50개 더 보기</button></div>':''}`}
+ else if(view==='est')renderEst();
+ else $('out').innerHTML=`<h2>업체 단가표</h2><p>거래처 단가나 내려받은 조달청 자료를 CSV로 넣으면 함께 검색됩니다. 이 기기에만 저장됩니다.</p><p class="mute">첫 줄에 품명·단가 열이 있어야 합니다. 규격, 단위, 분류, 지역, 업체, 부가세, 날짜는 선택입니다. 엑셀에서는 ‘다른 이름으로 저장 → CSV’를 고르세요.</p>
+  <div class="acts"><button class="btn p" data-act="import">CSV 넣기</button><button class="btn" data-act="tpl">CSV 양식 받기</button>${mine.length?`<button class="btn" data-act="clear">업체 단가 ${mine.length.toLocaleString()}개 지우기</button>`:''}</div>
+  <h2>예시 자료</h2><p>화면을 익히기 위한 가짜 금액입니다.</p><div class="acts"><button class="btn" data-act="sample">${sample?'예시 숨기기':'예시 보기'}</button></div>
+  <h2>단가를 쓸 때</h2><p>조달청 자료는 공고·계약 시점의 가격입니다. 지역, 인도 조건, 부가세 포함 여부에 따라 실제 구매가와 다를 수 있으니 입찰·계약 전에는 나라장터 원문을 확인하세요.</p>`}
+const sum=()=>est.reduce((s,e)=>s+Math.round(e.price*e.qty),0);
+function renderEst(){const vats=new Set(est.map(e=>e.vat||'부가세 표시 없음'));
+ $('out').innerHTML=!est.length?empty('품목을 눌러 견적함에 담으면 수량별 금액과 합계를 계산합니다.')
+ :`${vats.size>1?'<div class="warn">부가세 기준이 다른 품목이 섞여 있습니다. 합계를 쓰기 전에 품목별 기준을 확인하세요.</div>':''}<div class="list">${est.map((e,i)=>`<div class="est"><div class="n">${esc(e.name)}</div><div>${esc(e.spec)}</div><div class="mute">${fmt(e.price)}원${e.unit?' / '+esc(e.unit):''} · ${esc(e.vat||'부가세 표시 없음')}${e.date?' · '+esc(e.date):''}</div><div class="ql"><input type="number" inputmode="decimal" min="0" step="any" value="${e.qty}" data-q="${i}" aria-label="${esc(e.name)} 수량"><span>${esc(e.unit)}</span><span class="pr"><b data-s="${i}">${fmt(Math.round(e.price*e.qty))}</b>원</span><button class="btn" data-del="${i}" aria-label="${esc(e.name)} 빼기">빼기</button></div></div>`).join('')}</div>
+ <div class="total"><span>합계<br><small>${vats.size===1?esc([...vats][0]):'부가세 기준 혼합'}</small></span><span><b id="sum">${fmt(sum())}</b>원</span></div><div class="acts"><button class="btn p" data-act="export">CSV로 내보내기</button><button class="btn" data-act="empty">견적함 비우기</button></div><p class="mute">담을 때의 단가로 계산합니다. 품목별 금액은 원 단위로 반올림합니다.</p>`}
+let cur;function detail(id){const x=byId.get(id);if(!x)return;cur=x;const f=favs.includes(id),h=[...(x.hist||[])].reverse();
+ const info=[['규격',x.spec],['분류',x.cat],['지역',x.region],['인도 조건',x.terms],['부가세',x.vat||'표시 없음'],['업체',x.corp],['품목번호',x.code],['기준일',x.date||'표시 없음'],['출처',x.src]];
+ $('dlg').innerHTML=`<h2 id="dt">${esc(x.name)}</h2><div style="font-size:28px;font-weight:700">${fmt(x.price)}원 <span class="mute">${x.unit?'/ '+esc(x.unit):''}</span></div><div>${diff(x)}</div><dl>${info.filter(r=>r[1]).map(r=>`<dt>${r[0]}</dt><dd>${esc(r[1])}</dd>`).join('')}</dl>${h.length>1?`<table><tr><th>날짜</th><th>단가 이력</th></tr>${h.map(r=>`<tr><td>${esc(r[0])}</td><td>${fmt(r[1])}원</td></tr>`).join('')}</table>`:''}<div class="acts"><button class="btn p" data-act="add">견적함에 담기</button><button class="btn" data-act="fav">${f?'관심 해제':'관심 추가'}</button><button class="btn" data-act="close">닫기</button></div>`;
+ if(!$('dlg').open)$('dlg').showModal()}
+function parseCSV(t){const out=[];let r=[],c='',q=false;t=t.replace(/^\uFEFF/,'');for(let i=0;i<t.length;i++){const k=t[i];if(q){if(k==='"'){if(t[i+1]==='"'){c+='"';i++}else q=false}else c+=k}else if(k==='"')q=true;else if(k===','){r.push(c);c=''}else if(k==='\n'){r.push(c);out.push(r);r=[];c=''}else if(k!=='\r')c+=k}
+ if(c||r.length){r.push(c);out.push(r)}return out.filter(r=>r.some(x=>x.trim()))}
+const COL={name:['품명','품목명','세부품명','자재명'],spec:['규격','규격명','품목규격'],unit:['단위'],price:['단가','가격','계약단가','금액'],cat:['분류','공종'],region:['지역','공급지역'],corp:['업체','업체명','거래처'],vat:['부가세'],date:['날짜','기준일','공고일'],code:['물품식별번호','품목번호']};
+async function importCSV(file){const buf=await file.arrayBuffer();let t;try{t=new TextDecoder('utf-8',{fatal:true}).decode(buf)}catch{t=new TextDecoder('euc-kr').decode(buf)}
+ const rows=parseCSV(t),head=(rows.shift()||[]).map(flat),ix={};for(const k in COL)ix[k]=head.findIndex(h=>COL[k].includes(h));
+ if(ix.name<0||ix.price<0)return toast('첫 줄에서 품명과 단가 열을 찾지 못했습니다');
+ const m=new Map(mine.map(x=>[x.id,x]));let ok=0,bad=0;
+ for(const r of rows){const g=k=>ix[k]<0?'':(r[ix[k]]||'').trim(),p=Number(g('price').replace(/[,원₩\s]/g,''));if(!g('name')||!(p>0)){bad++;continue}
+  const x={src:'업체 단가표',cat:g('cat')||'업체 단가',name:g('name'),spec:g('spec'),unit:g('unit'),price:p,region:g('region'),terms:'',vat:g('vat'),corp:g('corp'),code:g('code'),date:g('date')};x.id=['업체',x.cat,x.code,x.name,x.spec,x.unit,x.region,x.corp].join('|');m.set(x.id,x);ok++}
+ if(!ok)return toast('넣을 수 있는 줄이 없습니다. 단가가 숫자인지 확인해 주세요');
+ const next=[...m.values()];if(!ls.set('mine',next.map(({_s,...x})=>x)))return;mine=next;rebuild();render();toast(`${ok}개를 넣었습니다${bad?`. 품명이나 단가가 없는 ${bad}줄은 뺐습니다`:''}`)}
+async function save(name,rows){const cell=v=>{v=String(v??'');if(/^[=+\-@\t]/.test(v))v="'"+v;return/[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v};
+ const f=new File(['\uFEFF'+rows.map(r=>r.map(cell).join(',')).join('\r\n')],name,{type:'text/csv'});
+ if(/iPhone|iPad|Android/.test(navigator.userAgent)&&navigator.canShare?.({files:[f]})){try{await navigator.share({files:[f]})}catch(e){if(e.name!=='AbortError')toast('파일을 내보내지 못했습니다')}return}
+ const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1e4)}
+const act={
+ more(){limit+=50;render()},sample(){sample=!sample;rebuild();if(sample)view='find';render()},import(){$('file').click()},close(){$('dlg').close()},
+ tpl(){save('자재단가_양식.csv',[['품명','규격','단위','단가','분류','지역','업체','부가세','날짜']])},
+ clear(){if(confirm('이 기기에 넣은 업체 단가를 모두 지울까요?')){mine=[];ls.set('mine',mine);rebuild();render()}},
+ empty(){if(confirm('견적함을 비울까요?')){est=[];ls.set('est',est);render()}},
+ fav(){favs=favs.includes(cur.id)?favs.filter(f=>f!==cur.id):[cur.id,...favs];ls.set('favs',favs);render();detail(cur.id)},
+ add(){if(est.some(e=>e.id===cur.id&&e.price===cur.price))toast('이미 견적함에 있습니다');else{const{id,name,spec,unit,price,vat,date,src}=cur;est.push({id,name,spec,unit,price,vat,date,src,qty:1});ls.set('est',est);toast('견적함에 담았습니다')}$('dlg').close();render()},
+ export(){save(`자재견적_${new Date().toLocaleDateString('sv')}.csv`,[['품명','규격','단위','단가','수량','금액','부가세','기준일','출처'],...est.map(e=>[e.name,e.spec,e.unit,e.price,e.qty,Math.round(e.price*e.qty),e.vat||'표시 없음',e.date,e.src]),['합계','','','','',sum()]])}
+};
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b){if(e.target===$('dlg'))$('dlg').close();return}const d=b.dataset;
+ if(d.act)act[d.act]();else if(d.v){view=d.v;limit=50;render();scrollTo(0,0)}else if(d.id)detail(d.id);else if(d.c){cat=d.c;limit=50;rebuild();render()}
+ else if(d.del){est.splice(+d.del,1);ls.set('est',est);render()}});
+document.addEventListener('input',e=>{const i=e.target.dataset.q;if(i!==undefined){const n=Number(e.target.value);est[i].qty=n>0?n:0;ls.set('est',est);document.querySelector(`[data-s="${i}"]`).textContent=fmt(Math.round(est[i].price*est[i].qty));$('sum').textContent=fmt(sum())}
+ else if(['q','region','sort'].includes(e.target.id)){limit=50;render()}});
+$('file').addEventListener('change',async e=>{const f=e.target.files[0];e.target.value='';if(f)try{await importCSV(f)}catch{toast('파일을 읽지 못했습니다')}});
+async function load(){try{const r=await fetch('data/prices.json',{cache:'no-cache'});if(!r.ok)throw 0;const j=await r.json();base=j.items;updated=j.updated;failed=false}catch{failed=true}rebuild();render()}
+if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+load();
+}
+</script>
+</body>
+</html>
