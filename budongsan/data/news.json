@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-24T09:29:34.140Z",
+ "updated": "2026-12-24T22:17:02.996Z",
  "ai": false,
  "topics": [
   {
@@ -9,13 +9,73 @@
    "takeaways": [],
    "items": [
     {
+     "title": "서울 아파트 평균 매매수급, 수요·공급 동등 수준 근접",
+     "source": "연합뉴스",
+     "url": "https://www.yna.co.kr/view/AKR20261224133300003",
+     "date": "2026-12-24T21:01:01.000Z"
+    },
+    {
+     "title": "美 땅 사서 아파트 짓고 임대까지… 매각 차익도 노리는 건설사들",
+     "source": "조선비즈",
+     "url": "https://biz.chosun.com/real_estate/real_estate_general/2026/12/25/YIDXNYP7C5AXRM57Q7TALLMU2Q/",
+     "date": "2026-12-24T21:00:01.000Z"
+    },
+    {
+     "title": "“노후, 지방 살며 월 463만원 받는다” … 새해부터 주택연금 ‘확’ 바뀐다",
+     "source": "매일경제",
+     "url": "https://www.mk.co.kr/news/economy/12242412",
+     "date": "2026-12-24T19:30:00.000Z"
+    },
+    {
+     "title": "\"30억 벌 기회\" 14억 현금부자 웃는다?...디에이치 반포124, 새해 첫 청약",
+     "source": "머니투데이",
+     "url": "https://www.mt.co.kr/estate/2026/12/25/2026122415584484740",
+     "date": "2026-12-24T19:30:00.000Z"
+    },
+    {
+     "title": "서울 아파트값 4주 연속 하락… 양천-영등포구도 내림세",
+     "source": "동아일보",
+     "url": "https://www.donga.com/news/Economy/article/all/20261224/135264949/2",
+     "date": "2026-12-24T16:40:00.000Z"
+    },
+    {
+     "title": "은마 30억 깨지고 강남 밖도 5억 '뚝'…서울 심상찮다",
+     "source": "한국경제",
+     "url": "https://www.hankyung.com/article/2026122414791",
+     "date": "2026-12-24T09:40:33.000Z"
+    },
+    {
+     "title": "한남3·방배13·마천4·수색8구역…올해 정비사업 3.1만가구 '첫삽'",
+     "source": "한국경제",
+     "url": "https://www.hankyung.com/article/2026122414761",
+     "date": "2026-12-24T09:35:08.000Z"
+    },
+    {
+     "title": "양재 'R&D'·잠실 '관광' 거점으로",
+     "source": "한국경제",
+     "url": "https://www.hankyung.com/article/2026122414771",
+     "date": "2026-12-24T09:34:28.000Z"
+    },
+    {
+     "title": "'20억 로또' 디에이치 반포124…내달 5일 1순위 청약",
+     "source": "한국경제",
+     "url": "https://www.hankyung.com/article/2026122414781",
+     "date": "2026-12-24T09:34:05.000Z"
+    },
+    {
      "title": "동부건설, 4446억 규모 앰코테크놀로지 광주사업장 증축공사 수주",
      "source": "조선비즈",
      "url": "https://biz.chosun.com/real_estate/real_estate_general/2026/12/24/H7P7JFUS3FB3HBKVGSC7KGWYY4/",
      "date": "2026-12-24T09:05:38.000Z"
     },
     {
-     "title": "내년 1~2월 서울 정비사업 17.5조 입찰…올해 '1조 대어' 18곳 중 16곳은 수의계약",
+     "title": "여의도·용산 公기관 땅, LH가 사들여 주택공급",
+     "source": "한국경제",
+     "url": "https://www.hankyung.com/article/2026122414201",
+     "date": "2026-12-24T09:02:24.000Z"
+    },
+    {
+     "title": "내년 1~2월 서울 정비사업 17.5조 입찰…올해 초의 3배",
      "source": "한국경제",
      "url": "https://www.hankyung.com/article/202612241035i",
      "date": "2026-12-24T08:51:14.000Z"
@@ -27,76 +87,16 @@
      "date": "2026-12-24T08:49:12.000Z"
     },
     {
+     "title": "첫 돌 앞둔 기획처 … 미래기금 전담조직 만든다",
+     "source": "매일경제",
+     "url": "https://www.mk.co.kr/news/realestate/12242569",
+     "date": "2026-12-24T08:49:11.000Z"
+    },
+    {
      "title": "은마 30억, 잠실주공5단지 40억 깨졌다",
      "source": "한국경제",
      "url": "https://www.hankyung.com/article/2026122413501",
      "date": "2026-12-24T08:49:09.000Z"
-    },
-    {
-     "title": "동부건설, ‘4446억원 규모’ 앰코 반도체 산업시설 증축공사 계약",
-     "source": "매일경제",
-     "url": "https://www.mk.co.kr/news/realestate/12242562",
-     "date": "2026-12-24T08:46:47.000Z"
-    },
-    {
-     "title": "강남·한강벨트 이어 목동도 꺾였다",
-     "source": "매일경제",
-     "url": "https://www.mk.co.kr/news/realestate/12242559",
-     "date": "2026-12-24T08:46:14.000Z"
-    },
-    {
-     "title": "이현재 시장, 국토부에 기업 유치·교통망 확충 등 5대 현안 전달",
-     "source": "머니투데이",
-     "url": "https://www.mt.co.kr/policy/2026/12/24/2026122417255196276",
-     "date": "2026-12-24T08:44:31.000Z"
-    },
-    {
-     "title": "지방 살린다면서 기업유치 예산은 40% 삭감",
-     "source": "매일경제",
-     "url": "https://www.mk.co.kr/news/realestate/12242537",
-     "date": "2026-12-24T08:42:56.000Z"
-    },
-    {
-     "title": "부산시 2차 이전 공공기관 입주·정착 지원 총력",
-     "source": "머니투데이",
-     "url": "https://www.mt.co.kr/policy/2026/12/24/2026122417202680870",
-     "date": "2026-12-24T08:37:18.000Z"
-    },
-    {
-     "title": "[감정평가] 같은 부동산에 대해 다른 평가액이 나오면 위법일까",
-     "source": "머니투데이",
-     "url": "https://www.mt.co.kr/industry/2026/12/24/2026122409331811218",
-     "date": "2026-12-24T08:31:00.000Z"
-    },
-    {
-     "title": "\"2030년대 초반까지 공급 부족\"…전문가가 꼽은 유망 지역",
-     "source": "한국경제",
-     "url": "https://www.hankyung.com/article/202612086775i",
-     "date": "2026-12-24T08:30:01.000Z"
-    },
-    {
-     "title": "3분기 건설계약 77조원 … 반도체 훈풍에 28% 급증",
-     "source": "매일경제",
-     "url": "https://www.mk.co.kr/news/realestate/12242471",
-     "date": "2026-12-24T08:22:13.000Z"
-    },
-    {
-     "title": "\"공공기관 부지, 공공임대 우선 검토\"",
-     "source": "매일경제",
-     "url": "https://www.mk.co.kr/news/realestate/12242470",
-     "date": "2026-12-24T08:22:12.000Z"
-    },
-    {
-     "title": "송파 집값 3주 새 2% 뚝 … 리센츠 국평 30억 턱걸이",
-     "source": "매일경제",
-     "url": "https://www.mk.co.kr/news/realestate/12242468",
-     "date": "2026-12-24T08:22:11.000Z"
-    },
-    {
-     "title": "청량리 전통시장 정비…역세권 최고 높이 110ｍ",
-     "source": "매일경제",
-     "url": "https://www.mk.co.kr/news/realestate/12242469",
-     "date": "2026-12-24T08:22:11.000Z"
     }
    ]
   },
@@ -107,7 +107,37 @@
    "takeaways": [],
    "items": [
     {
-     "title": "내년 1~2월 서울 정비사업 17.5조 입찰…올해 '1조 대어' 18곳 중 16곳은 수의계약",
+     "title": "서울 아파트 평균 매매수급, 수요·공급 동등 수준 근접",
+     "source": "연합뉴스",
+     "url": "https://www.yna.co.kr/view/AKR20261224133300003",
+     "date": "2026-12-24T21:01:01.000Z"
+    },
+    {
+     "title": "\"30억 벌 기회\" 14억 현금부자 웃는다?...디에이치 반포124, 새해 첫 청약",
+     "source": "머니투데이",
+     "url": "https://www.mt.co.kr/estate/2026/12/25/2026122415584484740",
+     "date": "2026-12-24T19:30:00.000Z"
+    },
+    {
+     "title": "서울 아파트값 4주 연속 하락… 양천-영등포구도 내림세",
+     "source": "동아일보",
+     "url": "https://www.donga.com/news/Economy/article/all/20261224/135264949/2",
+     "date": "2026-12-24T16:40:00.000Z"
+    },
+    {
+     "title": "은마 30억 깨지고 강남 밖도 5억 '뚝'…서울 심상찮다",
+     "source": "한국경제",
+     "url": "https://www.hankyung.com/article/2026122414791",
+     "date": "2026-12-24T09:40:33.000Z"
+    },
+    {
+     "title": "여의도·용산 公기관 땅, LH가 사들여 주택공급",
+     "source": "한국경제",
+     "url": "https://www.hankyung.com/article/2026122414201",
+     "date": "2026-12-24T09:02:24.000Z"
+    },
+    {
+     "title": "내년 1~2월 서울 정비사업 17.5조 입찰…올해 초의 3배",
      "source": "한국경제",
      "url": "https://www.hankyung.com/article/202612241035i",
      "date": "2026-12-24T08:51:14.000Z"
@@ -117,12 +147,6 @@
      "source": "매일경제",
      "url": "https://www.mk.co.kr/news/realestate/12242559",
      "date": "2026-12-24T08:46:14.000Z"
-    },
-    {
-     "title": "부산시 2차 이전 공공기관 입주·정착 지원 총력",
-     "source": "머니투데이",
-     "url": "https://www.mt.co.kr/policy/2026/12/24/2026122417202680870",
-     "date": "2026-12-24T08:37:18.000Z"
     },
     {
      "title": "송파 집값 3주 새 2% 뚝 … 리센츠 국평 30억 턱걸이",
@@ -171,30 +195,6 @@
      "source": "매일경제",
      "url": "https://www.mk.co.kr/news/realestate/12242295",
      "date": "2026-12-24T06:11:39.000Z"
-    },
-    {
-     "title": "“집 밖에 나갈 이유가 없네”…아이스링크 품은 ‘디에이치 반포124’ 가보니",
-     "source": "매일경제",
-     "url": "https://www.mk.co.kr/news/realestate/12242251",
-     "date": "2026-12-24T05:48:52.000Z"
-    },
-    {
-     "title": "서울 아파트값 4주 연속 하락…전셋값은 98주째 상승",
-     "source": "동아일보",
-     "url": "https://www.donga.com/news/Economy/article/all/20261224/135262087/1",
-     "date": "2026-12-24T05:36:00.000Z"
-    },
-    {
-     "title": "서울 아파트 주간 매매가격 0.11%↓…3년8개월만에 최대폭",
-     "source": "연합뉴스",
-     "url": "https://www.yna.co.kr/view/AKR20261224076100003",
-     "date": "2026-12-24T05:00:08.000Z"
-    },
-    {
-     "title": "강남 따라잡는 줄 알았는데…집주인들 한숨 깊어진 '이곳'",
-     "source": "한국경제",
-     "url": "https://www.hankyung.com/article/2026122404716",
-     "date": "2026-12-24T05:00:02.000Z"
     }
    ]
   },
@@ -204,6 +204,18 @@
    "headline": "",
    "takeaways": [],
    "items": [
+    {
+     "title": "\"30억 벌 기회\" 14억 현금부자 웃는다?...디에이치 반포124, 새해 첫 청약",
+     "source": "머니투데이",
+     "url": "https://www.mt.co.kr/estate/2026/12/25/2026122415584484740",
+     "date": "2026-12-24T19:30:00.000Z"
+    },
+    {
+     "title": "'20억 로또' 디에이치 반포124…내달 5일 1순위 청약",
+     "source": "한국경제",
+     "url": "https://www.hankyung.com/article/2026122414781",
+     "date": "2026-12-24T09:34:05.000Z"
+    },
     {
      "title": "디에이치 반포124 분양 … 견본주택 성탄절에 개관",
      "source": "매일경제",
@@ -281,12 +293,6 @@
      "source": "조선비즈",
      "url": "https://biz.chosun.com/real_estate/real_estate_general/2026/12/23/GHGPZZ64ONAGTDKBD2AKEO4K6A/",
      "date": "2026-12-23T01:22:48.000Z"
-    },
-    {
-     "title": "포스코이앤씨 ‘더샵 일산센트로’ 내년 초 297가구 일반분양",
-     "source": "조선비즈",
-     "url": "https://biz.chosun.com/real_estate/real_estate_general/2026/12/23/ZWW53TI3LJBULHS7EMEVZST5KA/",
-     "date": "2026-12-23T00:18:34.000Z"
     }
    ]
   },
@@ -303,12 +309,6 @@
      "date": "2026-12-24T01:08:00.000Z"
     },
     {
-     "title": "“금리 0.75%P 올리면 서울 아파트 10% 내린다”",
-     "source": "경향신문",
-     "url": "https://www.khan.co.kr/article/202612232021005/?utm_source=khan_rss&utm_medium=rss&utm_campaign=economy_news",
-     "date": "2026-12-23T11:21:00.000Z"
-    },
-    {
      "title": "주산연 “내년 전국 집값 0.6% 하락”…서울은 0.5% 상승 전망",
      "source": "매일경제",
      "url": "https://www.mk.co.kr/news/realestate/12241227",
@@ -323,16 +323,28 @@
    "takeaways": [],
    "items": [
     {
+     "title": "서울 아파트 평균 매매수급, 수요·공급 동등 수준 근접",
+     "source": "연합뉴스",
+     "url": "https://www.yna.co.kr/view/AKR20261224133300003",
+     "date": "2026-12-24T21:01:01.000Z"
+    },
+    {
+     "title": "\"30억 벌 기회\" 14억 현금부자 웃는다?...디에이치 반포124, 새해 첫 청약",
+     "source": "머니투데이",
+     "url": "https://www.mt.co.kr/estate/2026/12/25/2026122415584484740",
+     "date": "2026-12-24T19:30:00.000Z"
+    },
+    {
+     "title": "여의도·용산 公기관 땅, LH가 사들여 주택공급",
+     "source": "한국경제",
+     "url": "https://www.hankyung.com/article/2026122414201",
+     "date": "2026-12-24T09:02:24.000Z"
+    },
+    {
      "title": "보금자리론 '성과급 페널티' 줄인다",
      "source": "매일경제",
      "url": "https://www.mk.co.kr/news/realestate/12242571",
      "date": "2026-12-24T08:49:12.000Z"
-    },
-    {
-     "title": "이현재 시장, 국토부에 기업 유치·교통망 확충 등 5대 현안 전달",
-     "source": "머니투데이",
-     "url": "https://www.mt.co.kr/policy/2026/12/24/2026122417255196276",
-     "date": "2026-12-24T08:44:31.000Z"
     },
     {
      "title": "\"2030년대 초반까지 공급 부족\"…전문가가 꼽은 유망 지역",
@@ -347,7 +359,7 @@
      "date": "2026-12-24T08:22:13.000Z"
     },
     {
-     "title": "\"공공기관 부지, 공공임대 우선 검토\"",
+     "title": "\"공공기관 용지, 공공임대 우선 검토\"",
      "source": "매일경제",
      "url": "https://www.mk.co.kr/news/realestate/12242470",
      "date": "2026-12-24T08:22:12.000Z"
@@ -399,18 +411,6 @@
      "source": "매일경제",
      "url": "https://www.mk.co.kr/news/realestate/12242063",
      "date": "2026-12-24T02:19:42.000Z"
-    },
-    {
-     "title": "올해 3만호 착공…‘크리스마스 약속’ 지킨 오세훈",
-     "source": "매일경제",
-     "url": "https://www.mk.co.kr/news/realestate/12242062",
-     "date": "2026-12-24T02:18:49.000Z"
-    },
-    {
-     "title": "국토차관 “한은과 직간접적 소통 충분히 했다···혁신도시 의료·교육 파격 지원”",
-     "source": "경향신문",
-     "url": "https://www.khan.co.kr/article/202612241008001/?utm_source=khan_rss&utm_medium=rss&utm_campaign=economy_news",
-     "date": "2026-12-24T01:08:00.000Z"
     }
    ]
   },
@@ -433,12 +433,6 @@
      "date": "2026-12-23T07:35:52.000Z"
     },
     {
-     "title": "화성 H-테크노밸리, 화성 첨단산단 용지…취득세 60% 감면",
-     "source": "한국경제",
-     "url": "https://www.hankyung.com/article/2026122370821",
-     "date": "2026-12-23T07:29:39.000Z"
-    },
-    {
      "title": "주산연 “내년 전국 집값 0.6% 하락”…서울은 0.5% 상승 전망",
      "source": "매일경제",
      "url": "https://www.mk.co.kr/news/realestate/12241227",
@@ -452,6 +446,12 @@
    "headline": "",
    "takeaways": [],
    "items": [
+    {
+     "title": "“노후, 지방 살며 월 463만원 받는다” … 새해부터 주택연금 ‘확’ 바뀐다",
+     "source": "매일경제",
+     "url": "https://www.mk.co.kr/news/economy/12242412",
+     "date": "2026-12-24T19:30:00.000Z"
+    },
     {
      "title": "“숨만 쉬고 살아도 매달 100만원 넘게 나가네”…서울 평균 월세 135만원 넘어",
      "source": "매일경제",
@@ -509,16 +509,16 @@
    "takeaways": [],
    "items": [
     {
-     "title": "내년 1~2월 서울 정비사업 17.5조 입찰…올해 '1조 대어' 18곳 중 16곳은 수의계약",
+     "title": "한남3·방배13·마천4·수색8구역…올해 정비사업 3.1만가구 '첫삽'",
+     "source": "한국경제",
+     "url": "https://www.hankyung.com/article/2026122414761",
+     "date": "2026-12-24T09:35:08.000Z"
+    },
+    {
+     "title": "내년 1~2월 서울 정비사업 17.5조 입찰…올해 초의 3배",
      "source": "한국경제",
      "url": "https://www.hankyung.com/article/202612241035i",
      "date": "2026-12-24T08:51:14.000Z"
-    },
-    {
-     "title": "부산시 2차 이전 공공기관 입주·정착 지원 총력",
-     "source": "머니투데이",
-     "url": "https://www.mt.co.kr/policy/2026/12/24/2026122417202680870",
-     "date": "2026-12-24T08:37:18.000Z"
     },
     {
      "title": "서울 공급 속도전 … 뉴타운 부활에 올 3만가구 첫삽",
@@ -531,12 +531,6 @@
      "source": "매일경제",
      "url": "https://www.mk.co.kr/news/realestate/12242251",
      "date": "2026-12-24T05:48:52.000Z"
-    },
-    {
-     "title": "내년 초 서울 정비사업 17.5조 원 입찰…건설사 공사 규모보다 사업성",
-     "source": "동아일보",
-     "url": "https://www.donga.com/news/Economy/article/all/20261224/135261511/1",
-     "date": "2026-12-24T04:00:00.000Z"
     },
     {
      "title": "한남3·방배13 등 첫 삽…올해 서울 정비사업 착공 3만가구 넘었다",
@@ -573,12 +567,6 @@
      "source": "매일경제",
      "url": "https://www.mk.co.kr/news/realestate/12241853",
      "date": "2026-12-23T21:44:34.000Z"
-    },
-    {
-     "title": "재개발로 흩어진 금은방 품는다… 종로 귀금속지구 2.8배로 확대 추진",
-     "source": "조선비즈",
-     "url": "https://biz.chosun.com/real_estate/real_estate_general/2026/12/23/5VQJIWMZ65EUNFAF3FEP7J7KCQ/",
-     "date": "2026-12-22T21:00:01.000Z"
     }
    ]
   },
@@ -588,6 +576,12 @@
    "headline": "",
    "takeaways": [],
    "items": [
+    {
+     "title": "“노후, 지방 살며 월 463만원 받는다” … 새해부터 주택연금 ‘확’ 바뀐다",
+     "source": "매일경제",
+     "url": "https://www.mk.co.kr/news/economy/12242412",
+     "date": "2026-12-24T19:30:00.000Z"
+    },
     {
      "title": "동부건설, 4446억 규모 앰코테크놀로지 광주사업장 증축공사 수주",
      "source": "조선비즈",
@@ -607,13 +601,7 @@
      "date": "2026-12-24T08:42:56.000Z"
     },
     {
-     "title": "부산시 2차 이전 공공기관 입주·정착 지원 총력",
-     "source": "머니투데이",
-     "url": "https://www.mt.co.kr/policy/2026/12/24/2026122417202680870",
-     "date": "2026-12-24T08:37:18.000Z"
-    },
-    {
-     "title": "\"공공기관 부지, 공공임대 우선 검토\"",
+     "title": "\"공공기관 용지, 공공임대 우선 검토\"",
      "source": "매일경제",
      "url": "https://www.mk.co.kr/news/realestate/12242470",
      "date": "2026-12-24T08:22:12.000Z"
