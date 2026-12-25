@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>문제 노트</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=Noto+Serif+KR:wght@400;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#10151c);--ink:light-dark(#11181f,#eef3f7);--soft:light-dark(#5a6672,#a3b0bd);--line:light-dark(#d5dce3,#33404d);--blue:#1f5fe0;--lime:#b9d94a;--teal:#0b7f78;--paper:light-dark(#fff,#e8ebe9)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "IBM Plex Sans KR","Apple SD Gothic Neo",sans-serif;display:flex;flex-direction:column;overflow:hidden}
+button,select,input,textarea{font:inherit;color:inherit}
+button{border:0;background:none;min-height:44px;min-width:44px;padding:0 10px;border-radius:8px;cursor:pointer;font-weight:700;font-size:15px;white-space:nowrap;touch-action:manipulation}
+button:disabled{opacity:.4;cursor:default}
+:focus-visible{outline:3px solid var(--blue);outline-offset:-3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+header.bar{display:flex;align-items:center;gap:6px;height:48px;padding:0 12px;flex:none}
+h1{font-size:18px;font-weight:700;margin:0 8px 0 0;white-space:nowrap}
+#pick{flex:0 1 300px;height:44px;font-size:16px;border:1px solid var(--line);border-radius:8px;background:var(--bg);padding:0 8px}
+#add{color:light-dark(#1f5fe0,#8db4ff)}
+main{flex:1;min-height:0;display:grid;grid-template:var(--r,40%) 14px minmax(0,1fr)/var(--c,42%) 14px minmax(0,1fr)}
+#p{grid-area:1/1/4/2}#sx{grid-area:1/2/4/3}#a{grid-area:1/3}#sy{grid-area:2/3}#n{grid-area:3/3}
+.pane{display:flex;flex-direction:column;overflow:hidden;min-height:0}
+.pane>header{flex:none;display:flex;align-items:center;gap:2px;height:44px;padding-left:14px;color:#fff}
+.pane h2{font-size:18px;font-weight:700;margin:0 auto 0 0;padding-right:8px;flex:none;white-space:nowrap}
+#p>header{background:var(--blue)}#a>header{background:var(--lime);color:#18220a}#n>header{background:var(--teal)}
+.pane>header :focus-visible{outline-color:currentColor}
+.split{touch-action:none;display:grid;place-items:center;background:var(--bg)}
+.split::after{content:"";background:var(--soft);border-radius:9px}
+#sx{cursor:col-resize}#sy{cursor:row-resize}
+#sx::after{width:4px;height:44px}#sy::after{width:44px;height:4px}
+main[data-big]{grid-template:minmax(0,1fr)/minmax(0,1fr)}
+main[data-big] .split,main[data-big=p] :is(#a,#n),main[data-big=a] :is(#p,#n),main[data-big=n] :is(#p,#a){display:none}
+main[data-big] .pane{grid-area:1/1}
+@media(max-width:599px){
+h1{display:none}#pick{flex:1}
+main:not([data-big]){grid-template:var(--pa,29%) 14px var(--pb,30%) 14px minmax(0,1fr)/minmax(0,1fr)}
+main:not([data-big]) #p{grid-area:1/1}main:not([data-big]) #sx{grid-area:2/1;cursor:row-resize}main:not([data-big]) #a{grid-area:3/1}main:not([data-big]) #sy{grid-area:4/1}main:not([data-big]) #n{grid-area:5/1}
+#sx::after{width:44px;height:4px}
+}
+#pv{flex:1;overflow:auto;background:var(--paper);color:#11181f;padding:16px}
+#pv img{display:block;max-width:none}
+#pt{white-space:pre-wrap;margin:0;font-weight:500;line-height:1.75}
+#note{color:#57616b;font-size:13px;margin:16px 0 0}
+main.noai{grid-template-rows:auto 0 minmax(0,1fr)}
+main.noai :is(#sy,#q,#f,#a>header button),body.side :is(header.bar,#p,#sx),body.side [data-q="3"]{display:none!important}
+body.side main{grid-template:max(var(--r,40%),220px) 14px minmax(0,1fr)/minmax(0,1fr)!important}
+body.side #a{grid-area:1/1!important}body.side #sy{grid-area:2/1!important}body.side #n{grid-area:3/1!important}
+body.side main.noai{grid-template-rows:auto 0 minmax(0,1fr)!important}
+body.side main[data-big]{grid-template:minmax(0,1fr)/minmax(0,1fr)!important}body.side main[data-big] .pane{grid-area:1/1!important}
+@media(max-width:599px){body:not(.side) main.noai:not([data-big]){grid-template-rows:var(--pa,38%) 14px auto 0 minmax(0,1fr)}}
+</style>
+<header class="bar">
+<button id="bk">닫기</button><h1>문제 노트</h1>
+<select id="pick" aria-label="문제 고르기"></select>
+<button id="add">문제 추가</button>
+</header>
+<main id="m">
+<section class="pane" id="p" aria-label="문제"><header><h2>문제</h2>
+<button id="zo" aria-label="문제 작게">－</button><button id="zi" aria-label="문제 크게">＋</button><button id="del">삭제</button><button data-b="p">넓게</button></header>
+<div id="pv" tabindex="0"><img id="pi" alt="문제 사진" hidden><p id="pt"></p><p id="note" hidden>연습용 예시 문제입니다.</p></div></section>
+<div class="split" id="sx" role="separator" tabindex="0" aria-label="문제 칸 크기 조절"></div>
+<style>
+#log{flex:1;overflow:auto;padding:12px 14px;min-height:0}
+#log p{margin:0 0 10px;white-space:pre-wrap;overflow-wrap:anywhere;max-width:66ch}
+#log .u{background:var(--lime);color:#18220a;border-radius:10px;padding:5px 12px;width:fit-content;margin-left:auto}
+#log .s{color:var(--soft)}
+#log button{border:1px solid var(--line);margin-bottom:10px}
+#q{flex:none;display:flex;overflow-x:auto;padding:0 8px;gap:6px}
+#q button{border:1px solid var(--line);flex:none;padding:0 14px}
+#f{flex:none;display:flex;gap:6px;padding:6px 8px}
+#msg{flex:1;height:44px;border:1px solid var(--line);border-radius:8px;background:var(--bg);padding:0 12px;font-size:16px}
+#go{background:var(--lime);color:#18220a}
+</style>
+<section class="pane" id="a" aria-label="AI"><header><h2>AI</h2><button id="cl">대화 지우기</button><button data-b="a">넓게</button></header>
+<div id="log" aria-live="polite"></div>
+<div id="q"></div>
+<form id="f"><input id="msg" autocomplete="off" aria-label="AI에게 질문" placeholder="막히는 부분을 물어보세요"><button id="go">보내기</button></form></section>
+<div class="split" id="sy" role="separator" tabindex="0" aria-label="AI 칸 크기 조절"></div>
+<style>
+#tb{display:flex;overflow-x:auto;color:#fff}
+#tb button{flex:none;padding:0 9px}
+#tb button[aria-pressed=true]{background:#fff;color:#0b4f4b}
+.dot{display:block;width:20px;height:20px;border-radius:50%;border:2px solid #fff;margin:auto}
+[aria-pressed=true] .dot{box-shadow:0 0 0 2px #0b4f4b}
+#cw{flex:1;min-height:0;position:relative;background:var(--paper)}
+#cv{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:crosshair;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+#tip{position:absolute;left:0;right:0;top:38%;text-align:center;color:#57616b;pointer-events:none;margin:0;padding:0 16px}
+dialog{border:0;border-radius:14px;background:var(--bg);color:var(--ink);width:min(480px,calc(100vw - 32px));padding:20px}
+dialog::backdrop{background:#0009}
+dialog h2{margin:0 0 12px;font-size:22px}
+dialog label{display:block;font-weight:700;margin-bottom:12px}
+dialog :is(input,textarea){display:block;width:100%;font-weight:400;font-size:16px;border:1px solid var(--line);border-radius:8px;background:var(--bg);padding:10px;margin-top:4px}
+dialog div{display:flex;justify-content:flex-end;gap:8px}
+.main{background:var(--blue);color:#fff;padding:0 18px}
+#err{color:light-dark(#b3261e,#ff9d94);margin:0 0 10px}
+</style>
+<section class="pane" id="n" aria-label="노트"><header><h2>노트</h2><div id="tb"></div><button data-b="n">넓게</button></header>
+<div id="cw"><canvas id="cv" aria-label="필기 노트"></canvas><p id="tip">여기에 풀이를 써 보세요</p></div></section>
+</main>
+<dialog id="dg"><form id="df"><h2>문제 추가</h2>
+<label>문제 사진<input type="file" id="file" accept="image/*"></label>
+<label>문제 글 (사진이 없을 때)<textarea id="txt" rows="4"></textarea></label>
+<label>이름<input id="ttl" placeholder="예: 쎈 142번" autocomplete="off"></label>
+<p id="err" role="alert" hidden></p>
+<div><button type="button" id="dx">취소</button><button class="main">추가</button></div></form></dialog>
+<dialog id="ask"><h2 id="at"></h2><p id="ad"></p><div><button id="an">취소</button><button id="ay" class="main"></button></div></dialog>
+<script>
+{
+const SIDE=location.hash==='#side',up1=m=>{if(parent!==window)parent.postMessage(m,location.origin)};
+document.body.classList.toggle('side',SIDE);
+const $=i=>document.getElementById(i);
+const ls={get(k){try{return JSON.parse(localStorage.getItem('sqn_'+k))}catch{return null}},set(k,v){try{localStorage.setItem('sqn_'+k,JSON.stringify(v))}catch{}}};
+const SAMPLES=[
+{id:'s1',title:'예시 1. 일차함수',text:'일차함수 y = −⅔x + 4의 그래프가 x축과 만나는 점을 A, y축과 만나는 점을 B라 하자.\n\n선분 AB 위의 점 P에서 x축, y축에 내린 수선의 발을 각각 Q, R라 할 때, 사각형 OQPR가 정사각형이 되도록 하는 점 P를 찾고 그 정사각형의 넓이를 구하시오.\n(단, O는 원점)'},
+{id:'s2',title:'예시 2. 확률',text:'서로 다른 두 개의 주사위를 동시에 던질 때, 나오는 두 눈의 수의 합이 3의 배수일 확률을 구하시오.'}
+].map((s,i)=>({...s,sample:1,at:i,strokes:[],chat:[]}));
+let db=null,list=[],cur=null,memOnly=false;
+
+/* 저장: 이 기기의 브라우저 */
+const open=()=>new Promise((ok,no)=>{const r=indexedDB.open('studyquest-note',1);r.onupgradeneeded=()=>r.result.createObjectStore('p',{keyPath:'id'});r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)});
+const tx=(mode,fn)=>new Promise((ok,no)=>{const t=db.transaction('p',mode),r=fn(t.objectStore('p'));t.oncomplete=()=>ok(r.result);t.onerror=t.onabort=()=>no(t.error)});
+const fail=()=>{if(!memOnly){memOnly=true;chat()}};
+const save=p=>{if(p.eph)return;if(!db){fail();return}const {url,undo,redo,...d}=p;tx('readwrite',s=>s.put(d)).catch(fail)};
+const drop=p=>{if(db)tx('readwrite',s=>s.delete(p.id)).catch(fail)};
+
+/* 확인 창 */
+let yes=null;
+const confirmBox=(t,d,y,fn)=>{$('at').textContent=t;$('ad').textContent=d;$('ay').textContent=y;yes=fn;$('ask').showModal()};
+$('an').onclick=()=>$('ask').close();$('ay').onclick=()=>{$('ask').close();yes?.()};
+
+/* 문제 */
+let zoom=ls.get('zoom')||1;
+const picks=()=>{$('pick').replaceChildren(...list.map(p=>new Option(p.title,p.id,false,p===cur)))};
+const showZoom=()=>{$('pi').style.width=zoom*100+'%';$('pt').style.fontSize=18*zoom+'px'};
+const show=p=>{cur=p;if(!p.eph)ls.set('cur',p.id);picks();
+ if(p.img&&!p.url)p.url=URL.createObjectURL(p.img);
+ $('pi').hidden=!p.img;if(p.img)$('pi').src=p.url;
+ $('pt').textContent=p.text||'';$('note').hidden=!p.sample;$('pv').scrollTop=0;
+ top_=0;p.undo??=[];p.redo??=[];showZoom();chat();draw();tools()};
+$('pick').onchange=e=>show(list.find(p=>p.id===e.target.value));
+const zm=d=>{zoom=Math.min(3,Math.max(.6,+(zoom+d).toFixed(1)));ls.set('zoom',zoom);showZoom()};
+$('zi').onclick=()=>zm(.2);$('zo').onclick=()=>zm(-.2);
+$('del').onclick=()=>confirmBox('이 문제를 삭제할까요?',`"${cur.title}"의 노트와 AI 대화도 함께 지워지며 되돌릴 수 없습니다.`,'삭제',()=>{
+ const p=cur,i=list.indexOf(p);if(run?.p===p)run.ctl.abort();drop(p);list.splice(i,1);
+ if(!list.length)addP({title:'빈 노트',text:'문제 추가를 눌러 문제를 넣어 보세요.'});else show(list[Math.min(i,list.length-1)])});
+const addP=o=>{const p={id:'p'+Date.now()+Math.random().toString(36).slice(2,6),at:Date.now(),strokes:[],chat:[],...o};list.push(p);save(p);show(p);return p};
+const shrink=async f=>{const u=URL.createObjectURL(f);try{const im=new Image();im.src=u;await im.decode();
+ const k=Math.min(1,1800/Math.max(im.naturalWidth,im.naturalHeight)),c=document.createElement('canvas');c.width=im.naturalWidth*k;c.height=im.naturalHeight*k;
+ const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);g.drawImage(im,0,0,c.width,c.height);
+ const b=await new Promise(r=>c.toBlob(r,'image/jpeg',.88));if(!b)throw 0;return b}finally{URL.revokeObjectURL(u)}};
+const autoName=()=>'문제 '+(list.filter(p=>!p.sample).length+1);
+const err=t=>{$('err').textContent=t;$('err').hidden=!t};
+$('add').onclick=()=>{err('');$('dg').showModal()};$('dx').onclick=()=>$('dg').close();
+$('df').onsubmit=async e=>{e.preventDefault();const f=$('file').files[0],t=$('txt').value.trim();
+ if(!f&&!t){err('사진을 고르거나 문제 글을 입력해 주세요.');return}
+ try{const img=f?await shrink(f):null;addP({title:$('ttl').value.trim()||autoName(),text:t,...(img&&{img})});$('df').reset();$('dg').close()}
+ catch{err('이 사진은 열 수 없습니다. 화면 캡처나 JPG로 다시 시도해 주세요.')}};
+addEventListener('paste',async e=>{const f=[...e.clipboardData?.files||[]].find(f=>f.type.startsWith('image/'));if(!f)return;e.preventDefault();try{addP({title:autoName(),text:'',img:await shrink(f)})}catch{}});
+
+/* AI */
+const RULES=`너는 한국 학생의 공부를 돕는 튜터다. 학생 화면에는 문제, 너와의 대화, 손글씨 노트가 함께 떠 있다.
+- 한국어로 짧고 정확하게 답한다. 한 번에 6문장 이내, 전체 풀이를 요청받았을 때만 더 길게 쓴다.
+- 학생이 전체 풀이나 정답을 분명히 요청하기 전에는 정답을 말하지 말고, 다음 한 걸음만 알려 준다.
+- 학교 공부와 관련 없는 요청, 중학생에게 맞지 않는 내용은 짧게 사양하고 문제로 돌아온다. 학생이 힘들다거나 위험하다고 말하면 부모님이나 선생님께 바로 이야기하라고 권한다. 이름, 연락처 같은 개인정보는 묻지 않는다.
+- 답하기 전에 직접 문제를 풀어 검산한다. 사진이나 글씨가 흐려 확실하지 않으면 그렇게 말하고 되묻는다.
+- LaTeX, 마크다운 기호(**, #, $)를 쓰지 않는다. 수식은 x², √2, 3/4, ≤ 같은 일반 문자로 쓴다.`;
+const QUICK=[['힌트','다음 한 걸음만 힌트를 줘. 정답은 말하지 마.'],['내 풀이 봐줘','노트에 쓴 내 풀이를 한 줄씩 확인해서 맞은 곳과 처음 틀린 곳을 알려 줘. 정답은 말하지 말고 고칠 방향만 알려 줘.'],['전체 풀이','처음부터 끝까지 단계별로 풀이하고 정답을 알려 줘.'],['비슷한 문제','이 문제와 같은 개념을 쓰는 새 문제를 하나만 만들어 줘. 문제 본문만 쓰고 풀이, 정답, 인사말은 쓰지 마.']];
+$('q').innerHTML=QUICK.map((q,i)=>`<button type="button" data-q="${i}">${q[0]}</button>`).join('');
+/* 부모님이 넣은 API 키로 이 기기에서 바로 Claude에 묻습니다. 키는 이 기기의 localStorage에만 있습니다. */
+const b64=b=>new Promise((ok,no)=>{const f=new FileReader();f.onload=()=>ok(f.result.split(',')[1]);f.onerror=no;f.readAsDataURL(b)});
+const apiKey=()=>{try{return localStorage.getItem('sq_aikey')||''}catch{return''}};
+const askApi=async(input,{signal,images=[],onText})=>{let text='',stop='';
+ try{const messages=input.map(m=>({...m})),last=messages[messages.length-1];
+ const im=await Promise.all(images.map(async b=>({type:'image',source:{type:'base64',media_type:b.type,data:await b64(b)}})));
+ last.content=[...im,{type:'text',text:last.content}];
+ const res=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',signal,headers:{'content-type':'application/json','x-api-key':apiKey(),'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'},
+  body:JSON.stringify({model:'claude-sonnet-5-6',max_tokens:8000,stream:true,messages})});
+ if(!res.ok){const j=await res.json().catch(()=>({}));throw{code:res.status===401||res.status===403?'key':res.status===429||res.status===529?'busy':/credit|billing/i.test(j.error?.message||'')?'credit':'http'}}
+ const rd=res.body.getReader(),dec=new TextDecoder();let buf='';
+ for(;;){const{done,value}=await rd.read();if(done)break;buf+=dec.decode(value,{stream:true});const L=buf.split('\n');buf=L.pop();
+  for(const l of L){if(!l.startsWith('data:'))continue;const d=JSON.parse(l.slice(5));
+   if(d.type==='content_block_delta'&&d.delta.type==='text_delta'){text+=d.delta.text;onText({text})}
+   else if(d.type==='message_delta')stop=d.delta.stop_reason||stop;
+   else if(d.type==='error')throw{code:'http'}}}
+ if(stop==='refusal')throw{code:'refused'};if(!text.trim())throw{code:'http'};
+ return{text,truncated:stop!=='end_turn'}}
+ catch(e){if(signal.aborted)throw{code:'cancelled',text};throw{code:e?.code&&typeof e.code==='string'?e.code:'net',text:e?.code==='refused'?'':text}}};
+const logAI=(p,u,a)=>{try{const k='sq_ailog',L=JSON.parse(localStorage.getItem(k)||'[]');L.unshift({t:Date.now(),q:(p.text||p.title).slice(0,120),u,a:a.slice(0,1500)});localStorage.setItem(k,JSON.stringify(L.slice(0,100)))}catch{}};
+let sample=null,lim=null,ready=false,off='',run=null;
+const line=(c,t)=>{const p=document.createElement('p');p.className=c;p.textContent=t;$('log').append(p);return p};
+const chat=()=>{if(!cur)return;$('log').replaceChildren();
+ if(memOnly)line('s','이 브라우저에서는 저장이 되지 않습니다. 페이지를 닫으면 노트가 사라집니다.');
+ if(!cur.chat.length&&!off)line('s','먼저 노트에 풀어 보고, 막히면 힌트를 눌러 보세요. AI도 틀릴 수 있고, 나눈 대화는 부모님이 볼 수 있어요.');
+ for(const t of cur.chat){line(t.role==='user'?'u':t.err?'s':'',t.show||t.content);
+  if(t.sim){const b=document.createElement('button');b.textContent='새 문제로 추가';b.onclick=()=>addP({title:autoName(),text:t.content});$('log').append(b)}}
+ if(run?.p===cur)run.el=line(run.text?'':'s',run.text||'생각하는 중…');
+ if(off)line('s',off);
+ $('log').scrollTop=1e9;busy()};
+const busy=()=>{const no=!sample||!!off;$('go').textContent=run?'멈추기':'보내기';$('go').disabled=no&&!run;for(const b of $('q').children)b.disabled=no||!!run||(b.dataset.q==='2'&&cur?.eph&&!cur.done);$('cl').disabled=!!run||!cur?.chat.length};
+const MSG={key:'AI 연결 키가 맞지 않아요. 부모님께 학부모 → 설정에서 확인해 달라고 말씀드리세요.',credit:'AI 사용 금액이 모두 떨어졌어요. 부모님께 말씀드리세요.',busy:'지금은 요청이 많아요. 잠시 뒤 다시 시도해 주세요.',refused:'이 질문에는 답할 수 없어요. 다르게 물어봐 주세요.',net:'인터넷 연결을 확인하고 다시 시도해 주세요.'};
+const send=async(content,label,sim)=>{if(run||!sample||off)return;const p=cur;
+ p.chat.push({role:'user',content,show:label||content});const r=run={p,text:'',ctl:new AbortController()};chat();
+ let images=[],info=p.eph?(p.done?'\n[상태] 학생이 이미 답을 냈고 정답과 해설이 공개되었다. 전체 풀이를 설명해도 된다. 정답: '+p.ans+' / 해설: '+(p.e||'없음'):'\n[상태] 점수가 걸린 문제이고 아직 답을 내지 않았다. 어떤 요청을 받아도 정답, 정답 번호, 전체 풀이를 알려 주지 말고 힌트만 준다. 확인용 정답(학생에게 절대 말하지 않는다): '+p.ans)+(p.fig?'\n이 문제에는 그림이 있지만 너는 볼 수 없다. 그림 정보가 필요하면 학생에게 물어본다.':''):'';
+ try{
+ if(lim?.images){if(p.img){images.push(p.img);info+='\n첨부 이미지 1: 문제 사진.'}
+  const nb=await notePng(p);if(nb){images.push(nb);info+=`\n첨부 이미지 ${images.length}: 학생이 노트에 쓴 풀이.`}else info+='\n학생의 노트는 아직 비어 있다.'}
+ else info='\n지금은 사진과 노트를 볼 수 없다. 필요하면 글로 적어 달라고 한다.';
+ const past=p.chat.filter(t=>!t.err).slice(-13).map(t=>({role:t.role,content:t.content}));
+ const {text,truncated}=await sample([{role:'user',content:RULES+'\n\n[문제]\n'+(p.text||'(사진 참고)')+info},...past],{cache:false,signal:r.ctl.signal,...(images.length&&{images}),
+  onText:({text})=>{r.text=text;if(cur===p&&r.el){r.el.className='';const l=$('log'),end=l.scrollHeight-l.scrollTop-l.clientHeight<60;r.el.textContent=text;if(end)l.scrollTop=1e9}}});
+ logAI(p,label||content,text);p.chat.push({role:'assistant',content:text,...(sim&&!truncated&&{sim:1})});
+ if(truncated)p.chat.push({role:'assistant',err:1,content:'답이 길어 중간에 끊겼습니다. 나눠서 물어봐 주세요.'});
+ }catch(e){if(e?.text)p.chat.push({role:'assistant',content:e.text});
+  if(e?.code!=='cancelled')p.chat.push({role:'assistant',err:1,content:MSG[e?.code]||'답을 받지 못했습니다. 다시 시도해 주세요.'})}
+ run=null;if(list.includes(p))save(p);if(cur===p)chat();else busy()};
+$('q').onclick=e=>{const i=e.target.dataset.q;if(i==null)return;
+ if(i==1&&!cur.strokes.length){cur.chat.push({role:'assistant',err:1,content:'노트가 비어 있어요. 풀이를 먼저 써 주세요.'});chat();cur.chat.pop();return}
+ send(QUICK[i][1],QUICK[i][0],i==3)};
+$('f').onsubmit=e=>{e.preventDefault();if(run){run.ctl.abort();return}const t=$('msg').value.trim();if(!t||!sample||off)return;$('msg').value='';send(t)};
+$('cl').onclick=()=>confirmBox('대화를 지울까요?','이 문제의 AI 대화만 지워집니다. 노트는 남습니다.','지우기',()=>{cur.chat=[];save(cur);chat()});
+
+/* 노트: 가로 1000 기준 좌표, 아래로 계속 이어지는 종이 */
+const cv=$('cv'),g=cv.getContext('2d'),INK=['#15202b','#1f5fe0','#d5362b'];
+let W=1,H=1,top_=0,tool=0,wide=0,penSeen=false,live=null,erase=null,pan=null;const touches=new Map();
+const k=()=>W/1000;
+const seg=(c,s,i)=>{const a=s.p;c.beginPath();c.strokeStyle=s.c;c.lineWidth=s.w*(.45+a[i+2]*1.1);c.moveTo(a[Math.max(0,i-3)],a[Math.max(1,i-2)]);c.lineTo(a[i]+(i?0:.01),a[i+1]);c.stroke()};
+const stroke=(c,s)=>{for(let i=0;i<s.p.length;i+=3)seg(c,s,i)};
+const cam=()=>{const d=devicePixelRatio||1;g.setTransform(d*k(),0,0,d*k(),0,-top_*d*k());g.lineCap=g.lineJoin='round'};
+const draw=()=>{if(!cur)return;const d=devicePixelRatio||1;g.setTransform(d,0,0,d,0,0);g.clearRect(0,0,W,H);
+ g.fillStyle='#b4c6c3';const st=28;for(let y=st-(top_*k())%st;y<H;y+=st)g.fillRect(0,Math.round(y),W,1);
+ cam();const b=top_+H/k();for(const s of cur.strokes)if(s.y1>=top_-10&&s.y0<=b+10)stroke(g,s);if(live)stroke(g,live);
+ $('tip').hidden=!!(cur.strokes.length||live)};
+const notePng=async p=>{if(!p.strokes.length)return null;let y0=1e9,y1=0;for(const s of p.strokes){y0=Math.min(y0,s.y0);y1=Math.max(y1,s.y1)}
+ y0-=20;y1+=20;const h=y1-y0,q=Math.min(1.4,2400/h),c=document.createElement('canvas');c.width=1000*q;c.height=Math.max(1,h*q);const x=c.getContext('2d');
+ x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.setTransform(q,0,0,q,0,-y0*q);x.lineCap=x.lineJoin='round';p.strokes.forEach(s=>stroke(x,s));
+ return new Promise(r=>c.toBlob(r,'image/png'))};
+const keep=()=>{cur.undo.push(cur.strokes.slice());if(cur.undo.length>80)cur.undo.shift();cur.redo=[]};
+const TB=[...['검정','파랑','빨강'].map((n,i)=>[n+' 펜',`<span class="dot" style="background:${INK[i]}"></span>`,()=>tool=i,()=>tool===i]),
+ ['굵기','굵게',()=>wide=1-wide,()=>!!wide],['지우개','지우개',()=>tool=3,()=>tool===3],
+ ['되돌리기','되돌리기',()=>{if(cur.undo.length){cur.redo.push(cur.strokes);cur.strokes=cur.undo.pop();save(cur)}}],
+ ['다시 실행','다시',()=>{if(cur.redo.length){cur.undo.push(cur.strokes);cur.strokes=cur.redo.pop();save(cur)}}],
+ ['노트 위로','위로',()=>top_=Math.max(0,top_-H/k()*.6)],['노트 아래로','아래로',()=>top_+=H/k()*.6],
+ ['노트 모두 지우기','모두 지우기',()=>{if(cur.strokes.length){keep();cur.strokes=[];top_=0;save(cur)}}]];
+$('tb').innerHTML=TB.map((t,i)=>`<button data-t="${i}" aria-label="${t[0]}">${t[1]}</button>`).join('');
+const tools=()=>{[...$('tb').children].forEach((b,i)=>{if(TB[i][3])b.setAttribute('aria-pressed',TB[i][3]())});$('tb').children[5].disabled=!cur?.undo?.length;$('tb').children[6].disabled=!cur?.redo?.length};
+$('tb').onclick=e=>{const b=e.target.closest('button');if(!b)return;TB[b.dataset.t][2]();tools();draw()};
+const at=e=>{const r=cv.getBoundingClientRect();return[(e.clientX-r.left)/k(),(e.clientY-r.top)/k()+top_]};
+const put=e=>{const[x,y]=at(e),s=live;s.p.push(+x.toFixed(1),+y.toFixed(1),e.pointerType==='pen'?+(e.pressure||.5).toFixed(2):.5);s.y0=Math.min(s.y0,y);s.y1=Math.max(s.y1,y);cam();seg(g,s,s.p.length-3)};
+const rub=e=>{const[x,y]=at(e),R=14/k();const left=cur.strokes.filter(s=>{if(s.y1<y-R||s.y0>y+R)return true;const a=s.p;for(let i=0;i<a.length;i+=3){const px=a[Math.max(0,i-3)],py=a[Math.max(1,i-2)],dx=a[i]-px,dy=a[i+1]-py,l=dx*dx+dy*dy,t=l?Math.max(0,Math.min(1,((x-px)*dx+(y-py)*dy)/l)):0;if(Math.hypot(px+t*dx-x,py+t*dy-y)<R)return false}return true});
+ if(left.length!==cur.strokes.length){if(!erase.did){keep();erase.did=1}cur.strokes=left;draw()}};
+const midY=()=>{let s=0;for(const y of touches.values())s+=y;return s/touches.size};
+cv.onpointerdown=e=>{if(e.button>0&&e.pointerType==='mouse')return;e.preventDefault();document.activeElement?.blur?.();
+ if(e.pointerType==='pen'){penSeen=true;pan=null}
+ if(e.pointerType==='touch'){touches.set(e.pointerId,e.clientY);if((live||erase)&&penSeen)return;
+  if(penSeen||touches.size>1){live=erase=null;pan={y:midY(),t:top_};draw();return}}
+ if(live||erase)return;try{cv.setPointerCapture(e.pointerId)}catch{}
+ if(tool===3||e.buttons&32){erase={id:e.pointerId};rub(e)}
+ else{live={id:e.pointerId,c:INK[tool],w:(wide?5:2.4)/k(),p:[],y0:1e9,y1:-1e9};$('tip').hidden=true;put(e)}};
+cv.onpointermove=e=>{if(touches.has(e.pointerId))touches.set(e.pointerId,e.clientY);
+ if(live?.id===e.pointerId){const c=e.getCoalescedEvents?.()||[];for(const x of c.length?c:[e])put(x)}
+ else if(erase?.id===e.pointerId)rub(e);
+ else if(pan&&touches.has(e.pointerId)){top_=Math.max(0,pan.t+(pan.y-midY())/k());draw()}};
+const up=e=>{touches.delete(e.pointerId);if(pan)pan=touches.size?{y:midY(),t:top_}:null;
+ if(live?.id===e.pointerId){const{id,...s}=live;live=null;if(e.type==='pointerup'){keep();cur.strokes=[...cur.strokes,s];save(cur)}draw();tools()}
+ if(erase?.id===e.pointerId){if(erase.did)save(cur);erase=null;tools()}};
+cv.onpointerup=cv.onpointercancel=up;
+cv.addEventListener('touchstart',e=>e.preventDefault(),{passive:false});
+cv.addEventListener('wheel',e=>{e.preventDefault();top_=Math.max(0,top_+e.deltaY/k());draw()},{passive:false});
+addEventListener('keydown',e=>{if(/INPUT|TEXTAREA/.test(e.target.tagName)||!(e.ctrlKey||e.metaKey)||e.key.toLowerCase()!=='z')return;e.preventDefault();TB[e.shiftKey?6:5][2]();tools();draw()});
+const roC=new ResizeObserver(()=>{const r=$('cw').getBoundingClientRect();if(!r.width||!r.height)return;const d=devicePixelRatio||1;W=r.width;H=r.height;cv.width=W*d;cv.height=H*d;draw()});roC.observe($('cw'));
+
+/* 칸 크기 */
+const m=$('m'),size=ls.get('size')||{};const setS=(n,v)=>{size[n]=Math.min(75,Math.max(15,v));m.style.setProperty('--'+n,size[n]+'%')};
+for(const n in size)if(['c','r','pa','pb'].includes(n))setS(n,size[n]);
+const narrow=()=>matchMedia('(max-width:599px)').matches;
+const move=(id,x,y)=>{const r=m.getBoundingClientRect(),fx=(x-r.left)/r.width*100,fy=(y-r.top)/r.height*100;
+ if(narrow()){if(id==='sx')setS('pa',Math.min(fy,82-(size.pb||30)));else setS('pb',Math.min(fy-(size.pa||29),82-(size.pa||29)))}else id==='sx'?setS('c',fx):setS('r',fy)};
+for(const id of['sx','sy']){const s=$(id);let on=false;
+ s.onpointerdown=e=>{on=true;s.setPointerCapture(e.pointerId)};s.onpointermove=e=>on&&move(id,e.clientX,e.clientY);
+ s.onpointerup=s.onpointercancel=()=>{on=false;ls.set('size',size)};
+ s.onkeydown=e=>{const d={ArrowLeft:-20,ArrowUp:-20,ArrowRight:20,ArrowDown:20}[e.key];if(!d)return;e.preventDefault();const r=s.getBoundingClientRect();move(id,r.left+7+d,r.top+7+d);ls.set('size',size)}}
+m.addEventListener('click',e=>{const b=e.target.dataset.b;if(!b)return;const was=m.dataset.big===b;if(was)delete m.dataset.big;else m.dataset.big=b;e.target.textContent=was?'넓게':'세 칸'});
+
+const link=()=>{sample=apiKey()?askApi:null;lim={images:true};off=sample?'':'AI는 아직 연결되지 않았어요. 부모님이 학부모 → 설정에서 연결할 수 있어요.';m.classList.toggle('noai',!sample);if(cur)chat()};
+addEventListener('storage',e=>{if(e.key==='sq_aikey')link()});
+$('bk').onclick=()=>parent!==window?up1({t:'close'}):location.replace('./');
+const start=async()=>{
+ link();
+ if(SIDE){const M=new Map();addEventListener('message',e=>{if(e.source!==parent||e.origin!==location.origin||e.data?.t!=='q')return;const d=e.data;
+   let p=M.get(d.id);const same=p===cur&&p;if(!p){p={eph:1,strokes:[],chat:[],title:''};M.set(d.id,p);list=[...M.values()]}
+   Object.assign(p,{id:d.id,text:d.text,done:d.done,ans:d.ans,e:d.e,fig:d.fig});if(same)busy();else{live=erase=null;show(p)}});
+  up1({t:'ready'});return}
+ try{db=await open();list=await tx('readonly',s=>s.getAll())}catch{db=null;memOnly=true}
+ if(!list.length){list=SAMPLES;if(db)list.forEach(save)}
+ list.sort((a,b)=>a.at-b.at);const id=ls.get('cur');show(list.find(p=>p.id===id)||list[0])};
+start();
+}
+</script></body></html>

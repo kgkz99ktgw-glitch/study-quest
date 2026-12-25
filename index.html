@@ -158,6 +158,16 @@ textarea{min-height:90px;resize:vertical}
 .wrong .q{font:600 16px/1.6 "Noto Serif KR",serif;margin:8px 0 4px}
 details summary{cursor:pointer;font-size:13px;color:var(--brand);font-weight:600;min-height:32px;display:flex;align-items:center}
 @media(min-width:700px){main{padding:24px 28px 32px}}
+body.split{display:grid;grid-template:minmax(0,1fr)/var(--sw,44%) 14px minmax(0,1fr)}
+body.split .app{max-width:none;width:100%;margin:0}
+#gs,#side{display:none}
+body.split #gs{display:grid;place-items:center;cursor:col-resize;touch-action:none;background:var(--bg)}
+#gs::after{content:"";width:4px;height:44px;border-radius:4px;background:var(--mute)}
+body.split #side{display:block;background:var(--bg);padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) 0}
+#side iframe,#board iframe{display:block;width:100%;height:100%;border:0}
+body.drag iframe{pointer-events:none}
+#board{position:fixed;inset:0;z-index:8;background:var(--bg);padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px)}
+@media(max-width:599px){body.split{grid-template:var(--sh,46%) 14px minmax(0,1fr)/minmax(0,1fr)}body.split .top{display:none}body.split .app{padding-top:env(safe-area-inset-top,0px)}body.split #gs{cursor:row-resize}#gs::after{width:44px;height:4px}body.split #side{padding-top:0}}
 </style>
 </head>
 <body>
@@ -171,6 +181,8 @@ details summary{cursor:pointer;font-size:13px;color:var(--brand);font-weight:600
     <button data-a="go" data-v="parent"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4.5-6 8-6s7 2 8 6"/></svg>학부모</button>
   </nav>
 </div>
+<div id="gs" role="separator" tabindex="0" aria-label="노트 칸 크기 조절"></div>
+<div id="side"></div>
 <div id="layer"></div>
 <script>
 {
@@ -1853,6 +1865,7 @@ function vHome(){
    <div>주간 정답률<b>${wa==null?'–':wa+'<small>%</small>'}</b></div>
   </div>
   ${tmHome()}
+  ${HOSTED?`<div class="card"><b>문제 노트</b><p class="small mute" style="margin:4px 0 10px">학원 문제집을 사진으로 넣고, 문제·AI·노트를 한 화면에 펼쳐 풀어요.</p><button class="btn wide" data-a="board">문제 노트 열기</button></div>`:''}
   <div class="sec">오늘의 과제</div>
   <div class="card" style="padding:0 0 0 0">${tasks}</div>
   ${repBtn()}
@@ -1868,11 +1881,11 @@ function vHome(){
 function startQuiz(s,review){
   const items=buildQuiz(s,review);
   if(!items.length){toast('풀 문항이 없어요');return}
-  Q={s,items,i:0,pick:null,picks:[],right:0,combo:0,best:0,xp:0,coins:0,res:[],review:!!review,L0:lvl(S.xp).L};
+  Q={s,items,at:Date.now(),i:0,pick:null,picks:[],right:0,combo:0,best:0,xp:0,coins:0,res:[],review:!!review,L0:lvl(S.xp).L};
   V='quiz';render();$('#main').scrollTop=0;
 }
 function vEssay(it){const n=Q.items.length,sub=Q.ea!=null,dn=Q.pick!==null,ck=Q.chk||[];
-  return `<div class="exam"><div class="qhead"><button class="btn sm" data-a="quit">그만하기</button><b>융합·서술 · ${esc(it.u)}</b><span class="sp"></span><span class="small mute nw">${Q.i+1} / ${n} 문항</span></div>
+  return `<div class="exam"><div class="qhead"><button class="btn sm" data-a="quit">그만하기</button><b>융합·서술 · ${esc(it.u)}</b><span class="sp"></span>${padBtn()}<span class="small mute nw">${Q.i+1} / ${n} 문항</span></div>
   <div class="prog"><i style="width:${Q.res.length/n*100}%"></i></div>
   <p class="stem" id="stem"><span class="no">${Q.i+1}.</span><span>${stemHtml(it.q)}</span></p>
   ${!sub?`<p class="small mute" style="margin:0">실제 시험처럼 풀이 과정과 근거까지 문장으로 써 보세요. 쓰고 나면 모범 답안과 채점 기준이 나와요.</p><textarea id="ea" class="ea" rows="10" placeholder="여기에 답안을 쓰세요">${esc(Q.draft||'')}</textarea><button class="btn pri wide" data-a="esub">답안 제출하고 모범 답안 보기</button>`
@@ -1888,7 +1901,7 @@ function vQuiz(){
     const what=['sci','phy','chem','bio','earth'].includes(Q.s)?'자료를 보고':['math','alg','geo','comb'].includes(Q.s)?'상황을 읽고':P0.u==='문학'?'시를 읽고':'글을 읽고';
     pass=`<div class="passage"><span class="ttl">${esc(P0.t)}</span><span class="lead">[${idx[0]+1}~${idx[idx.length-1]+1}] 다음 ${what} 물음에 답하시오.</span>${passHtml(P0.p)}${P0.fig?`<div class="fig">${P0.fig}</div>`:''}</div>`}}
   return `<div class="exam">
-  <div class="qhead"><button class="btn sm" data-a="quit">그만하기</button><b>${SUBJ[Q.s].n} · ${Q.review?'오답 복습':it.n?(S.exLv!=='std'&&NTOP[Q.s]?'내신 최고난도':'내신 대비'):it.h?'실력반':'기본'}</b><span class="sp"></span><span class="small mute nw">${Q.i+1} / ${n} 문항</span></div>
+  <div class="qhead"><button class="btn sm" data-a="quit">그만하기</button><b>${SUBJ[Q.s].n} · ${Q.review?'오답 복습':it.n?(S.exLv!=='std'&&NTOP[Q.s]?'내신 최고난도':'내신 대비'):it.h?'실력반':'기본'}</b><span class="sp"></span>${padBtn()}<span class="small mute nw">${Q.i+1} / ${n} 문항</span></div>
   <div class="prog"><i style="width:${(Q.res.length)/n*100}%"></i></div>
   ${pass}
   <p class="stem" id="stem"><span class="no">${Q.i+1}.</span><span>${stemHtml(it.q)}</span></p>
@@ -2019,7 +2032,7 @@ function pSet(){
    <div><label class="f">집중 단원 (비우면 전 단원에서 골고루)</label><div class="grid2">${SK.map(s=>`<div><label class="small" for="u-${s}">${SUBJ[s].n}</label><select id="u-${s}"><option value="">전체</option>${units(s).map(u=>`<option ${S.focus[s]===u?'selected':''}>${u}</option>`).join('')}</select></div>`).join('')}</div></div>
    <div><label class="f" for="sp">새 PIN (숫자 4자리, 비우면 유지)</label><input id="sp" type="password" inputmode="numeric" maxlength="4" autocomplete="off"></div>
    <label class="row" style="min-height:44px"><input id="ss" type="checkbox" ${S.sound?'checked':''} style="width:22px;height:22px"> 효과음 켜기</label>
-   ${lockNote()}<button class="btn pri wide" data-a="saveset" ${cfgLocked()?'disabled':''}>저장</button></div>`;
+   ${lockNote()}<button class="btn pri wide" data-a="saveset" ${cfgLocked()?'disabled':''}>저장</button></div>${pAI()}`;
 }
 function pQ(){
   const mine=S.custom;
@@ -2046,6 +2059,25 @@ function pData(){
 }
 
 /* ---------- 렌더 & 이벤트 ---------- */
+/* ---------- 노트 (note.html): 문제 옆에 AI와 필기 칸 ---------- */
+let padOn=false;try{padOn=localStorage.getItem('sq_pad')==='1';for(const k of ['sw','sh']){const v=+localStorage.getItem('sq_'+k);if(v>=20&&v<=75)document.body.style.setProperty('--'+k,v+'%')}}catch(e){}
+const padBtn=()=>HOSTED?`<button class="btn sm nw" data-a="pad" aria-pressed="${padOn}">${padOn?'노트 닫기':'노트'}</button>`:'';
+function padSend(){const f=$('#side iframe');if(!f||V!=='quiz'||!Q)return;const it=Q.items[Q.i],P0=it.pid&&passById(it.pid),done=Q.pick!==null||(it.es&&Q.ea!=null);
+  f.contentWindow.postMessage({t:'q',id:Q.at+'-'+Q.i,done,fig:!!(P0&&P0.fig),ans:it.es?it.m:it.ans+(it.unit?' '+it.unit:''),e:it.es?'':it.e||'',
+    text:`과목: ${SUBJ[Q.s].n}\n`+(P0?`${P0.t}\n${P0.p}\n\n`:'')+it.q+(!it.es&&!it.sa&&it.c?'\n'+it.c.map((x,k)=>NUM[k]+' '+x).join('\n'):'')},location.origin)}
+function pad(){const on=HOSTED&&padOn&&V==='quiz',s=$('#side');document.body.classList.toggle('split',on);
+  if(on){if(!s.firstChild)s.innerHTML='<iframe src="note.html#side" title="AI와 노트"></iframe>';else padSend()}else if(V!=='quiz')s.innerHTML=''}
+addEventListener('message',e=>{if(e.origin!==location.origin||!e.data)return;const f=$('#side iframe');if(f&&e.source===f.contentWindow&&e.data.t==='ready')padSend();
+  const b=$('#board iframe');if(b&&e.source===b.contentWindow&&e.data.t==='close')$('#board').remove()});
+{const g=$('#gs');let on=false;const mv=(x,y)=>{const n=matchMedia('(max-width:599px)').matches,v=Math.min(75,Math.max(20,n?y/innerHeight*100:x/innerWidth*100)),k=n?'sh':'sw';document.body.style.setProperty('--'+k,v+'%');try{localStorage.setItem('sq_'+k,v.toFixed(1))}catch(e){}};
+g.onpointerdown=e=>{on=true;document.body.classList.add('drag');g.setPointerCapture(e.pointerId)};g.onpointermove=e=>on&&mv(e.clientX,e.clientY);g.onpointerup=g.onpointercancel=()=>{on=false;document.body.classList.remove('drag')};
+g.onkeydown=e=>{const d={ArrowLeft:-24,ArrowUp:-24,ArrowRight:24,ArrowDown:24}[e.key];if(!d)return;e.preventDefault();const r=g.getBoundingClientRect();mv(r.left+d,r.top+d)}}
+const aiGet=k=>{try{return localStorage.getItem(k)||''}catch(e){return ''}};
+function pAI(){if(!HOSTED)return '';const on=!!aiGet('sq_aikey');let L=[];try{L=JSON.parse(aiGet('sq_ailog')||'[]')}catch(e){}
+  return `<div class="card stack" style="margin-top:14px"><div class="row"><h3 class="sp">노트의 AI 연결</h3><span class="chip ${on?'ok':'no'}">${on?'연결됨':'연결 안 됨'}</span></div>
+   <p class="small mute" style="margin:0">Anthropic API 키(유료)를 넣으면 노트에서 AI에게 힌트를 물을 수 있어요. 질문할 때 문제와 노트 필기, 직접 넣은 문제 사진이 Anthropic으로 전송돼요. 키는 이 기기에만 저장되고 백업에는 들어가지 않아요. 이 기기를 쓰는 사람이 꺼내 볼 수 있으니, 이 앱 전용 키를 만들고 사용 한도를 낮게 정해 두세요.</p>
+   ${on?`<button class="btn wide" data-a="aidel">AI 연결 끊기</button>`:`<div><label class="f" for="aik">API 키</label><input id="aik" type="password" autocomplete="off" placeholder="sk-ant-…"></div><button class="btn pri wide" data-a="aisave">AI 연결</button>`}
+   ${L.length?`<details><summary>최근 AI 대화 ${L.length}개</summary>${L.map(x=>`<div class="li" style="display:block"><div class="small mute">${new Date(x.t).getMonth()+1}/${new Date(x.t).getDate()} ${hm(x.t)} · ${esc(x.q)}</div><b>${esc(x.u)}</b><p class="pre small">${esc(x.a)}</p></div>`).join('')}</details>`:''}</div>`}
 function badge(){try{if(!('setAppBadge' in navigator))return;const d=S.log[today()]||{},n=SK.filter(s=>S.goals[s]&&((d[s]||{}).n||0)<S.goals[s]).length;n?navigator.setAppBadge(n):navigator.clearAppBadge()}catch(e){}}
 function render(){setSK();{const m=document.getElementById('mode');if(m)m.textContent=S.mode==='exam'?'내신 대비':'영재고 실력반'}
   badge();
@@ -2053,7 +2085,7 @@ function render(){setSK();{const m=document.getElementById('mode');if(m)m.textCo
   const m=$('#main');
   m.innerHTML=V==='quiz'?vQuiz():V==='result'?vResult():V==='shop'?vShop():V==='notes'?vNotes():V==='parent'?vParent():V==='timer'?vTimer():vHome();
   document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===V||(V!=='shop'&&V!=='notes'&&V!=='parent'&&b.dataset.v==='home')));
-  $('#nav').style.display=V==='quiz'?'none':'';
+  $('#nav').style.display=V==='quiz'?'none':'';pad();
 }
 const val=id=>($('#'+id)||{}).value||'';
 document.addEventListener('input',ev=>{if(ev.target&&ev.target.id==='ea'&&Q)Q.draft=ev.target.value;if(ev.target&&ev.target.id==='sai'&&Q)Q.saIn=ev.target.value});
@@ -2073,6 +2105,10 @@ document.addEventListener('click',ev=>{
   else if(a==='next'){if(Q.i+1<Q.items.length){Q.i++;Q.pick=null;Q.ea=null;Q.chk=null;Q.draft='';render();const pv=Q.items[Q.i-1].pid;if(pv&&pv===Q.items[Q.i].pid){const e=$('#stem');e&&e.scrollIntoView({block:'start'})}else $('#main').scrollTop=0}else finish()}
   else if(a==='quit'){if(Q.res.length){const d=today();if(S.lastDay!==d){S.streak=S.lastDay===dayOff(-1)?S.streak+1:1;S.lastDay=d}save()}Q=null;V='home';render()}
   else if(a==='report')sendReport();
+  else if(a==='pad'){padOn=!padOn;try{localStorage.setItem('sq_pad',padOn?'1':'0')}catch(e){}render()}
+  else if(a==='board'){const d=document.createElement('div');d.id='board';d.innerHTML='<iframe src="note.html" title="문제 노트"></iframe>';document.body.appendChild(d)}
+  else if(a==='aisave'){const k=val('aik').trim();if(!/^sk-ant-\S{20,}$/.test(k)){toast('sk-ant-로 시작하는 API 키를 넣어 주세요');return}try{localStorage.setItem('sq_aikey',k);toast('AI를 연결했어요')}catch(e){toast('이 브라우저에 저장할 수 없어요')}render()}
+  else if(a==='aidel'){try{localStorage.removeItem('sq_aikey')}catch(e){}toast('AI 연결을 끊었어요');render()}
   else if(a==='ban'){const it=Q&&Q.items[Q.i];if(!it)return;S.ban=S.ban||[];if(!banned(Q.s,it.q))S.ban.push({s:Q.s,q:it.q,t:today()});S.wrong=S.wrong.filter(w=>!(w.s===Q.s&&w.q===it.q));save();toast('신고했어요. 다음부터 이 문제는 나오지 않아요');b.disabled=true;b.textContent='신고 완료'}
   else if(a==='tmsub'){S.tmS=v;localOnly();render()}
   else if(a==='tmgo')tmStart(S.tmS);
