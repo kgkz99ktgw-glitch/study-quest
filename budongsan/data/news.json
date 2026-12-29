@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-29T09:31:39.410Z",
+ "updated": "2026-12-29T22:15:20.920Z",
  "ai": false,
  "topics": [
   {
@@ -8,6 +8,48 @@
    "headline": "",
    "takeaways": [],
    "items": [
+    {
+     "title": "동탄 집값 올해 31.6% 뛰었다… 매매·전세 상승률 전국 1위",
+     "source": "조선비즈",
+     "url": "https://biz.chosun.com/real_estate/real_estate_general/2026/12/30/SV7FE7TNNREBBFHUMRAIJ3HASI/",
+     "date": "2026-12-29T21:00:01.000Z"
+    },
+    {
+     "title": "노후 아파트 5곳 묶어 40층 1681가구로… 전국 최대 가로주택정비",
+     "source": "조선비즈",
+     "url": "https://biz.chosun.com/real_estate/real_estate_general/2026/12/30/TMEK2EFC2RFD5EQVRV6CIYD2WY/",
+     "date": "2026-12-29T21:00:01.000Z"
+    },
+    {
+     "title": "“5년 전에 판 사람은 아직도 후회” … 부동산, 이제 팔까 좀 더 버틸까",
+     "source": "매일경제",
+     "url": "https://www.mk.co.kr/news/realestate/12245088",
+     "date": "2026-12-29T20:00:00.000Z"
+    },
+    {
+     "title": "7개월 만에 꺾인 주담대 금리 고정·변동형 금리 격차 축소",
+     "source": "머니투데이",
+     "url": "https://www.mt.co.kr/finance/2026/12/30/2026122919380460140",
+     "date": "2026-12-29T18:00:00.000Z"
+    },
+    {
+     "title": "양도세 중과배제 특례 축소에 임대인協 “재산권 제약” 헌소",
+     "source": "동아일보",
+     "url": "https://www.donga.com/news/Economy/article/all/20261229/135286715/2",
+     "date": "2026-12-29T15:30:00.000Z"
+    },
+    {
+     "title": "아파트 공공보행통로, 단지 계획부터 ‘상시개방’ 명시",
+     "source": "경향신문",
+     "url": "https://www.khan.co.kr/article/202612292017015/?utm_source=khan_rss&utm_medium=rss&utm_campaign=economy_news",
+     "date": "2026-12-29T11:17:01.000Z"
+    },
+    {
+     "title": "원룸도 서울 원룸은 다릅니다…한 달새 25% 뛴 중랑구, 월세 ‘87만원’",
+     "source": "매일경제",
+     "url": "https://www.mk.co.kr/news/realestate/12245429",
+     "date": "2026-12-29T10:56:31.000Z"
+    },
     {
      "title": "서울시 “서소문고가 관리·감독 미흡 아냐… 시공·감리 허위 보고 탓”",
      "source": "조선비즈",
@@ -21,22 +63,10 @@
      "date": "2026-12-29T09:00:31.000Z"
     },
     {
-     "title": "용인시 반도체 국가산단 내 기업이전단지 49만㎡ 확정…국토부 승인",
-     "source": "머니투데이",
-     "url": "https://www.mt.co.kr/policy/2026/12/29/2026122917474657868",
-     "date": "2026-12-29T08:57:40.000Z"
-    },
-    {
      "title": "세제 개편·재초환·월세 뉴노멀…이런 부동산 시장 세계에 또 있나 [부동산 손품노트]",
      "source": "매일경제",
      "url": "https://www.mk.co.kr/news/realestate/12245370",
      "date": "2026-12-29T08:56:43.000Z"
-    },
-    {
-     "title": "[법] 지역주택조합과 지주의 부동산 매매계약과 조합의 계약불이행 1",
-     "source": "머니투데이",
-     "url": "https://www.mt.co.kr/industry/2026/12/29/2026122910130368665",
-     "date": "2026-12-29T08:51:47.000Z"
     },
     {
      "title": "주택임대인협회, '매입임대 양도세 특례 폐지'에 헌법소원 청구",
@@ -67,36 +97,6 @@
      "source": "매일경제",
      "url": "https://www.mk.co.kr/news/realestate/12245311",
      "date": "2026-12-29T08:35:24.000Z"
-    },
-    {
-     "title": "잠실주공5단지도 재초환 1조 넘게 부담",
-     "source": "매일경제",
-     "url": "https://www.mk.co.kr/news/realestate/12245312",
-     "date": "2026-12-29T08:35:24.000Z"
-    },
-    {
-     "title": "등록임대 稅혜택 축소 … 결국 헌재 간다",
-     "source": "매일경제",
-     "url": "https://www.mk.co.kr/news/realestate/12245310",
-     "date": "2026-12-29T08:35:23.000Z"
-    },
-    {
-     "title": "국토부, 서소문고가 참변에 \"사고 12시간 전 사실상 붕괴\"(종합)",
-     "source": "연합뉴스",
-     "url": "https://www.yna.co.kr/view/AKR20261229098751003",
-     "date": "2026-12-29T08:30:54.000Z"
-    },
-    {
-     "title": "\"로봇주차 시대 지하 5층 주차장 필요할까\" 건축기준 진화해야",
-     "source": "매일경제",
-     "url": "https://www.mk.co.kr/news/realestate/12245266",
-     "date": "2026-12-29T08:25:02.000Z"
-    },
-    {
-     "title": "정몽규 HDC 회장, 연말 부산·경남 현장경영…\"AX·스마트 기술로 경쟁력 강화\"",
-     "source": "한국경제",
-     "url": "https://www.hankyung.com/article/202612298888i",
-     "date": "2026-12-29T08:20:44.000Z"
     }
    ]
   },
@@ -106,6 +106,12 @@
    "headline": "",
    "takeaways": [],
    "items": [
+    {
+     "title": "원룸도 서울 원룸은 다릅니다…한 달새 25% 뛴 중랑구, 월세 ‘87만원’",
+     "source": "매일경제",
+     "url": "https://www.mk.co.kr/news/realestate/12245429",
+     "date": "2026-12-29T10:56:31.000Z"
+    },
     {
      "title": "서울시 “서소문고가 관리·감독 미흡 아냐… 시공·감리 허위 보고 탓”",
      "source": "조선비즈",
@@ -155,16 +161,10 @@
      "date": "2026-12-29T08:30:54.000Z"
     },
     {
-     "title": "아파트 공공보행통로, 앞으로 개발할 때부터 ‘상시 개방’ 명시해야·",
+     "title": "아파트 공공보행통로, 앞으로 개발할 때부터 ‘상시 개방’ 명시해야",
      "source": "경향신문",
      "url": "https://www.khan.co.kr/article/202612291704001/?utm_source=khan_rss&utm_medium=rss&utm_campaign=economy_news",
      "date": "2026-12-29T08:04:00.000Z"
-    },
-    {
-     "title": "서울 원룸 전·월세 6개월 만에 동반 상승",
-     "source": "한국경제",
-     "url": "https://www.hankyung.com/article/2026122990241",
-     "date": "2026-12-29T08:02:28.000Z"
     },
     {
      "title": "부동산PF 금융규제 완화 내년 6월까지 연장",
@@ -217,6 +217,12 @@
      "date": "2026-12-29T08:35:28.000Z"
     },
     {
+     "title": "“집값만 쳐다보다 또 1년 지났는데”…새해엔 내 집 마련 기회 올까",
+     "source": "매일경제",
+     "url": "https://www.mk.co.kr/news/realestate/12245167",
+     "date": "2026-12-29T07:39:30.000Z"
+    },
+    {
      "title": "서울·경기 40곳 꽉 막혔는데…청약 136% 폭주한 지역은 어디?",
      "source": "매일경제",
      "url": "https://www.mk.co.kr/news/realestate/12245011",
@@ -227,12 +233,6 @@
      "source": "매일경제",
      "url": "https://www.mk.co.kr/news/realestate/12245004",
      "date": "2026-12-29T05:19:30.000Z"
-    },
-    {
-     "title": "당첨만 되면 '32억' 잭팟…마포 집주인도 눈독 들이는 곳이 [시장톡]",
-     "source": "한국경제",
-     "url": "https://www.hankyung.com/article/2026122858996",
-     "date": "2026-12-29T04:30:02.000Z"
     },
     {
      "title": "“30억 버는데, 대부업체 쯤이야”…반포 ‘로또분양’에 3금융권 대출 문의도",
@@ -265,18 +265,6 @@
      "date": "2026-12-28T08:30:04.000Z"
     },
     {
-     "title": "'한화포레나 청주센트럴'…13개 동 1621가구 분양",
-     "source": "한국경제",
-     "url": "https://www.hankyung.com/article/2026122864331",
-     "date": "2026-12-28T08:22:34.000Z"
-    },
-    {
-     "title": "'한화포레나 청주센트럴밸리' 1621가구 다음달 분양…전국 청약 가능",
-     "source": "한국경제",
-     "url": "https://www.hankyung.com/article/202612286168i",
-     "date": "2026-12-28T06:56:14.000Z"
-    },
-    {
      "title": "선분양 규제 강화 예고한 정부… 15개월 만에 제도 재검토",
      "source": "조선비즈",
      "url": "https://biz.chosun.com/real_estate/real_estate_general/2026/12/28/DPAJKEGL7ZHUFAY5YN5KH6ZV7A/",
@@ -289,10 +277,10 @@
      "date": "2026-12-28T02:22:57.000Z"
     },
     {
-     "title": "내년 1월 전국 1만5878가구 분양...해 넘긴 단지에 물량↑",
-     "source": "매일경제",
-     "url": "https://www.mk.co.kr/news/realestate/12243984",
-     "date": "2026-12-28T01:46:44.000Z"
+     "title": "1월 전국 1만5878가구 분양… 전년 동월 比 73%↑",
+     "source": "조선비즈",
+     "url": "https://biz.chosun.com/real_estate/real_estate_general/2026/12/28/P2LFS6TM6NBYXKDBHEVOE3H3XM/",
+     "date": "2026-12-27T23:22:14.000Z"
     }
    ]
   },
@@ -302,6 +290,12 @@
    "headline": "",
    "takeaways": [],
    "items": [
+    {
+     "title": "7개월 만에 꺾인 주담대 금리 고정·변동형 금리 격차 축소",
+     "source": "머니투데이",
+     "url": "https://www.mt.co.kr/finance/2026/12/30/2026122919380460140",
+     "date": "2026-12-29T18:00:00.000Z"
+    },
     {
      "title": "분양주택 6만호·주택대출 지원…세종가는 행정기관 지원한다",
      "source": "연합뉴스",
@@ -327,22 +321,10 @@
      "date": "2026-12-29T03:00:02.000Z"
     },
     {
-     "title": "李대통령 \"부동산담보대출·기업대출 별 차이없어…조정해야\"",
-     "source": "연합뉴스",
-     "url": "https://www.yna.co.kr/view/AKR20261229080400001",
-     "date": "2026-12-29T02:48:55.000Z"
-    },
-    {
      "title": "“30억 버는데, 대부업체 쯤이야”…반포 ‘로또분양’에 3금융권 대출 문의도",
      "source": "매일경제",
      "url": "https://www.mk.co.kr/news/realestate/12244912",
      "date": "2026-12-29T01:57:49.000Z"
-    },
-    {
-     "title": "세금과 금리가 끌어내린 집값…'똘똘한 한 채'도 내다판다",
-     "source": "한국경제",
-     "url": "https://www.hankyung.com/article/2026120983911",
-     "date": "2026-12-28T04:59:04.000Z"
     },
     {
      "title": "가계대출 금리 5.11%, 3년9개월 만에 ‘최고’…주담대는 7개월 만에 하락",
@@ -359,16 +341,28 @@
    "takeaways": [],
    "items": [
     {
+     "title": "“5년 전에 판 사람은 아직도 후회” … 부동산, 이제 팔까 좀 더 버틸까",
+     "source": "매일경제",
+     "url": "https://www.mk.co.kr/news/realestate/12245088",
+     "date": "2026-12-29T20:00:00.000Z"
+    },
+    {
+     "title": "양도세 중과배제 특례 축소에 임대인協 “재산권 제약” 헌소",
+     "source": "동아일보",
+     "url": "https://www.donga.com/news/Economy/article/all/20261229/135286715/2",
+     "date": "2026-12-29T15:30:00.000Z"
+    },
+    {
+     "title": "아파트 공공보행통로, 단지 계획부터 ‘상시개방’ 명시",
+     "source": "경향신문",
+     "url": "https://www.khan.co.kr/article/202612292017015/?utm_source=khan_rss&utm_medium=rss&utm_campaign=economy_news",
+     "date": "2026-12-29T11:17:01.000Z"
+    },
+    {
      "title": "분양주택 6만호·주택대출 지원…세종가는 행정기관 지원한다",
      "source": "연합뉴스",
      "url": "https://www.yna.co.kr/view/AKR20261229163700001",
      "date": "2026-12-29T09:00:31.000Z"
-    },
-    {
-     "title": "용인시 반도체 국가산단 내 기업이전단지 49만㎡ 확정…국토부 승인",
-     "source": "머니투데이",
-     "url": "https://www.mt.co.kr/policy/2026/12/29/2026122917474657868",
-     "date": "2026-12-29T08:57:40.000Z"
     },
     {
      "title": "찬바람 맞던 물류센터에 美하인즈 4천억 베팅",
@@ -395,7 +389,7 @@
      "date": "2026-12-29T08:30:54.000Z"
     },
     {
-     "title": "아파트 공공보행통로, 앞으로 개발할 때부터 ‘상시 개방’ 명시해야·",
+     "title": "아파트 공공보행통로, 앞으로 개발할 때부터 ‘상시 개방’ 명시해야",
      "source": "경향신문",
      "url": "https://www.khan.co.kr/article/202612291704001/?utm_source=khan_rss&utm_medium=rss&utm_campaign=economy_news",
      "date": "2026-12-29T08:04:00.000Z"
@@ -407,16 +401,10 @@
      "date": "2026-12-29T07:55:00.000Z"
     },
     {
-     "title": "“갭투자 차단, 실거주 유리”…내년 바뀌는 부동산 룰 ‘내 집 마련’ 전략은",
+     "title": "“집값만 쳐다보다 또 1년 지났는데”…새해엔 내 집 마련 기회 올까",
      "source": "매일경제",
      "url": "https://www.mk.co.kr/news/realestate/12245167",
      "date": "2026-12-29T07:39:30.000Z"
-    },
-    {
-     "title": "임대인협회, 양도세 중과배제 축소에 헌법소원…“재산권 제약”",
-     "source": "동아일보",
-     "url": "https://www.donga.com/news/Economy/article/all/20261229/135284793/1",
-     "date": "2026-12-29T07:25:00.000Z"
     },
     {
      "title": "부동산PF 금융규제 완화 내년 6월까지 연장",
@@ -441,12 +429,6 @@
      "source": "매일경제",
      "url": "https://www.mk.co.kr/news/realestate/12245021",
      "date": "2026-12-29T05:33:54.000Z"
-    },
-    {
-     "title": "서울·경기 40곳 꽉 막혔는데…청약 136% 폭주한 지역은 어디?",
-     "source": "매일경제",
-     "url": "https://www.mk.co.kr/news/realestate/12245011",
-     "date": "2026-12-29T05:22:36.000Z"
     }
    ]
   },
@@ -456,6 +438,12 @@
    "headline": "",
    "takeaways": [],
    "items": [
+    {
+     "title": "양도세 중과배제 특례 축소에 임대인協 “재산권 제약” 헌소",
+     "source": "동아일보",
+     "url": "https://www.donga.com/news/Economy/article/all/20261229/135286715/2",
+     "date": "2026-12-29T15:30:00.000Z"
+    },
     {
      "title": "세제 개편·재초환·월세 뉴노멀…이런 부동산 시장 세계에 또 있나 [부동산 손품노트]",
      "source": "매일경제",
@@ -475,22 +463,10 @@
      "date": "2026-12-29T08:39:26.000Z"
     },
     {
-     "title": "“갭투자 차단, 실거주 유리”…내년 바뀌는 부동산 룰 ‘내 집 마련’ 전략은",
+     "title": "“집값만 쳐다보다 또 1년 지났는데”…새해엔 내 집 마련 기회 올까",
      "source": "매일경제",
      "url": "https://www.mk.co.kr/news/realestate/12245167",
      "date": "2026-12-29T07:39:30.000Z"
-    },
-    {
-     "title": "임대인협회, 양도세 중과배제 축소에 헌법소원…“재산권 제약”",
-     "source": "동아일보",
-     "url": "https://www.donga.com/news/Economy/article/all/20261229/135284793/1",
-     "date": "2026-12-29T07:25:00.000Z"
-    },
-    {
-     "title": "2027년 넘기면 양도세 수억원 '껑충'…현직 세무사의 조언",
-     "source": "한국경제",
-     "url": "https://www.hankyung.com/article/202612086790i",
-     "date": "2026-12-29T06:28:44.000Z"
     },
     {
      "title": "집값 잡기 총력전?…세금·공급 진통 속 지방 이전 승부수 [2026 여의섬 결산⑤]",
@@ -503,12 +479,6 @@
      "source": "매일경제",
      "url": "https://www.mk.co.kr/news/realestate/12244999",
      "date": "2026-12-29T05:12:46.000Z"
-    },
-    {
-     "title": "세금과 금리가 끌어내린 집값…'똘똘한 한 채'도 내다판다",
-     "source": "한국경제",
-     "url": "https://www.hankyung.com/article/2026120983911",
-     "date": "2026-12-28T04:59:04.000Z"
     },
     {
      "title": "“보유세 부담 커졌나”…서울 아파트 월세 매물 전세보다 빠르게 늘어",
@@ -525,6 +495,24 @@
    "takeaways": [],
    "items": [
     {
+     "title": "동탄 집값 올해 31.6% 뛰었다… 매매·전세 상승률 전국 1위",
+     "source": "조선비즈",
+     "url": "https://biz.chosun.com/real_estate/real_estate_general/2026/12/30/SV7FE7TNNREBBFHUMRAIJ3HASI/",
+     "date": "2026-12-29T21:00:01.000Z"
+    },
+    {
+     "title": "7개월 만에 꺾인 주담대 금리 고정·변동형 금리 격차 축소",
+     "source": "머니투데이",
+     "url": "https://www.mt.co.kr/finance/2026/12/30/2026122919380460140",
+     "date": "2026-12-29T18:00:00.000Z"
+    },
+    {
+     "title": "원룸도 서울 원룸은 다릅니다…한 달새 25% 뛴 중랑구, 월세 ‘87만원’",
+     "source": "매일경제",
+     "url": "https://www.mk.co.kr/news/realestate/12245429",
+     "date": "2026-12-29T10:56:31.000Z"
+    },
+    {
      "title": "세제 개편·재초환·월세 뉴노멀…이런 부동산 시장 세계에 또 있나 [부동산 손품노트]",
      "source": "매일경제",
      "url": "https://www.mk.co.kr/news/realestate/12245370",
@@ -537,28 +525,10 @@
      "date": "2026-12-29T08:35:24.000Z"
     },
     {
-     "title": "서울 원룸 전·월세 6개월 만에 동반 상승",
-     "source": "한국경제",
-     "url": "https://www.hankyung.com/article/2026122990241",
-     "date": "2026-12-29T08:02:28.000Z"
-    },
-    {
-     "title": "“갭투자 차단, 실거주 유리”…내년 바뀌는 부동산 룰 ‘내 집 마련’ 전략은",
-     "source": "매일경제",
-     "url": "https://www.mk.co.kr/news/realestate/12245167",
-     "date": "2026-12-29T07:39:30.000Z"
-    },
-    {
      "title": "서울 빌라 원룸 전월세 동반 상승…평균 월세 71만원",
      "source": "매일경제",
      "url": "https://www.mk.co.kr/news/realestate/12244906",
      "date": "2026-12-29T01:49:34.000Z"
-    },
-    {
-     "title": "\"전세 2억 줘도 원룸 못 구해\"…서울서 방 구하다 '한숨'",
-     "source": "한국경제",
-     "url": "https://www.hankyung.com/article/2026122977096",
-     "date": "2026-12-29T01:12:26.000Z"
     },
     {
      "title": "11월 원룸 보증금·월세 동반 상승…평균 보증금 2억1665만원, 월세 71만원",
@@ -605,28 +575,16 @@
    "takeaways": [],
    "items": [
     {
-     "title": "[법] 지역주택조합과 지주의 부동산 매매계약과 조합의 계약불이행 1",
-     "source": "머니투데이",
-     "url": "https://www.mt.co.kr/industry/2026/12/29/2026122910130368665",
-     "date": "2026-12-29T08:51:47.000Z"
-    },
-    {
      "title": "잠실주공5단지도 재초환 1조 넘게 부담",
      "source": "매일경제",
      "url": "https://www.mk.co.kr/news/realestate/12245312",
      "date": "2026-12-29T08:35:24.000Z"
     },
     {
-     "title": "아파트 공공보행통로, 앞으로 개발할 때부터 ‘상시 개방’ 명시해야·",
+     "title": "아파트 공공보행통로, 앞으로 개발할 때부터 ‘상시 개방’ 명시해야",
      "source": "경향신문",
      "url": "https://www.khan.co.kr/article/202612291704001/?utm_source=khan_rss&utm_medium=rss&utm_campaign=economy_news",
      "date": "2026-12-29T08:04:00.000Z"
-    },
-    {
-     "title": "선넘은 조합…총회 없이 미술품 계약, 300억 빌리고 신고 안해",
-     "source": "한국경제",
-     "url": "https://www.hankyung.com/article/2026122990261",
-     "date": "2026-12-29T08:01:45.000Z"
     },
     {
      "title": "강남 재건축 ‘재초환 청구서’ 줄줄이… 잠실주공5 1인당 2억7108만 원 통지",
@@ -671,28 +629,40 @@
      "date": "2026-12-29T04:35:39.000Z"
     },
     {
-     "title": "서대문 좌원상가·영등포 영진시장, 재개발 사업시행 인가",
-     "source": "연합뉴스",
-     "url": "https://www.yna.co.kr/view/AKR20261229089800003",
-     "date": "2026-12-29T02:52:37.000Z"
-    },
-    {
      "title": "“9일간 46건 제보 쏟아져”…DL이앤씨 노조, ‘갑질 논란’ 이해욱 회장 고발",
      "source": "매일경제",
      "url": "https://www.mk.co.kr/news/realestate/12244520",
      "date": "2026-12-28T10:48:01.000Z"
     },
     {
-     "title": "IPARK현대산업개발, 용산 강변강서 재건축 수주…올해 누적 6.8조원",
-     "source": "한국경제",
-     "url": "https://www.hankyung.com/article/202612286056i",
-     "date": "2026-12-28T09:10:10.000Z"
-    },
-    {
      "title": "“늙지도 젊지도 않고 어중간하면 좀”…15~20년 서울 아파트값 6주 연속 뚝",
      "source": "매일경제",
      "url": "https://www.mk.co.kr/news/economy/12244138",
      "date": "2026-12-28T05:54:38.000Z"
+    },
+    {
+     "title": "IPARK현산, 강변강서 재건축사업 수주… 올해 누적 6조8216억원",
+     "source": "조선비즈",
+     "url": "https://biz.chosun.com/real_estate/real_estate_general/2026/12/28/MSP4A7V57FA5BPAZMV3MCRY5HQ/",
+     "date": "2026-12-28T05:08:09.000Z"
+    },
+    {
+     "title": "오세훈 “팔지도 않았는데 부담해야 하는 재초환, 폐지해야”",
+     "source": "매일경제",
+     "url": "https://www.mk.co.kr/news/realestate/12244065",
+     "date": "2026-12-28T04:10:35.000Z"
+    },
+    {
+     "title": "서울 재건축 부담금 4조3595억원… 오세훈 “재초환 전면 재검토해야”",
+     "source": "조선비즈",
+     "url": "https://biz.chosun.com/real_estate/real_estate_general/2026/12/28/YVONGAW5KJFUBAQN5PTIJEBNDI/",
+     "date": "2026-12-28T02:01:22.000Z"
+    },
+    {
+     "title": "호남에 첫 ‘래미안’ 들어서나… 광주 신가동 4718가구 재개발",
+     "source": "조선비즈",
+     "url": "https://biz.chosun.com/real_estate/real_estate_general/2026/12/28/JCWVMKRHJJE3BGRCVVSDKWB264/",
+     "date": "2026-12-28T01:46:33.000Z"
     }
    ]
   },
@@ -713,12 +683,6 @@
      "source": "연합뉴스",
      "url": "https://www.yna.co.kr/view/AKR20261229098751003",
      "date": "2026-12-29T08:30:54.000Z"
-    },
-    {
-     "title": "정몽규 HDC 회장, 연말 부산·경남 현장경영…\"AX·스마트 기술로 경쟁력 강화\"",
-     "source": "한국경제",
-     "url": "https://www.hankyung.com/article/202612298888i",
-     "date": "2026-12-29T08:20:44.000Z"
     },
     {
      "title": "10년간 230조 투입해 전국 철도망 23% 늘린다···GTX-D·E·F 놓고 지방 철도 확충",
@@ -775,22 +739,28 @@
      "date": "2026-12-28T08:30:05.000Z"
     },
     {
-     "title": "'한화포레나 청주센트럴'…13개 동 1621가구 분양",
-     "source": "한국경제",
-     "url": "https://www.hankyung.com/article/2026122864331",
-     "date": "2026-12-28T08:22:34.000Z"
-    },
-    {
-     "title": "'한화포레나 청주센트럴밸리' 1621가구 다음달 분양…전국 청약 가능",
-     "source": "한국경제",
-     "url": "https://www.hankyung.com/article/202612286168i",
-     "date": "2026-12-28T06:56:14.000Z"
-    },
-    {
      "title": "이도테라원, 군산·울산·평택서 5MW 분산형 태양광 발전사업 추진",
      "source": "조선비즈",
      "url": "https://biz.chosun.com/real_estate/real_estate_general/2026/12/28/DZKHDK2GDVF7BGD3XG7JAWDUMA/",
      "date": "2026-12-28T04:54:29.000Z"
+    },
+    {
+     "title": "이도테라원, 군산·울산·평택서 5MW 규모 분산형 태양광 발전사업 추진",
+     "source": "매일경제",
+     "url": "https://www.mk.co.kr/news/realestate/12244064",
+     "date": "2026-12-28T04:10:25.000Z"
+    },
+    {
+     "title": "BS한양 ‘세종스마트시티 엘 수자인’ 오피스텔 125실 분양",
+     "source": "매일경제",
+     "url": "https://www.mk.co.kr/news/realestate/12244031",
+     "date": "2026-12-28T02:22:57.000Z"
+    },
+    {
+     "title": "호남에 첫 ‘래미안’ 들어서나… 광주 신가동 4718가구 재개발",
+     "source": "조선비즈",
+     "url": "https://biz.chosun.com/real_estate/real_estate_general/2026/12/28/JCWVMKRHJJE3BGRCVVSDKWB264/",
+     "date": "2026-12-28T01:46:33.000Z"
     }
    ]
   }
