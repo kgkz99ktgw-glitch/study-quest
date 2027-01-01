@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-01T09:31:14.237Z",
+ "updated": "2027-01-01T22:14:51.634Z",
  "ai": false,
  "topics": [
   {
@@ -8,6 +8,42 @@
    "headline": "",
    "takeaways": [],
    "items": [
+    {
+     "title": "[부동산캘린더] 새해 첫주 디에이치 반포124 등 전국 2천83가구 청약",
+     "source": "연합뉴스",
+     "url": "https://www.yna.co.kr/view/AKR20261230162100003",
+     "date": "2027-01-01T21:05:00.000Z"
+    },
+    {
+     "title": "반포부터 노원 백사마을까지… 올해 서울 아파트 청약 어디 노릴까",
+     "source": "조선비즈",
+     "url": "https://biz.chosun.com/real_estate/real_estate_general/2027/01/02/KQT6FQCULJHFTIVTS3STQWH6AA/",
+     "date": "2027-01-01T21:00:00.000Z"
+    },
+    {
+     "title": "“그런 아파트를 왜 사요?” 196명 중 1명 청약 … 17년 뒤 290억 된 ‘성수 대장’",
+     "source": "매일경제",
+     "url": "https://www.mk.co.kr/news/realestate/12247733",
+     "date": "2027-01-01T19:30:00.000Z"
+    },
+    {
+     "title": "‘스타일난다 신화’ 김소희, 이번엔 성수동 빌딩 매입…부동산 자산만 무려",
+     "source": "매일경제",
+     "url": "https://www.mk.co.kr/news/business/12247869",
+     "date": "2027-01-01T09:32:25.000Z"
+    },
+    {
+     "title": "\"이재명 정부 부동산 정책 100점 만점에 41점\"",
+     "source": "한국경제",
+     "url": "https://www.hankyung.com/article/2027010152171",
+     "date": "2027-01-01T09:08:18.000Z"
+    },
+    {
+     "title": "내 집 마련 적기…\"빠를수록 좋다\" \"하반기\" 팽팽",
+     "source": "한국경제",
+     "url": "https://www.hankyung.com/article/2027010152181",
+     "date": "2027-01-01T09:08:04.000Z"
+    },
     {
      "title": "[단독] 두달만에 8천만원→3억원…경기도 ‘주먹구구 재초환’ 대혼란",
      "source": "매일경제",
@@ -21,6 +57,18 @@
      "date": "2027-01-01T08:43:30.000Z"
     },
     {
+     "title": "전문가 95% \"서울 집값 오른다\"더니…1년 만에 '급반전'",
+     "source": "한국경제",
+     "url": "https://www.hankyung.com/article/2027010152161",
+     "date": "2027-01-01T08:38:15.000Z"
+    },
+    {
+     "title": "\"올해 서울 집값 내린다\"",
+     "source": "한국경제",
+     "url": "https://www.hankyung.com/article/2027010152621",
+     "date": "2027-01-01T08:37:18.000Z"
+    },
+    {
      "title": "천정부지로 뛰는 재건축 비용 … 강남 은마, 가구당 9억 필요",
      "source": "매일경제",
      "url": "https://www.mk.co.kr/news/realestate/12247843",
@@ -33,70 +81,22 @@
      "date": "2027-01-01T08:33:24.000Z"
     },
     {
-     "title": "\"곧 전세 만기인데 어쩌나\" 전문가 95% 상승 전망…서울시 대책은",
-     "source": "머니투데이",
-     "url": "https://www.mt.co.kr/estate/2027/01/01/2027010116214498569",
-     "date": "2027-01-01T08:00:51.000Z"
+     "title": "국평이라더니 씨가 말랐다…새 아파트 기다리던 사람들 '한숨'",
+     "source": "한국경제",
+     "url": "https://www.hankyung.com/article/2027010151701",
+     "date": "2027-01-01T08:11:20.000Z"
     },
     {
-     "title": "\"월세 안 내면 나가라\"는 말에 살던 집에 불 지른 20대 여성…징역 2년",
-     "source": "머니투데이",
-     "url": "https://www.mt.co.kr/society/2027/01/01/2027010116194861218",
-     "date": "2027-01-01T07:51:08.000Z"
+     "title": "전농8구역, 18년 만에 시행인가…최고 35층 1728가구로 탈바꿈",
+     "source": "한국경제",
+     "url": "https://www.hankyung.com/article/2027010151711",
+     "date": "2027-01-01T08:10:49.000Z"
     },
     {
-     "title": "98주 연속 오르다 드디어 멈춘 서울 전셋값, 하락 신호?…“월세는 계속 오를 것” 전망도",
-     "source": "경향신문",
-     "url": "https://www.khan.co.kr/article/202701011621001/?utm_source=khan_rss&utm_medium=rss&utm_campaign=economy_news",
-     "date": "2027-01-01T07:21:00.000Z"
-    },
-    {
-     "title": "지방 미분양 1년 8개월 만에 최대…충남에만 1만가구 넘게 쌓였다",
-     "source": "경향신문",
-     "url": "https://www.khan.co.kr/article/202701011544001/?utm_source=khan_rss&utm_medium=rss&utm_campaign=economy_news",
-     "date": "2027-01-01T06:44:00.000Z"
-    },
-    {
-     "title": "두 달 전 8천만원→3억 … 깜깜이 재초환 산정",
-     "source": "매일경제",
-     "url": "https://www.mk.co.kr/news/realestate/12247726",
-     "date": "2027-01-01T06:38:02.000Z"
-    },
-    {
-     "title": "월세 최고가 서울 아파트는 ‘나인원한남’…4000만원 계약",
-     "source": "동아일보",
-     "url": "https://www.donga.com/news/Economy/article/all/20270101/135302608/1",
-     "date": "2027-01-01T06:23:00.000Z"
-    },
-    {
-     "title": "“빌라 공실, 외국인이 효자?”…마포·신촌 단기임대 몸값 들썩",
-     "source": "매일경제",
-     "url": "https://www.mk.co.kr/news/realestate/12247698",
-     "date": "2027-01-01T05:08:56.000Z"
-    },
-    {
-     "title": "국토장관 “공공기관 지방이전 차질없도록…목소리 충분히 듣겠다”",
-     "source": "매일경제",
-     "url": "https://www.mk.co.kr/news/realestate/12247681",
-     "date": "2027-01-01T04:07:37.000Z"
-    },
-    {
-     "title": "“4번 다시 태어나야 가능”…월급 32% 오를때 서울 분양가 138% 올랐다",
-     "source": "매일경제",
-     "url": "https://www.mk.co.kr/news/realestate/12247680",
-     "date": "2027-01-01T04:07:07.000Z"
-    },
-    {
-     "title": "노도강도 ‘평균월세 100만원’ 시대로…용산 286만원, 중랑 102만원",
-     "source": "매일경제",
-     "url": "https://www.mk.co.kr/news/realestate/12247679",
-     "date": "2027-01-01T04:06:45.000Z"
-    },
-    {
-     "title": "청년 첫 집 취득세 300만원 감면…정부 혜택 자동신청 확대",
-     "source": "머니투데이",
-     "url": "https://www.mt.co.kr/policy/2027/01/01/2026123121480719042",
-     "date": "2027-01-01T03:00:00.000Z"
+     "title": "건설사 로비에 웬 자작나무?…KCC건설의 색다른 실험",
+     "source": "한국경제",
+     "url": "https://www.hankyung.com/article/2027010151731",
+     "date": "2027-01-01T08:10:29.000Z"
     }
    ]
   },
@@ -107,10 +107,46 @@
    "takeaways": [],
    "items": [
     {
+     "title": "[부동산캘린더] 새해 첫주 디에이치 반포124 등 전국 2천83가구 청약",
+     "source": "연합뉴스",
+     "url": "https://www.yna.co.kr/view/AKR20261230162100003",
+     "date": "2027-01-01T21:05:00.000Z"
+    },
+    {
+     "title": "반포부터 노원 백사마을까지… 올해 서울 아파트 청약 어디 노릴까",
+     "source": "조선비즈",
+     "url": "https://biz.chosun.com/real_estate/real_estate_general/2027/01/02/KQT6FQCULJHFTIVTS3STQWH6AA/",
+     "date": "2027-01-01T21:00:00.000Z"
+    },
+    {
+     "title": "“그런 아파트를 왜 사요?” 196명 중 1명 청약 … 17년 뒤 290억 된 ‘성수 대장’",
+     "source": "매일경제",
+     "url": "https://www.mk.co.kr/news/realestate/12247733",
+     "date": "2027-01-01T19:30:00.000Z"
+    },
+    {
+     "title": "‘스타일난다 신화’ 김소희, 이번엔 성수동 빌딩 매입…부동산 자산만 무려",
+     "source": "매일경제",
+     "url": "https://www.mk.co.kr/news/business/12247869",
+     "date": "2027-01-01T09:32:25.000Z"
+    },
+    {
      "title": "[단독] 175억 고지서, 우편함에 덜렁 꽂고 끝…법적분쟁 빌미준 구청",
      "source": "매일경제",
      "url": "https://www.mk.co.kr/news/realestate/12247857",
      "date": "2027-01-01T08:43:30.000Z"
+    },
+    {
+     "title": "전문가 95% \"서울 집값 오른다\"더니…1년 만에 '급반전'",
+     "source": "한국경제",
+     "url": "https://www.hankyung.com/article/2027010152161",
+     "date": "2027-01-01T08:38:15.000Z"
+    },
+    {
+     "title": "\"올해 서울 집값 내린다\"",
+     "source": "한국경제",
+     "url": "https://www.hankyung.com/article/2027010152621",
+     "date": "2027-01-01T08:37:18.000Z"
     },
     {
      "title": "천정부지로 뛰는 재건축 비용 … 강남 은마, 가구당 9억 필요",
@@ -123,6 +159,12 @@
      "source": "매일경제",
      "url": "https://www.mk.co.kr/news/realestate/12247842",
      "date": "2027-01-01T08:33:24.000Z"
+    },
+    {
+     "title": "'북서울 하늘채 시그니프' 1242가구",
+     "source": "한국경제",
+     "url": "https://www.hankyung.com/article/2027010151721",
+     "date": "2027-01-01T08:09:41.000Z"
     },
     {
      "title": "\"곧 전세 만기인데 어쩌나\" 전문가 95% 상승 전망…서울시 대책은",
@@ -153,48 +195,6 @@
      "source": "매일경제",
      "url": "https://www.mk.co.kr/news/realestate/12247698",
      "date": "2027-01-01T05:08:56.000Z"
-    },
-    {
-     "title": "“4번 다시 태어나야 가능”…월급 32% 오를때 서울 분양가 138% 올랐다",
-     "source": "매일경제",
-     "url": "https://www.mk.co.kr/news/realestate/12247680",
-     "date": "2027-01-01T04:07:07.000Z"
-    },
-    {
-     "title": "노도강도 ‘평균월세 100만원’ 시대로…용산 286만원, 중랑 102만원",
-     "source": "매일경제",
-     "url": "https://www.mk.co.kr/news/realestate/12247679",
-     "date": "2027-01-01T04:06:45.000Z"
-    },
-    {
-     "title": "강서구 염창동 삼성한마음 84.87㎡ 12억 3천만원… 최근 3년 신고가 [MAI부동산]",
-     "source": "매일경제",
-     "url": "https://www.mk.co.kr/news/realestate/12247657",
-     "date": "2027-01-01T01:49:28.000Z"
-    },
-    {
-     "title": "구로구 온수힐스테이트 59.96㎡ 8억 2천만원… 최근 3년 신고가 [MAI부동산]",
-     "source": "매일경제",
-     "url": "https://www.mk.co.kr/news/realestate/12247658",
-     "date": "2027-01-01T01:49:28.000Z"
-    },
-    {
-     "title": "동작구 힐스테이트 상도 센트럴파크 118㎡ 22억 1천만원… 최근 3년 신고가 [MAI부동산]",
-     "source": "매일경제",
-     "url": "https://www.mk.co.kr/news/realestate/12247659",
-     "date": "2027-01-01T01:49:28.000Z"
-    },
-    {
-     "title": "강동구 천호롯데아파트 59.99㎡ 7억 6500만원… 최근 3년 신고가 [MAI부동산]",
-     "source": "매일경제",
-     "url": "https://www.mk.co.kr/news/realestate/12247660",
-     "date": "2027-01-01T01:49:28.000Z"
-    },
-    {
-     "title": "중구 신당동파라다이스 59.9㎡ 9억 9900만원… 최근 3년 신고가 [MAI부동산]",
-     "source": "매일경제",
-     "url": "https://www.mk.co.kr/news/realestate/12247654",
-     "date": "2027-01-01T01:49:18.000Z"
     }
    ]
   },
@@ -204,6 +204,24 @@
    "headline": "",
    "takeaways": [],
    "items": [
+    {
+     "title": "[부동산캘린더] 새해 첫주 디에이치 반포124 등 전국 2천83가구 청약",
+     "source": "연합뉴스",
+     "url": "https://www.yna.co.kr/view/AKR20261230162100003",
+     "date": "2027-01-01T21:05:00.000Z"
+    },
+    {
+     "title": "반포부터 노원 백사마을까지… 올해 서울 아파트 청약 어디 노릴까",
+     "source": "조선비즈",
+     "url": "https://biz.chosun.com/real_estate/real_estate_general/2027/01/02/KQT6FQCULJHFTIVTS3STQWH6AA/",
+     "date": "2027-01-01T21:00:00.000Z"
+    },
+    {
+     "title": "“그런 아파트를 왜 사요?” 196명 중 1명 청약 … 17년 뒤 290억 된 ‘성수 대장’",
+     "source": "매일경제",
+     "url": "https://www.mk.co.kr/news/realestate/12247733",
+     "date": "2027-01-01T19:30:00.000Z"
+    },
     {
      "title": "지방 미분양 1년 8개월 만에 최대…충남에만 1만가구 넘게 쌓였다",
      "source": "경향신문",
@@ -221,12 +239,6 @@
      "source": "동아일보",
      "url": "https://www.donga.com/news/Economy/article/all/20270101/135301352/1",
      "date": "2026-12-31T23:09:56.000Z"
-    },
-    {
-     "title": "서울 6호선 상월곡역-돌곶이역 인근서 분양",
-     "source": "동아일보",
-     "url": "https://www.donga.com/news/Economy/article/all/20261231/135299782/2",
-     "date": "2026-12-31T15:30:00.000Z"
     },
     {
      "title": "6300가구 ‘미니신도시급’ 청주 가경 아이파크",
@@ -265,28 +277,22 @@
      "date": "2026-12-31T07:53:55.000Z"
     },
     {
+     "title": "지방 미분양 5.2만가구…1년8개월來 최대",
+     "source": "한국경제",
+     "url": "https://www.hankyung.com/article/2026123138551",
+     "date": "2026-12-31T07:16:39.000Z"
+    },
+    {
+     "title": "분양가 25%만 내고 입주…고양창릉 지분형 284가구",
+     "source": "한국경제",
+     "url": "https://www.hankyung.com/article/2026123138561",
+     "date": "2026-12-31T07:15:30.000Z"
+    },
+    {
      "title": "현대건설, ‘힐스테이트 고덕엘리스트’ 분양",
      "source": "매일경제",
      "url": "https://www.mk.co.kr/news/realestate/12246944",
      "date": "2026-12-31T05:56:27.000Z"
-    },
-    {
-     "title": "서울 착공 20%·인천 59% 증가…새해 공급 기대감",
-     "source": "매일경제",
-     "url": "https://www.mk.co.kr/news/realestate/12246848",
-     "date": "2026-12-31T04:33:55.000Z"
-    },
-    {
-     "title": "“동탄아파트 공구하면 축하금 쏩니다”…삼전닉스 직원용 이벤트 뭐길래",
-     "source": "매일경제",
-     "url": "https://www.mk.co.kr/news/realestate/12246793",
-     "date": "2026-12-31T02:16:31.000Z"
-    },
-    {
-     "title": "11월 주택 인허가 80% 급감… 미분양 76%가 지방에",
-     "source": "조선비즈",
-     "url": "https://biz.chosun.com/real_estate/real_estate_general/2026/12/31/M273NDZIZ5FXVLVKAY5JYK6JSU/",
-     "date": "2026-12-30T21:00:01.000Z"
     }
    ]
   },
@@ -315,12 +321,6 @@
      "date": "2026-12-31T21:00:00.000Z"
     },
     {
-     "title": "서울 아파트 전셋값, 98주만에 상승 멈춰… 매매가는 5주째 하락",
-     "source": "동아일보",
-     "url": "https://www.donga.com/news/Economy/article/all/20261231/135299793/2",
-     "date": "2026-12-31T15:30:00.000Z"
-    },
-    {
      "title": "수도권 매수 열기 식었다 … '경기 핵심지' 분당·광명·하남도 꺾여",
      "source": "매일경제",
      "url": "https://www.mk.co.kr/news/realestate/12247198",
@@ -337,6 +337,18 @@
      "source": "매일경제",
      "url": "https://www.mk.co.kr/news/realestate/12246942",
      "date": "2026-12-31T05:54:28.000Z"
+    },
+    {
+     "title": "대출 규제에 '6억 이하' 아파트로 몰린다더니…'놀라운 결과'",
+     "source": "한국경제",
+     "url": "https://www.hankyung.com/article/202612313617i",
+     "date": "2026-12-31T05:31:51.000Z"
+    },
+    {
+     "title": "대출 없이 부동산 재산만 1500억…'쇼핑몰 신화' 주인공 근황 [집코노미-핫!부동산]",
+     "source": "한국경제",
+     "url": "https://www.hankyung.com/article/202612313377H",
+     "date": "2026-12-31T04:53:41.000Z"
     },
     {
      "title": "대출 조이자 ‘마마론’으로…서울 2030 집주인 60%, 가족 자금 동원",
@@ -371,10 +383,28 @@
    "takeaways": [],
    "items": [
     {
+     "title": "[부동산캘린더] 새해 첫주 디에이치 반포124 등 전국 2천83가구 청약",
+     "source": "연합뉴스",
+     "url": "https://www.yna.co.kr/view/AKR20261230162100003",
+     "date": "2027-01-01T21:05:00.000Z"
+    },
+    {
+     "title": "\"이재명 정부 부동산 정책 100점 만점에 41점\"",
+     "source": "한국경제",
+     "url": "https://www.hankyung.com/article/2027010152171",
+     "date": "2027-01-01T09:08:18.000Z"
+    },
+    {
      "title": "[단독] 두달만에 8천만원→3억원…경기도 ‘주먹구구 재초환’ 대혼란",
      "source": "매일경제",
      "url": "https://www.mk.co.kr/news/realestate/12247860",
      "date": "2027-01-01T08:46:40.000Z"
+    },
+    {
+     "title": "전농8구역, 18년 만에 시행인가…최고 35층 1728가구로 탈바꿈",
+     "source": "한국경제",
+     "url": "https://www.hankyung.com/article/2027010151711",
+     "date": "2027-01-01T08:10:49.000Z"
     },
     {
      "title": "\"곧 전세 만기인데 어쩌나\" 전문가 95% 상승 전망…서울시 대책은",
@@ -407,15 +437,9 @@
      "date": "2027-01-01T04:07:37.000Z"
     },
     {
-     "title": "강서구 염창동 삼성한마음 84.87㎡ 12억 3천만원… 최근 3년 신고가 [MAI부동산]",
+     "title": "강동구 천호롯데아파트 59.99㎡ 7억 6500만원… 최근 3년 신고가 [MAI부동산]",
      "source": "매일경제",
-     "url": "https://www.mk.co.kr/news/realestate/12247657",
-     "date": "2027-01-01T01:49:28.000Z"
-    },
-    {
-     "title": "구로구 온수힐스테이트 59.96㎡ 8억 2천만원… 최근 3년 신고가 [MAI부동산]",
-     "source": "매일경제",
-     "url": "https://www.mk.co.kr/news/realestate/12247658",
+     "url": "https://www.mk.co.kr/news/realestate/12247660",
      "date": "2027-01-01T01:49:28.000Z"
     },
     {
@@ -425,28 +449,16 @@
      "date": "2027-01-01T01:49:28.000Z"
     },
     {
-     "title": "강동구 천호롯데아파트 59.99㎡ 7억 6500만원… 최근 3년 신고가 [MAI부동산]",
+     "title": "구로구 온수힐스테이트 59.96㎡ 8억 2천만원… 최근 3년 신고가 [MAI부동산]",
      "source": "매일경제",
-     "url": "https://www.mk.co.kr/news/realestate/12247660",
+     "url": "https://www.mk.co.kr/news/realestate/12247658",
      "date": "2027-01-01T01:49:28.000Z"
     },
     {
-     "title": "중구 신당동파라다이스 59.9㎡ 9억 9900만원… 최근 3년 신고가 [MAI부동산]",
+     "title": "강서구 염창동 삼성한마음 84.87㎡ 12억 3천만원… 최근 3년 신고가 [MAI부동산]",
      "source": "매일경제",
-     "url": "https://www.mk.co.kr/news/realestate/12247654",
-     "date": "2027-01-01T01:49:18.000Z"
-    },
-    {
-     "title": "노원구 태강아파트(아이파크) 49.6㎡ 7억 4750만원 최근 3년 신고가 [MAI부동산]",
-     "source": "매일경제",
-     "url": "https://www.mk.co.kr/news/realestate/12247656",
-     "date": "2027-01-01T01:49:18.000Z"
-    },
-    {
-     "title": "노원구 삼익4단지아파트 39.6㎡ 4억 8천만원… 최근 3년 신고가 [MAI부동산]",
-     "source": "매일경제",
-     "url": "https://www.mk.co.kr/news/realestate/12247655",
-     "date": "2027-01-01T01:49:18.000Z"
+     "url": "https://www.mk.co.kr/news/realestate/12247657",
+     "date": "2027-01-01T01:49:28.000Z"
     },
     {
      "title": "강남구 압구정동 현대7차 69억원 거래… 서울 아파트 실거래가 [MAI부동산]",
@@ -455,10 +467,10 @@
      "date": "2027-01-01T01:49:18.000Z"
     },
     {
-     "title": "홍지선 국토장관 신년사 “주택공급 전격전으로 공공주택 공급 속도”",
-     "source": "경향신문",
-     "url": "https://www.khan.co.kr/article/202701011024001/?utm_source=khan_rss&utm_medium=rss&utm_campaign=economy_news",
-     "date": "2027-01-01T01:24:00.000Z"
+     "title": "중구 신당동파라다이스 59.9㎡ 9억 9900만원… 최근 3년 신고가 [MAI부동산]",
+     "source": "매일경제",
+     "url": "https://www.mk.co.kr/news/realestate/12247654",
+     "date": "2027-01-01T01:49:18.000Z"
     }
    ]
   },
@@ -468,12 +480,6 @@
    "headline": "",
    "takeaways": [],
    "items": [
-    {
-     "title": "청년 첫 집 취득세 300만원 감면…정부 혜택 자동신청 확대",
-     "source": "머니투데이",
-     "url": "https://www.mt.co.kr/policy/2027/01/01/2026123121480719042",
-     "date": "2027-01-01T03:00:00.000Z"
-    },
     {
      "title": "1주택자도 실거주 따라 세금·대출 갈린다… 6월엔 토허제 분수령",
      "source": "조선비즈",
@@ -525,28 +531,10 @@
      "date": "2027-01-01T04:06:45.000Z"
     },
     {
-     "title": "홍지선 국토장관 \"새해 주택공급 전격전...역량 총동원\"",
-     "source": "머니투데이",
-     "url": "https://www.mt.co.kr/estate/2027/01/01/2027010109210074704",
-     "date": "2027-01-01T00:26:01.000Z"
-    },
-    {
      "title": "서울 아파트 최고 월세 4000만원…평균 100만원 미만 자치구 ‘0곳’",
      "source": "동아일보",
      "url": "https://www.donga.com/news/Economy/article/all/20270101/135301279/1",
      "date": "2026-12-31T22:27:01.000Z"
-    },
-    {
-     "title": "서울 아파트 전셋값, 98주만에 상승 멈춰… 매매가는 5주째 하락",
-     "source": "동아일보",
-     "url": "https://www.donga.com/news/Economy/article/all/20261231/135299793/2",
-     "date": "2026-12-31T15:30:00.000Z"
-    },
-    {
-     "title": "청년 年 최대 1400만원 월세 세액공제… 우리아이자립펀드 출시",
-     "source": "동아일보",
-     "url": "https://www.donga.com/news/Economy/article/all/20261231/135300082/2",
-     "date": "2026-12-31T15:30:00.000Z"
     },
     {
      "title": "내년 6.5만가구 갱신계약 만료…서울시 “전월세 안정 총력”",
@@ -559,6 +547,18 @@
      "source": "연합뉴스",
      "url": "https://www.yna.co.kr/view/AKR20261231082051003",
      "date": "2026-12-31T10:01:13.000Z"
+    },
+    {
+     "title": "서울 집값 5주째↓…전세가 상승 멈춰",
+     "source": "한국경제",
+     "url": "https://www.hankyung.com/article/2026123138501",
+     "date": "2026-12-31T07:16:54.000Z"
+    },
+    {
+     "title": "서울 아파트값 5주째 하락…전세도 98주 만에 상승 멈춰",
+     "source": "한국경제",
+     "url": "https://www.hankyung.com/article/202612313504i",
+     "date": "2026-12-31T06:18:51.000Z"
     },
     {
      "title": "HUG, 양성화 주택 임차인 전세보증 신청 허용…신청 기한도 완화",
@@ -577,6 +577,12 @@
      "source": "매일경제",
      "url": "https://www.mk.co.kr/news/realestate/12246722",
      "date": "2026-12-31T01:02:42.000Z"
+    },
+    {
+     "title": "“전세 어디 갔나요”…서울 세입자 계약 10건 중 7건이 월세",
+     "source": "매일경제",
+     "url": "https://www.mk.co.kr/news/realestate/12246619",
+     "date": "2026-12-30T21:36:46.000Z"
     }
    ]
   },
@@ -623,12 +629,6 @@
      "date": "2027-01-01T06:38:02.000Z"
     },
     {
-     "title": "서울 6호선 상월곡역-돌곶이역 인근서 분양",
-     "source": "동아일보",
-     "url": "https://www.donga.com/news/Economy/article/all/20261231/135299782/2",
-     "date": "2026-12-31T15:30:00.000Z"
-    },
-    {
      "title": "내년 6.5만가구 갱신계약 만료…서울시 “전월세 안정 총력”",
      "source": "매일경제",
      "url": "https://www.mk.co.kr/news/realestate/12247451",
@@ -659,6 +659,12 @@
      "date": "2026-12-31T00:41:14.000Z"
     },
     {
+     "title": "서초 반포현대 재건축 부담금 175억 확정",
+     "source": "한국경제",
+     "url": "https://www.hankyung.com/article/2026123021011",
+     "date": "2026-12-30T10:38:32.000Z"
+    },
+    {
      "title": "국내1호 영구임대 하계5단지 재건축",
      "source": "매일경제",
      "url": "https://www.mk.co.kr/news/realestate/12246239",
@@ -672,6 +678,12 @@
    "headline": "",
    "takeaways": [],
    "items": [
+    {
+     "title": "[부동산캘린더] 새해 첫주 디에이치 반포124 등 전국 2천83가구 청약",
+     "source": "연합뉴스",
+     "url": "https://www.yna.co.kr/view/AKR20261230162100003",
+     "date": "2027-01-01T21:05:00.000Z"
+    },
     {
      "title": "천정부지로 뛰는 재건축 비용 … 강남 은마, 가구당 9억 필요",
      "source": "매일경제",
@@ -721,10 +733,10 @@
      "date": "2026-12-31T09:23:45.000Z"
     },
     {
-     "title": "내년 오피스텔·상가 기준시가 2년째 동반 하락…서울만 상승",
-     "source": "연합뉴스",
-     "url": "https://www.yna.co.kr/view/AKR20261231060500002",
-     "date": "2026-12-31T03:00:01.000Z"
+     "title": "지방 미분양 5.2만가구…1년8개월來 최대",
+     "source": "한국경제",
+     "url": "https://www.hankyung.com/article/2026123138551",
+     "date": "2026-12-31T07:16:39.000Z"
     },
     {
      "title": "성북구 길음뉴타운경남아너스빌 59.59㎡ 9억 2500만원… 최근 3년 신고가 [MAI부동산]",
@@ -733,16 +745,10 @@
      "date": "2026-12-31T00:39:19.000Z"
     },
     {
-     "title": "내년 20개 기관 세종 가는데… 민간 아파트 입주 ‘0가구’",
-     "source": "조선비즈",
-     "url": "https://biz.chosun.com/real_estate/real_estate_general/2026/12/31/VAIIZSZFLBET7OYJD74SNAEHQA/",
-     "date": "2026-12-30T21:00:01.000Z"
-    },
-    {
-     "title": "11월 주택 인허가 80% 급감… 미분양 76%가 지방에",
-     "source": "조선비즈",
-     "url": "https://biz.chosun.com/real_estate/real_estate_general/2026/12/31/M273NDZIZ5FXVLVKAY5JYK6JSU/",
-     "date": "2026-12-30T21:00:01.000Z"
+     "title": "호남에 첫 래미안…삼성물산, 30년 만에 광주 입성",
+     "source": "한국경제",
+     "url": "https://www.hankyung.com/article/2026123017531",
+     "date": "2026-12-30T08:17:03.000Z"
     }
    ]
   }
