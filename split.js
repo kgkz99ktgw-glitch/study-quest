@@ -54,8 +54,10 @@ const analyse=(src,turn)=>{const sw=src.naturalWidth||src.width,sh=src.naturalHe
  const none={canvas:big,boxes:[],sure:false,gut:0,v:0},t0=tx();if(t0.length<12)return none;const m0=med(t0.map(c=>c.h)),mh=med(t0.filter(c=>c.h>m0*.6).map(c=>c.h));
  C=C.filter(c=>!(c.w>K.W*.45&&c.h<mh*3)&&!(c.h>K.H*.25)&&!(c.w>K.W*.6)&&!(c.h>mh*5&&c.w<mh*.5)&&!(c.w>mh*9&&c.h<mh*.5)&&!(c.x0<3||c.y0<3||c.x1>K.W-3||c.y1>K.H-3));
  const txt=C.filter(c=>c.h>mh*.4&&c.h<mh*2.5&&c.w<mh*6);if(txt.length<8)return none;
- const pct=(k,p)=>{const q=txt.map(c=>c[k]).sort((a,b)=>a-b);return q[Math.min(q.length-1,Math.floor(q.length*p))]},PX0=Math.max(0,pct('x0',.004)-mh*2),PX1=Math.min(K.W,pct('x1',.996)+mh*2),PY1=Math.min(K.H,pct('y1',.998)+mh*2);
- C=C.filter(c=>c.x0>=PX0&&c.x1<=PX1&&c.y1<=PY1+mh*6);
+ const pct=(k,p)=>{const q=txt.map(c=>c[k]).sort((a,b)=>a-b);return q[Math.min(q.length-1,Math.floor(q.length*p))]},PX0=Math.max(0,pct('x0',.004)-mh*2),TX1=Math.min(K.W,pct('x1',.996)+mh*2),PY1=Math.min(K.H,pct('y1',.998)+mh*2);
+ /* 글보다 오른쪽으로 나온 그림은 살리고, 종이 가장자리 얼룩은 뺌 */
+ const figR=c=>c.x1>TX1&&c.x0<TX1+mh*4&&c.w>mh*2.5&&c.h>mh*2.5&&c.x1<TX1+K.W*.3&&c.n<c.w*c.h*.3,big1=C.filter(figR),PX1=Math.min(K.W,Math.max(TX1,...big1.map(c=>c.x1+mh*1.6)));
+ C=C.filter(c=>c.x0>=PX0&&c.y1<=PY1+mh*6&&(c.x1<=TX1||big1.some(f=>c===f||c.x1<=f.x1+mh*1.6&&c.y1>f.y0-mh*1.5&&c.y0<f.y1+mh*1.5)));
  /* 세로 빈 띠: 단 사이, 옆쪽과의 경계 후보 */
  const col=Array.from({length:Math.ceil(K.W/4)+1},()=>new Set());for(const c of txt)for(let i=c.x0>>2;i<=(c.x1>>2);i++)col[i].add((c.y0+c.y1)>>1>>5);
  const rows=new Set(txt.map(c=>(c.y0+c.y1)>>1>>5)).size,G=[],i0=Math.round(PX0/4)+3,i1=Math.round(PX1/4)-3;

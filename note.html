@@ -59,6 +59,14 @@ main:not([data-big]) #p{grid-area:1/1}main:not([data-big]) #sx{grid-area:2/1;cur
 #cre{display:flex;gap:8px;padding:0 12px 8px;flex:none;min-height:52px;align-items:center;font-size:14px;color:var(--soft)}#cre button{border:1px solid var(--line);color:var(--ink)}
 #crf{display:flex;gap:8px;padding:0 12px 4px;flex:none}#crf label{flex:1;font-size:14px;font-weight:600}#crf input{display:block;width:100%;height:44px;border:1px solid var(--line);border-radius:8px;background:var(--bg);padding:0 10px;font-size:16px;font-weight:400}
 .bx.on{border-color:#1f5fe0;background:#1f5fe026}.bx.on span{background:#1f5fe0;color:#fff}.bx i{position:absolute;width:20px;height:20px;border-radius:50%;background:#1f5fe0;border:3px solid #fff;margin:-10px}
+#wo{color:light-dark(#c02a20,#ff9d94);padding:0 6px}
+#wb{margin-top:14px;border:2px solid #d5362b;border-radius:10px;padding:10px 12px}#wb b{display:block;margin-bottom:8px}#wb p{margin:8px 0 0;font-size:14px;color:#57616b}
+.why{display:flex;gap:6px;flex-wrap:wrap}.why button{border:1px solid #b4c6c3;padding:0 12px;font-weight:500}.why button[aria-pressed=true]{background:#d5362b;color:#fff;border-color:#d5362b}
+#wm{display:block;width:100%;margin-top:8px;border:1px solid #b4c6c3;border-radius:8px;background:#fff;color:#11181f;padding:9px 11px;font-size:16px}#ol{border:1px solid #b4c6c3;color:#11181f;margin-top:10px}
+#wn{position:fixed;inset:0;z-index:12;background:var(--bg);display:flex;flex-direction:column}#wn>header{display:flex;align-items:center;gap:6px;min-height:52px;padding:0 8px;flex:none}#wn>header b{flex:1;font-size:17px}
+#wn .go{width:100%;min-height:52px;font-size:17px}#wn .why{margin:14px 0}#wn .why button{border-color:var(--line)}
+.wc{border-top:2px solid var(--line);padding:12px 0}.wc h3{margin:0;font-size:16px}.wc p{margin:4px 0;font-size:14px;color:var(--soft);white-space:pre-wrap;overflow-wrap:anywhere}.wc .tx{color:var(--ink);font-size:15px}.wc .mm{color:var(--ink);background:light-dark(#fdeceb,#40201d);border-radius:8px;padding:7px 10px}
+.wc img{max-height:190px;border:1px solid var(--line);border-radius:6px;background:#fff;cursor:pointer}.wc .r{margin-top:8px}.wc .r button{border:1px solid var(--line)}
 #nv{flex:none;display:flex;align-items:center;gap:8px;padding:4px 8px;border-top:1px solid #b4c6c3;background:var(--paper);color:#11181f}#nv span{flex:1;text-align:center;font-size:14px;color:#57616b}#nv button{border:1px solid #b4c6c3;padding:0 16px}#nv #nx{background:#1f5fe0;color:#fff;border:0}
 #rd{background:#1f5fe0;color:#fff;margin-bottom:12px}
 #pf{max-width:100%;margin-top:12px}
@@ -97,7 +105,7 @@ body.side main[data-big]{grid-template:minmax(0,1fr)/minmax(0,1fr)!important}bod
 <header class="bar">
 <button id="bk">닫기</button><h1>문제 노트</h1>
 <select id="pick" aria-label="문제 고르기"></select>
-<button id="add">문제 추가</button>
+<button id="wo" hidden></button><button id="add">문제 추가</button>
 </header>
 <main id="m">
 <section class="pane" id="p" aria-label="문제"><header><h2>문제</h2>
@@ -105,7 +113,8 @@ body.side main[data-big]{grid-template:minmax(0,1fr)/minmax(0,1fr)!important}bod
 <div id="pv" tabindex="0"><button id="rd" type="button" hidden>글자로 바꾸기 (AI)</button><img id="pi" alt="문제 사진" hidden><p id="pt"></p><img id="pf" alt="문제 그림" hidden><p id="note" hidden>연습용 예시 문제입니다.</p>
 <div id="chk" hidden><div id="nb" role="group" aria-label="보기 번호"></div><div id="cs" role="group" aria-label="보기"></div><div class="r"><input id="my" autocomplete="off" placeholder="내 답 (주관식은 여기에)" aria-label="내 답"><button id="see" type="button">정답 확인</button></div>
 <p id="cmsg" role="status"></p><p id="ex" hidden></p><img id="ai" alt="정답 사진" hidden>
-<div class="r" id="mk" hidden><button id="ok" type="button">맞았어요</button><button id="ng" type="button">틀렸어요</button></div><button id="re" type="button" hidden>처음부터 다시 풀기</button></div></div>
+<div class="r" id="mk" hidden><button id="ok" type="button">맞았어요</button><button id="ng" type="button">틀렸어요</button></div><button id="re" type="button" hidden>처음부터 다시 풀기</button><button id="ol" type="button" hidden>지난번 풀이 보기</button>
+<div id="wb" hidden><b>왜 틀렸나요?</b><div class="why" id="wy" role="group" aria-label="틀린 까닭"></div><textarea id="wm" rows="2" aria-label="오답 메모" placeholder="다음에 조심할 점이나 핵심 개념을 한 줄로 적어요"></textarea><p id="wd"></p></div></div></div>
 <div id="nv" hidden><button id="pr" type="button">이전</button><span id="np"></span><button id="nx" type="button">다음 문제</button></div></section>
 <div class="split" id="sx" role="separator" tabindex="0" aria-label="문제 칸 크기 조절"></div>
 <style>
@@ -158,6 +167,7 @@ dialog div{display:flex;justify-content:flex-end;gap:8px}
 <div><button class="main">추가</button></div></details>
 <p id="err" role="alert" hidden></p>
 <div><button type="button" id="dx">닫기</button></div></form></dialog>
+<div id="wn" hidden><header><button id="wx" type="button">닫기</button><b id="wt"></b></header><div class="bd"><div id="wl"></div></div></div>
 <div id="rv" hidden><header><button id="rvx" type="button">취소</button><b id="rvt"></b><button id="rvo" type="button" class="main">추가</button></header><div class="bd">
 <p id="rvm" class="tip" role="status"></p><div id="rvb"><label>숙제 이름<input id="rvn" autocomplete="off" placeholder="예: 쎈 142쪽"></label>
 <details id="rvp"><summary>사진과 비교하기</summary><img id="rvi" alt="읽은 숙제 사진"></details><div id="rvl"></div></div></div></div>
@@ -195,11 +205,12 @@ $('an').onclick=()=>$('ask').close();$('ay').onclick=()=>{$('ask').close();yes?.
 /* 문제 */
 let zoom=ls.get('zoom')||1;
 const mark=p=>p.res==='o'?'✔ ':p.res==='x'?'✘ ':'';
-const picks=()=>{$('pick').replaceChildren(...list.map(p=>new Option(mark(p)+(!SUB&&p.sn?'['+p.sn+'] ':'')+p.title,p.id,false,p===cur)))};
+let only=null;const vis=()=>only?list.filter(p=>only.has(p.id)):list;
+const picks=()=>{wbtn();$('pick').replaceChildren(...vis().map(p=>new Option(mark(p)+(!SUB&&p.sn?'['+p.sn+'] ':'')+p.title,p.id,false,p===cur)))};
 const emptyP=()=>({id:'empty',eph:1,strokes:[],chat:[],title:SUBN+' 숙제가 아직 없어요',text:'문제 추가 → 숙제 카메라로 찍기로 오늘 숙제를 넣어 보세요.'});
 const tag=()=>SUB?{s:SUB,sn:SUBN}:{};
 const showZoom=()=>{$('pi').style.width=zoom*100+'%';$('pt').style.fontSize=18*zoom+'px'};
-const show=p=>{cur=p;if(!p.eph)ls.set('cur',p.id);picks();
+const show=p=>{if(only&&!only.has(p.id))only=null;cur=p;if(!p.eph)ls.set('cur',p.id);picks();
  if(p.img&&!p.url)p.url=URL.createObjectURL(p.img);
  $('pi').hidden=!p.img;if(p.img)$('pi').src=p.url;
  $('rd').hidden=!sample||!p.img||p.eph;if(p.fimg&&!p.furl)p.furl=URL.createObjectURL(p.fimg);$('pf').hidden=!p.fimg;if(p.fimg)$('pf').src=p.furl;
@@ -207,8 +218,8 @@ const show=p=>{cur=p;if(!p.eph)ls.set('cur',p.id);picks();
  top_=0;p.undo??=[];p.redo??=[];$('zo2').hidden=!(p.img||p.fimg);nav();showZoom();shown=false;grade();chat();draw();tools()};
 $('pick').onchange=e=>show(list.find(p=>p.id===e.target.value));
 const zm=d=>{zoom=Math.min(5,Math.max(.6,+(zoom+d).toFixed(1)));ls.set('zoom',zoom);showZoom()};
-const nav=()=>{const i=list.indexOf(cur),n=list.length;$('nv').hidden=SIDE||n<2;$('np').textContent=`${i+1} / ${n}`;$('pr').disabled=i<1;$('nx').disabled=i>=n-1};
-const go=d=>{const q=list[list.indexOf(cur)+d];if(!q)return;if(!cur.c&&!cur.sample&&!cur.eph&&$('my').value.trim()!==(cur.my||'')){cur.my=$('my').value.trim();save(cur)}live=erase=null;show(q)};
+const nav=()=>{const V=vis(),i=V.indexOf(cur),n=V.length;$('nv').hidden=SIDE||n<2;$('np').textContent=`${only?'오답 복습 ':''}${i+1} / ${n}`;$('pr').disabled=i<1;$('nx').disabled=i>=n-1};
+const go=d=>{const V=vis(),q=V[V.indexOf(cur)+d];if(!q)return;if(!cur.c&&!cur.sample&&!cur.eph&&$('my').value.trim()!==(cur.my||'')){cur.my=$('my').value.trim();save(cur)}live=erase=null;show(q)};
 $('pr').onclick=()=>go(-1);$('nx').onclick=()=>go(1);
 $('zi').onclick=()=>zm(.2);$('zo').onclick=()=>zm(-.2);
 /* 문제 칸에서 두 손가락으로 확대 */
@@ -220,7 +231,8 @@ const end=e=>{if(s&&e.touches.length<2){s=null;ls.set('zoom',+zoom.toFixed(2))}}
 const Z={s:1,x:0,y:0,min:1};const zput=()=>{const r=$('zs').getBoundingClientRect(),i=$('zi2'),w=i.naturalWidth*Z.s,h=i.naturalHeight*Z.s;Z.x=w<=r.width?(r.width-w)/2:Math.min(0,Math.max(r.width-w,Z.x));Z.y=h<=r.height?0:Math.min(0,Math.max(r.height-h,Z.y));i.style.transform=`translate(${Z.x}px,${Z.y}px) scale(${Z.s})`};
 const zat=(k,x,y)=>{const n=Math.min(Z.min*8,Math.max(Z.min,Z.s*k)),q=n/Z.s;Z.x=x-(x-Z.x)*q;Z.y=y-(y-Z.y)*q;Z.s=n;zput()};
 const zfit=()=>{const r=$('zs').getBoundingClientRect(),i=$('zi2');if(!i.naturalWidth||!r.width)return;Z.min=Math.min(r.width/i.naturalWidth,r.height/i.naturalHeight,2);Z.s=Math.min(r.width/i.naturalWidth,2);Z.x=Z.y=0;zput()};
-const zopen=()=>{const u=cur.img?cur.url:cur.furl;if(!u)return;$('zt').textContent=cur.title;$('zv').hidden=false;const i=$('zi2');i.onload=zfit;i.src=u;if(i.complete)zfit()};
+let zu='';const zview=(u,t,keep)=>{if(zu)URL.revokeObjectURL(zu);zu=keep?'':u;$('zt').textContent=t;$('zv').hidden=false;const i=$('zi2');i.onload=zfit;i.src=u;if(i.complete)zfit()};
+const zopen=()=>{const u=cur.img?cur.url:cur.furl;if(u)zview(u,cur.title,true)};
 $('zo2').onclick=$('pi').onclick=$('pf').onclick=zopen;$('zx').onclick=()=>$('zv').hidden=true;
 const zmid=k=>{const r=$('zs').getBoundingClientRect();zat(k,r.width/2,r.height/2)};$('zp').onclick=()=>zmid(1.4);$('zm').onclick=()=>zmid(1/1.4);
 {const P=new Map(),s=$('zs');let last=0,mv=0;const pt=e=>{const r=s.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]};
@@ -231,7 +243,7 @@ s.onpointerup=s.onpointercancel=e=>{const a=P.get(e.pointerId);P.delete(e.pointe
 s.onwheel=e=>{e.preventDefault();zat(e.deltaY<0?1.15:1/1.15,...pt(e))};const ro=new ResizeObserver(()=>{if(!$('zv').hidden)zfit()});ro.observe(s)}
 addEventListener('keydown',e=>{if(e.key==='Escape')$('zv').hidden=true});
 $('del').onclick=()=>confirmBox('이 문제를 삭제할까요?',`"${cur.title}"의 노트와 AI 대화도 함께 지워지며 되돌릴 수 없습니다.`,'삭제',()=>{
- const p=cur,i=list.indexOf(p);if(run?.p===p)run.ctl.abort();drop(p);list.splice(i,1);
+ const p=cur,i=list.indexOf(p);if(run?.p===p)run.ctl.abort();drop(p);list.splice(i,1);if(only){only.delete(p.id);const v=vis();if(v.length){show(v[0]);return}only=null}
  if(!list.length){if(SUB){list=[emptyP()];show(list[0])}else addP({title:'빈 노트',text:'문제 추가를 눌러 문제를 넣어 보세요.'})}else show(list[Math.min(i,list.length-1)])});
 const addP=o=>{const p={id:'p'+Date.now()+Math.random().toString(36).slice(2,6),at:Date.now(),strokes:[],chat:[],...tag(),...o};list=list.filter(x=>x.id!=='empty');list.push(p);save(p);show(p);return p};
 const shrink=async f=>{const u=URL.createObjectURL(f);try{const im=new Image();im.src=u;await im.decode();
@@ -240,7 +252,7 @@ const shrink=async f=>{const u=URL.createObjectURL(f);try{const im=new Image();i
  const b=await new Promise(r=>c.toBlob(r,'image/jpeg',.88));if(!b)throw 0;return b}finally{URL.revokeObjectURL(u)}};
 const autoName=()=>'문제 '+(list.filter(p=>!p.sample).length+1);
 const err=t=>{$('err').textContent=t;$('err').hidden=!t};
-$('add').onclick=()=>{err('');$('dg').showModal()};$('dx').onclick=()=>$('dg').close();
+$('add').onclick=()=>{only=null;picks();nav();err('');$('dg').showModal()};$('dx').onclick=()=>$('dg').close();
 $('df').onsubmit=e=>{e.preventDefault();const t=$('txt').value.trim();if(!t){err('문제 글을 입력해 주세요.');return}
  addP({title:$('ttl').value.trim()||autoName(),...splitC(t)});$('df').reset();$('dg').close()};
 addEventListener('paste',e=>{if(SIDE||!$('rv').hidden||!$('cr').hidden)return;const f=[...e.clipboardData?.files||[]].find(f=>f.type.startsWith('image/'));if(!f)return;e.preventDefault();$('dg').close();openPages([f])});
@@ -263,17 +275,49 @@ const grade=()=>{const p=cur,on=!!p&&!p.sample&&!p.eph;$('chk').hidden=!on;if(!o
  $('my').hidden=!!p.c;$('my').value=p.my||'';if(p.res)shown=true;
  if(p.ansImg&&!p.aurl)p.aurl=URL.createObjectURL(p.ansImg);
  const has=!!(p.ansImg||p.ans);$('ai').hidden=!(shown&&p.ansImg);if(p.ansImg)$('ai').src=p.aurl;
- $('see').hidden=!has||shown;$('mk').hidden=has&&!shown;$('re').hidden=!p.res;
+ $('see').hidden=!has||shown;$('mk').hidden=has&&!shown;$('re').hidden=!p.res;wcard();
  $('ex').hidden=!(shown&&p.ans);$('ex').textContent=p.ans?`정답: ${ansT(p)}${p.e?'\n'+p.e:''}\n${p.byAI?'AI가 푼 정답이라 틀릴 수 있어요. 해답지와 다르면 아래에서 채점을 바꾸세요.':''}`.trim():'';
- const c=$('cmsg');c.className=p.res||'';
- c.textContent=p.res==='o'?'맞았어요. 아래 다음 문제 버튼을 누르세요.':p.res==='x'?'틀렸어요. 며칠 뒤 해설을 보지 않고 다시 풀어 보세요.':shown?'내 답과 비교해서 맞았는지 골라 주세요.':has?'먼저 풀고 답을 적은 뒤 정답을 확인하세요.':'정답이 없어요. 문제 추가 → 해답지 사진으로 정답 붙이기를 하거나, 직접 채점하세요.'};
+ const c=$('cmsg');c.className=p.res||'';const Vl=vis(),lastQ=Vl.indexOf(p)===Vl.length-1;
+ c.textContent=p.res==='o'?lastQ?(only?'맞았어요. 복습을 마쳤어요.':'맞았어요. 마지막 문제예요.'):'맞았어요. 아래 다음 문제 버튼을 누르세요.':p.res==='x'?'틀렸어요. 해설을 보고 틀린 까닭을 아래에 적어 두세요.':shown?'내 답과 비교해서 맞았는지 골라 주세요.':has?'먼저 풀고 답을 적은 뒤 정답을 확인하세요.':'정답이 없어요. 문제 추가 → 해답지 사진으로 정답 붙이기를 하거나, 직접 채점하세요.'};
 const pickC=i=>{const p=cur,many=nums(p.ans||'').length>1||/모두|있는 대로/.test(p.text);let s=nums(p.my||'');s=s.includes(i)?s.filter(x=>x!==i):many?[...s,i]:[i];p.my=s.sort((a,b)=>a-b).join(',');save(p);grade()};
 $('my').onchange=()=>{cur.my=$('my').value.trim();save(cur)};
 $('see').onclick=()=>{const p=cur;if(!p.c)p.my=$('my').value.trim();if(!p.my&&(p.c||!p.strokes.length)){const c=$('cmsg');c.className='x';c.textContent=p.c?'먼저 답을 골라 주세요.':'먼저 노트에 풀고 내 답을 적어 주세요.';return}
  save(p);shown=true;const v=p.ans?auto(p):'';if(v)res(v);else grade()};
-const res=v=>{if(!cur.res)cur.tries=(cur.tries||0)+1;cur.res=v;cur.rt=Date.now();save(cur);picks();grade()};
+/* 숙제 오답노트: 틀리면 저장 → 다음 날 다시 → 맞히면 3일 뒤 한 번 더 → 두 번 이어서 맞히면 다 익힘 */
+const day=(n=0)=>{const d=new Date();d.setDate(d.getDate()+n);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')},md=s=>s===day()?'오늘':s===day(1)?'내일':+s.slice(5,7)+'월 '+ +s.slice(8)+'일';
+const WHY=['개념을 몰랐어요','계산 실수','문제를 잘못 읽음','풀이 방법을 못 떠올림','시간 부족','찍었어요'];
+const res=v=>{const p=cur;if(!p.res){p.tries=(p.tries||0)+1;p.w0=p.w?{...p.w}:null}
+ const b=p.w0,keepW=p.w||{};if(v==='x')p.w={why:keepW.why||'',memo:keepW.memo||'',t:b?.t||day(),n:(b?.n||0)+1,ok:0,due:day(1)};
+ else if(b){const ok=b.done?b.ok:(b.ok||0)+1;p.w={...b,why:keepW.why??b.why,memo:keepW.memo??b.memo,ok,due:b.done?b.due:ok>=2?'':day(3),...(ok>=2&&{done:b.done||day()})}}else delete p.w;
+ p.res=v;p.rt=Date.now();save(p);picks();grade()};
+const again=p=>{if(p.strokes.length){p.old=p.strokes;p.strokes=[]}p.undo=[];p.redo=[];p.my='';p.res='';p.hk=0;delete p.w0;save(p)};
+const inW=p=>p.w&&!p.sample&&!p.eph,openW=()=>list.filter(p=>inW(p)&&!p.w.done),dueW=()=>openW().filter(p=>p.w.due<=day());
+const wbtn=()=>{const n=openW().length;$('wo').hidden=SIDE||!(n||only||list.some(inW));$('wo').textContent=only?'복습 끝':'오답 '+n};
+const wcard=()=>{const p=cur,on=!!p.res&&inW(p);$('ol').hidden=!p.res||!p.old?.length;$('wb').hidden=!on;if(!on)return;const w=p.w;
+ $('wy').replaceChildren(...WHY.map(t=>{const b=document.createElement('button');b.type='button';b.textContent=t;b.setAttribute('aria-pressed',w.why===t);b.onclick=()=>{w.why=w.why===t?'':t;save(p);wcard()};return b}));$('wm').value=w.memo||'';
+ $('wd').textContent=w.done?'두 번 이어서 맞혀서 다 익힌 문제로 옮겼어요.':w.ok?`잘했어요. ${md(w.due)}에 한 번 더 맞히면 다 익힌 거예요.`:`오답노트에 저장했어요. ${md(w.due)} 다시 풀어요.`};
+$('wm').oninput=()=>{if(cur.w){cur.w.memo=$('wm').value;save(cur)}};
+$('ol').onclick=async()=>{const b=await notePng({strokes:cur.old});if(b)zview(URL.createObjectURL(b),'지난번 풀이')};
+let wf='';const wurl=[];
+const wopen=()=>{$('wn').hidden=false;wlist()};
+const wclose=()=>{$('wn').hidden=true;$('wl').replaceChildren();wurl.splice(0).forEach(u=>URL.revokeObjectURL(u))};
+const review_=L=>{L.forEach(p=>{if(p.res)again(p)});only=new Set(L.map(p=>p.id));wclose();live=erase=null;show(L[0])};
+const wlist=()=>{wurl.splice(0).forEach(u=>URL.revokeObjectURL(u));const A=openW(),D=dueW(),F=list.filter(p=>inW(p)&&p.w.done);if(wf&&wf!=='done'&&!A.some(p=>p.w.why===wf))wf='';
+ const B=(t,f,c='')=>el('button',{type:'button',textContent:t,onclick:f,className:c}),L=(wf==='done'?F:wf?A.filter(p=>p.w.why===wf):[...A]).sort((a,b)=>(a.w.due||'').localeCompare(b.w.due||'')||a.at-b.at);
+ $('wt').textContent=(SUBN||'숙제')+' 오답노트';const o=[];
+ o.push(el('p',{className:'tip',textContent:A.length?`다시 풀 문제가 ${A.length}개 있어요.${D.length?` 그중 ${D.length}개는 오늘 풀 차례예요.`:` 다음 차례는 ${md(A.map(p=>p.w.due).sort()[0])}이에요.`}`:'지금은 다시 풀 오답이 없어요. 숙제를 채점할 때 틀렸어요를 누르면 여기에 모여요.'}));
+ if(D.length)o.push(B(`오늘 차례 ${D.length}문제 다시 풀기`,()=>review_(D),'main go'));else if(A.length)o.push(B(`미리 모두 다시 풀기 (${A.length}문제)`,()=>review_(A),'main go'));
+ const tabs=[['','전체 '+A.length],...WHY.map(t=>[t,A.filter(p=>p.w.why===t).length]).filter(a=>a[1]).map(([t,n])=>[t,t+' '+n]),...(F.length?[['done','다 익힘 '+F.length]]:[])];
+ if(tabs.length>1){const d=el('div',{className:'why'});for(const[v,t]of tabs){const b=B(t,()=>{wf=v;wlist()});b.setAttribute('aria-pressed',wf===v);d.append(b)}o.push(d)}
+ if(wf&&wf!=='done'&&L.length>1)o.push(B(`'${wf}' ${L.length}문제만 다시 풀기`,()=>review_(L),''));
+ for(const p of L){const w=p.w,d=el('div',{className:'wc'},el('h3',{textContent:(!SUB&&p.sn?'['+p.sn+'] ':'')+p.title}),el('p',{textContent:[`${w.n}번 틀림`,w.why,w.done?md(w.done)+' 다 익힘':md(w.due)+' 다시 풀기'].filter(Boolean).join(' · ')}));
+  if(w.memo)d.append(el('p',{className:'mm',textContent:w.memo}));
+  if(p.img||p.fimg&&!p.text){const u=URL.createObjectURL(p.img||p.fimg);wurl.push(u);d.append(el('img',{src:u,alt:p.title,loading:'lazy',onclick:()=>zview(u,p.title,true)}))}else d.append(el('p',{className:'tx',textContent:(p.text||'').slice(0,160)+((p.text||'').length>160?'…':'')}));
+  d.append(el('div',{className:'r'},B('다시 풀기',()=>review_([p])),B('풀이 보기',()=>{only=null;wclose();live=erase=null;show(p)}),B('노트에서 빼기',()=>confirmBox('오답노트에서 뺄까요?',`"${p.title}"의 틀린 기록과 메모가 지워져요. 문제와 풀이는 남아요.`,'빼기',()=>{delete p.w;delete p.w0;save(p);wlist();picks();if(cur===p)grade()}))));o.push(d)}
+ $('wl').replaceChildren(...o)};
+$('wo').onclick=()=>{if(only){only=null;show(cur)}wopen()};$('wx').onclick=wclose;
 $('ok').onclick=()=>res('o');$('ng').onclick=()=>res('x');
-$('re').onclick=()=>{cur.my='';cur.res='';cur.hk=0;shown=false;save(cur);picks();grade();chat()};
+$('re').onclick=()=>{again(cur);show(cur)};
 
 /* 숙제·해답지 사진 자르기: 손가락으로 네모를 그리면 한 칸이 한 문제 */
 let pages=[],pn=0,gutX=0,sel=-1,auto0=[],cm='a',figC=null,cimg=null,curl='',boxes=[],drag=null,fitS=1,ox=0,oy=0,targets=[];
@@ -552,7 +596,8 @@ const start=async()=>{
  try{db=await open();list=await tx('readonly',s=>s.getAll())}catch{db=null;memOnly=true}
  if(SUB){list=list.filter(p=>p.s===SUB);if(!list.length)list=[emptyP()]}
  else if(!list.length){list=SAMPLES;if(db)list.forEach(save)}
- list.sort((a,b)=>a.at-b.at);const id=ls.get('cur');show(list.find(p=>p.id===id)||list[0])};
+ for(const p of list)if(p.res==='x'&&!p.w&&!p.sample){p.w={why:'',memo:'',t:day(),n:1,ok:0,due:day()};save(p)}
+ list.sort((a,b)=>a.at-b.at);const id=ls.get('cur');show(list.find(p=>p.id===id)||list[0]);if(HP.get('w'))wopen()};
 start();
 }
 </script></body></html>
