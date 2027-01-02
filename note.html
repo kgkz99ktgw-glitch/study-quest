@@ -59,6 +59,7 @@ main:not([data-big]) #p{grid-area:1/1}main:not([data-big]) #sx{grid-area:2/1;cur
 #cre{display:flex;gap:8px;padding:0 12px 8px;flex:none;min-height:52px;align-items:center;font-size:14px;color:var(--soft)}#cre button{border:1px solid var(--line);color:var(--ink)}
 #crf{display:flex;gap:8px;padding:0 12px 4px;flex:none}#crf label{flex:1;font-size:14px;font-weight:600}#crf input{display:block;width:100%;height:44px;border:1px solid var(--line);border-radius:8px;background:var(--bg);padding:0 10px;font-size:16px;font-weight:400}
 .bx.on{border-color:#1f5fe0;background:#1f5fe026}.bx.on span{background:#1f5fe0;color:#fff}.bx i{position:absolute;width:20px;height:20px;border-radius:50%;background:#1f5fe0;border:3px solid #fff;margin:-10px}
+#nv{flex:none;display:flex;align-items:center;gap:8px;padding:4px 8px;border-top:1px solid #b4c6c3;background:var(--paper);color:#11181f}#nv span{flex:1;text-align:center;font-size:14px;color:#57616b}#nv button{border:1px solid #b4c6c3;padding:0 16px}#nv #nx{background:#1f5fe0;color:#fff;border:0}
 #rd{background:#1f5fe0;color:#fff;margin-bottom:12px}
 #pf{max-width:100%;margin-top:12px}
 #cs{display:grid;gap:8px;margin:0 0 10px}#cs button{text-align:left;white-space:normal;font-weight:500;font-size:16px;line-height:1.5;border:1px solid #b4c6c3;background:#fff;color:#11181f;padding:8px 12px}
@@ -104,7 +105,8 @@ body.side main[data-big]{grid-template:minmax(0,1fr)/minmax(0,1fr)!important}bod
 <div id="pv" tabindex="0"><button id="rd" type="button" hidden>글자로 바꾸기 (AI)</button><img id="pi" alt="문제 사진" hidden><p id="pt"></p><img id="pf" alt="문제 그림" hidden><p id="note" hidden>연습용 예시 문제입니다.</p>
 <div id="chk" hidden><div id="nb" role="group" aria-label="보기 번호"></div><div id="cs" role="group" aria-label="보기"></div><div class="r"><input id="my" autocomplete="off" placeholder="내 답 (주관식은 여기에)" aria-label="내 답"><button id="see" type="button">정답 확인</button></div>
 <p id="cmsg" role="status"></p><p id="ex" hidden></p><img id="ai" alt="정답 사진" hidden>
-<div class="r" id="mk" hidden><button id="ok" type="button">맞았어요</button><button id="ng" type="button">틀렸어요</button></div><button id="re" type="button" hidden>처음부터 다시 풀기</button></div></div></section>
+<div class="r" id="mk" hidden><button id="ok" type="button">맞았어요</button><button id="ng" type="button">틀렸어요</button></div><button id="re" type="button" hidden>처음부터 다시 풀기</button></div></div>
+<div id="nv" hidden><button id="pr" type="button">이전</button><span id="np"></span><button id="nx" type="button">다음 문제</button></div></section>
 <div class="split" id="sx" role="separator" tabindex="0" aria-label="문제 칸 크기 조절"></div>
 <style>
 #log{flex:1;overflow:auto;padding:12px 14px;min-height:0}
@@ -202,9 +204,12 @@ const show=p=>{cur=p;if(!p.eph)ls.set('cur',p.id);picks();
  $('pi').hidden=!p.img;if(p.img)$('pi').src=p.url;
  $('rd').hidden=!sample||!p.img||p.eph;if(p.fimg&&!p.furl)p.furl=URL.createObjectURL(p.fimg);$('pf').hidden=!p.fimg;if(p.fimg)$('pf').src=p.furl;
  $('pt').textContent=p.text||'';$('note').hidden=!p.sample;$('pv').scrollTop=0;
- top_=0;p.undo??=[];p.redo??=[];$('zo2').hidden=!(p.img||p.fimg);showZoom();shown=false;grade();chat();draw();tools()};
+ top_=0;p.undo??=[];p.redo??=[];$('zo2').hidden=!(p.img||p.fimg);nav();showZoom();shown=false;grade();chat();draw();tools()};
 $('pick').onchange=e=>show(list.find(p=>p.id===e.target.value));
 const zm=d=>{zoom=Math.min(5,Math.max(.6,+(zoom+d).toFixed(1)));ls.set('zoom',zoom);showZoom()};
+const nav=()=>{const i=list.indexOf(cur),n=list.length;$('nv').hidden=SIDE||n<2;$('np').textContent=`${i+1} / ${n}`;$('pr').disabled=i<1;$('nx').disabled=i>=n-1};
+const go=d=>{const q=list[list.indexOf(cur)+d];if(!q)return;if(!cur.c&&!cur.sample&&!cur.eph&&$('my').value.trim()!==(cur.my||'')){cur.my=$('my').value.trim();save(cur)}live=erase=null;show(q)};
+$('pr').onclick=()=>go(-1);$('nx').onclick=()=>go(1);
 $('zi').onclick=()=>zm(.2);$('zo').onclick=()=>zm(-.2);
 /* 문제 칸에서 두 손가락으로 확대 */
 {const v=$('pv'),ds=t=>Math.hypot(t[0].clientX-t[1].clientX,t[0].clientY-t[1].clientY);let s=null;
@@ -261,7 +266,7 @@ const grade=()=>{const p=cur,on=!!p&&!p.sample&&!p.eph;$('chk').hidden=!on;if(!o
  $('see').hidden=!has||shown;$('mk').hidden=has&&!shown;$('re').hidden=!p.res;
  $('ex').hidden=!(shown&&p.ans);$('ex').textContent=p.ans?`정답: ${ansT(p)}${p.e?'\n'+p.e:''}\n${p.byAI?'AI가 푼 정답이라 틀릴 수 있어요. 해답지와 다르면 아래에서 채점을 바꾸세요.':''}`.trim():'';
  const c=$('cmsg');c.className=p.res||'';
- c.textContent=p.res==='o'?'맞았어요. 다음 문제로 넘어가세요.':p.res==='x'?'틀렸어요. 며칠 뒤 해설을 보지 않고 다시 풀어 보세요.':shown?'내 답과 비교해서 맞았는지 골라 주세요.':has?'먼저 풀고 답을 적은 뒤 정답을 확인하세요.':'정답이 없어요. 문제 추가 → 해답지 사진으로 정답 붙이기를 하거나, 직접 채점하세요.'};
+ c.textContent=p.res==='o'?'맞았어요. 아래 다음 문제 버튼을 누르세요.':p.res==='x'?'틀렸어요. 며칠 뒤 해설을 보지 않고 다시 풀어 보세요.':shown?'내 답과 비교해서 맞았는지 골라 주세요.':has?'먼저 풀고 답을 적은 뒤 정답을 확인하세요.':'정답이 없어요. 문제 추가 → 해답지 사진으로 정답 붙이기를 하거나, 직접 채점하세요.'};
 const pickC=i=>{const p=cur,many=nums(p.ans||'').length>1||/모두|있는 대로/.test(p.text);let s=nums(p.my||'');s=s.includes(i)?s.filter(x=>x!==i):many?[...s,i]:[i];p.my=s.sort((a,b)=>a-b).join(',');save(p);grade()};
 $('my').onchange=()=>{cur.my=$('my').value.trim();save(cur)};
 $('see').onclick=()=>{const p=cur;if(!p.c)p.my=$('my').value.trim();if(!p.my&&(p.c||!p.strokes.length)){const c=$('cmsg');c.className='x';c.textContent=p.c?'먼저 답을 골라 주세요.':'먼저 노트에 풀고 내 답을 적어 주세요.';return}
