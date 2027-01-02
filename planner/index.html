@@ -239,7 +239,6 @@ nav.bot{display:none}
 .mrow .sc{font-variant-numeric:tabular-nums;text-align:right}
 .mrow .dt{grid-column:2/-1;font-size:13px;color:var(--mute);margin-top:-4px}
 .phb{display:flex;align-items:center;justify-content:center;min-height:48px;border-radius:12px;background:var(--coral);color:#fff;font-weight:700;cursor:pointer;margin-bottom:8px}
-#phImg{display:block;max-width:100%;max-height:320px;object-fit:contain;border-radius:8px;border:1px solid var(--line);margin:8px 0}
 #phAr{font-size:14px;margin:0 0 8px}
 .mf{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 .mf .w{grid-column:1/-1}
@@ -255,7 +254,7 @@ nav.bot{display:none}
   <div>
    <h3 style="margin:0 0 10px;font-size:18px">점수 추가</h3>
    <label class="phb" for="mkP">성적표 사진으로 추가</label><input type="file" id="mkP" accept="image/*" hidden>
-   <p class="note" id="phMsg" style="margin:0"></p><img id="phImg" alt="성적표 사진" hidden><p id="phAr" hidden></p>
+   <p class="note" id="phMsg" style="margin:0"></p><p id="phAr" hidden></p>
    <form class="mf" id="mkF">
     <input type="date" id="mkD" aria-label="날짜">
     <input id="mkN" placeholder="양영 자체 / 외부" aria-label="시험 이름">
@@ -554,8 +553,8 @@ $('mkF').addEventListener('submit',e=>{e.preventDefault();const d=$('mkD').value
 const PROMPT=`사진은 한국 학원의 영재학교 대비 모의고사 성적표다. 표를 정확히 읽어 아래 형식의 JSON 하나만 출력한다.
 {"date":"YYYY-MM-DD, 사진에 시험일이 없으면 빈 문자열","name":"시험 이름, 없으면 빈 문자열","mathT":수학 본인 T점수 또는 null,"sciT":과학 본인 T점수 또는 null,"mathRank":수학 합계의 유형 전체 본인 석차 또는 null,"sciRank":과학 합계의 유형 전체 본인 석차 또는 null,"areas":[{"k":"comb","me":유형 전체 본인 점수,"avg":유형 전체 응시자 평균,"rank":유형 전체 본인 석차}]}
 areas의 k는 조합=comb, 기하=geo, 대수=alg, 창의=cre, 물리=phy, 화학=chem, 생물=bio, 지학=earth. 사진에 있는 영역만 넣는다. 숫자는 사진에 쓰인 그대로 옮기고, 흐리거나 없으면 null로 둔다. 추측하지 않는다.`;
-let phAr=null,phUrl='';
-const phReset=()=>{phAr=null;$('phAr').hidden=true;$('phImg').hidden=true;if(phUrl)URL.revokeObjectURL(phUrl);phUrl='';$('phMsg').textContent=''};
+let phAr=null;
+const phReset=()=>{phAr=null;$('phAr').hidden=true;$('phMsg').textContent=''};
 const small=async f=>{const u=URL.createObjectURL(f);try{const im=new Image();im.src=u;await im.decode();const k=Math.min(1,1600/Math.max(im.naturalWidth,im.naturalHeight)),c=document.createElement('canvas');
  c.width=Math.round(im.naturalWidth*k);c.height=Math.round(im.naturalHeight*k);const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0,c.width,c.height);
  return await new Promise((ok,no)=>c.toBlob(b=>b?ok(b):no(0),'image/jpeg',.88))}finally{URL.revokeObjectURL(u)}};
@@ -568,14 +567,14 @@ const readSheet=async b=>{let key='';try{key=localStorage.getItem('sq_aikey')||'
  const a=t.indexOf('{'),z=t.lastIndexOf('}');if(a<0||z<a)throw{code:'invalid_json'};return JSON.parse(t.slice(a,z+1))};
 $('mkP').addEventListener('change',async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;phReset();
  let b;try{b=await small(f)}catch(x){$('phMsg').textContent='이 사진은 열 수 없어요. 다시 찍어 주세요.';return}
- phUrl=URL.createObjectURL(b);$('phImg').src=phUrl;$('phImg').hidden=false;$('phMsg').textContent='성적표를 읽는 중이에요… 20~40초 걸려요.';
- let o=null;try{o=await readSheet(b)}catch(x){$('phMsg').textContent=x?.code==='not_granted'?'사진 읽기를 허용하지 않아서, 사진을 보며 직접 적어 주세요.':x?.code==='key'?'AI 연결 키가 맞지 않아요. 사진을 보며 직접 적어 주세요.':'사진을 읽지 못했어요. 사진을 보며 아래 칸을 직접 적어 주세요.';return}
- if(!o){$('phMsg').textContent='사진을 보며 아래 칸에 T점수와 석차를 적어 주세요. 공부퀘스트에 AI 키를 넣어 두면 자동으로 읽어요(유료).';return}
+ $('phMsg').textContent='성적표를 읽는 중이에요… 20~40초 걸려요.';
+ let o=null;try{o=await readSheet(b)}catch(x){$('phMsg').textContent=x?.code==='not_granted'?'사진 읽기를 허용하지 않아서, 성적표를 보며 직접 적어 주세요.':x?.code==='key'?'AI 연결 키가 맞지 않아요. 성적표를 보며 직접 적어 주세요.':'사진을 읽지 못했어요. 성적표를 보며 아래 칸을 직접 적어 주세요.';return}
+ if(!o){$('phMsg').textContent='이 앱에서는 사진을 자동으로 읽을 수 없어요. 성적표를 보며 아래 칸에 T점수와 석차를 적어 주세요. 공부퀘스트에 AI 키를 넣어 두면 자동으로 읽어요(유료).';return}
  if(/^\d{4}-\d{2}-\d{2}$/.test(o.date||''))$('mkD').value=o.date;if(o.name)$('mkN').value=String(o.name).slice(0,40);
  const set=(id,v)=>{const x=nv(v);if(x!=null)$(id).value=x};set('mkM',o.mathT);set('mkS',o.sciT);set('mkMR',o.mathRank);set('mkSR',o.sciRank);
  phAr=Array.isArray(o.areas)?o.areas.filter(a=>a&&AN[a.k]).map(a=>({k:a.k,me:nv(a.me),avg:nv(a.avg),rank:nv(a.rank)})):null;
  if(phAr?.length){$('phAr').textContent=mdet({ar:phAr});$('phAr').hidden=false}
- $('phMsg').textContent='읽은 값을 사진과 비교해 확인하고, 틀린 칸은 고친 뒤 추가를 누르세요. 시험 날짜도 꼭 확인하세요.'});
+ $('phMsg').textContent='읽은 값을 성적표와 비교해 확인하고, 틀린 칸은 고친 뒤 추가를 누르세요. 시험 날짜도 꼭 확인하세요.'});
 $('mks').addEventListener('click',e=>{const id=e.target.dataset.mk;if(!id)return;if(db){db.doc('mocks/'+id).delete().catch(()=>toast('삭제 실패'))}else{mocks=mocks.filter(x=>x.id!==id);LS.set('sg_mocks',mocks);renderMocks()}});
 $('ses').addEventListener('click',e=>{const id=e.target.dataset.dl;if(id)delLog(id)});
 [['dApply','apply'],['dS2','s2'],['dCamp','camp']].forEach(([i,k])=>$(i).addEventListener('change',e=>{if(!e.target.value)return;plan.dates[k]=e.target.value;savePlan();all()}));
