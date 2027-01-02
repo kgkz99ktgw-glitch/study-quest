@@ -1868,7 +1868,7 @@ function vHome(){
    <div>주간 정답률<b>${wa==null?'–':wa+'<small>%</small>'}</b></div>
   </div>
   ${tmHome()}
-  ${HOSTED?`<div class="card"><b>숙제 노트</b><p class="small mute" style="margin:4px 0 10px">과목마다 '숙제' 버튼으로 숙제 사진을 찍어 문제별로 자르고, 노트에 풀고, 해답지 사진으로 스스로 채점해요. 빨간 숫자는 아직 맞히지 못한 문제 수예요.</p><button class="btn wide" data-a="board">모든 과목 숙제 보기</button></div>`:''}
+  ${HOSTED?`<div class="card"><b>숙제 노트</b><p class="small mute" style="margin:4px 0 10px">과목마다 '숙제' 버튼으로 숙제 사진을 찍으면 문제를 글자로 읽어 와요. 앱에서 바로 풀고 채점해요. 빨간 숫자는 아직 맞히지 못한 문제 수예요.</p><button class="btn wide" data-a="board">모든 과목 숙제 보기</button></div>`:''}
   <div class="sec">오늘의 과제</div>
   <div class="card" style="padding:0 0 0 0">${tasks}</div>
   ${repBtn()}
@@ -2084,7 +2084,7 @@ g.onkeydown=e=>{const d={ArrowLeft:-24,ArrowUp:-24,ArrowRight:24,ArrowDown:24}[e
 const aiGet=k=>{try{return localStorage.getItem(k)||''}catch(e){return ''}};
 function pAI(){if(!HOSTED)return '';const on=!!aiGet('sq_aikey');let L=[];try{L=JSON.parse(aiGet('sq_ailog')||'[]')}catch(e){}
   return `<div class="card stack" style="margin-top:14px"><div class="row"><h3 class="sp">노트의 AI 연결 (선택, 유료)</h3><span class="chip ${on?'ok':'no'}">${on?'연결됨':'연결 안 됨'}</span></div>
-   <p class="small mute" style="margin:0">연결하지 않아도 퀘스트 문제에서는 앱이 단계별 힌트를 무료로 보여 줘요. API 키를 넣으면 사진으로 넣은 문제집 문제까지 노트에서 AI에게 바로 물을 수 있어요. 질문할 때 문제와 노트 필기, 직접 넣은 문제 사진이 Anthropic으로 전송돼요. 키는 이 기기에만 저장되고 백업에는 들어가지 않아요. 이 기기를 쓰는 사람이 꺼내 볼 수 있으니, 이 앱 전용 키를 만들고 사용 한도를 낮게 정해 두세요.</p>
+   <p class="small mute" style="margin:0">연결하지 않아도 퀘스트 문제에서는 앱이 단계별 힌트를 무료로 보여 줘요. API 키를 넣으면 사진으로 넣은 문제집 문제까지 노트에서 AI에게 바로 물을 수 있어요. 숙제 사진도 바로 글자로 읽어 와요. 사진을 읽거나 질문할 때 숙제 사진, 문제, 노트 필기가 Anthropic으로 전송돼요. 키는 이 기기에만 저장되고 백업에는 들어가지 않아요. 이 기기를 쓰는 사람이 꺼내 볼 수 있으니, 이 앱 전용 키를 만들고 사용 한도를 낮게 정해 두세요.</p>
    ${on?`<button class="btn wide" data-a="aidel">AI 연결 끊기</button>`:`<div><label class="f" for="aik">API 키</label><input id="aik" type="password" autocomplete="off" placeholder="sk-ant-…"></div><button class="btn pri wide" data-a="aisave">AI 연결</button>`}
    ${L.length?`<details><summary>최근 AI 대화 ${L.length}개</summary>${L.map(x=>`<div class="li" style="display:block"><div class="small mute">${new Date(x.t).getMonth()+1}/${new Date(x.t).getDate()} ${hm(x.t)} · ${esc(x.q)}</div><b>${esc(x.u)}</b><p class="pre small">${esc(x.a)}</p></div>`).join('')}</details>`:''}</div>`}
 /* ---------- 자동 힌트: 개념 → 풀이 시작 → 좁히기 (AI 없이 해설로 만듦) ---------- */
